@@ -4,63 +4,196 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DreamShift WMS</title>
-<meta name="claude:search" content="Predstavitvena stran za DreamShift, sistem za upravljanje skladišča (WMS) z Android skenerjem, 3D modelom skladišča in povezavo z ERP. Dvojezična (slovenščina in angleščina), z opisom funkcij in ilustracijami zaslonov. Podobno kot pristajalna stran programske opreme.">
+<meta name="description" content="DreamShift: sistem za upravljanje skladišča z Android skenerjem, 3D načrtom skladišča in povezavo z ERP.">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&family=Roboto+Mono:wght@400;500;700&display=swap">
 <style>
-/* VOICE: delovno, samozavestno, brez pretiravanja -- kot dober tehnični prospekt opreme za skladišča.
-   IDEA: regalna vrsta v hali: modri stebri, oranžne prečke, betonska tla, rumena talna oznaka.
-   PICTURE: izometrični regal s paletami in svetlečo potjo nabiranja do skenerja.
-   COLOUR+TYPE: regalno modra, prečkno oranžna, beton; Barlow Condensed (napisi na halah) + Inter.
-   LAYOUT: prvi zaslon napis + slika, nato funkcije, trije zasloni, tehnika, kontakt. */
-:root{color-scheme:light dark;
- --bg:light-dark(#eef0f1,#14181d);--panel:light-dark(#ffffff,#1c2229);--ink:light-dark(#16202b,#e8edf2);--mut:light-dark(#566270,#9aa7b4);
- --blue:light-dark(#1d4f91,#5b93db);--blue-d:#163d70;--org:#f26b1d;--yel:#f5c518;--line:light-dark(#d4d9de,#2c343d);--tla:light-dark(#cfd5da,#1f262e);--hero:light-dark(#1d4f91,#10243f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Slog strani = slog DreamShift admina (wms_admin/src/design-system.css): žetoni, Geist + Geist Mono,
+   levi meni, oznake v mono pisavi, kotni markerji kartic, cian poudarek. Android zasloni (.ds) imajo
+   svojo paleto iz aplikacije in se tega sloga ne dotikajo. Dodano: --*-ink za besedilo v svetli temi
+   (cian in zelena na svetli podlagi sta za besedilo prešibka). */
+:root{
+ --font-sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --font-mono:"Geist Mono",ui-monospace,Consolas,monospace;
+ --bg:oklch(0.985 0.002 95);--bg-soft:oklch(0.97 0.002 95);--surface:#ffffff;
+ --line:oklch(0.92 0.003 95);--line-2:oklch(0.95 0.003 95);
+ --ink:oklch(0.18 0.005 95);--ink-2:oklch(0.42 0.005 95);--ink-3:oklch(0.55 0.005 95);--ink-4:oklch(0.78 0.003 95);
+ --accent:oklch(0.80 0.16 200);--accent-soft:oklch(0.80 0.16 200 / 0.12);--accent-line:oklch(0.80 0.16 200 / 0.40);
+ --accent-glow:0 0 12px oklch(0.80 0.16 200 / 0.35);--on-accent:oklch(0.18 0.01 230);
+ --ok:oklch(0.78 0.16 150);--ok-soft:oklch(0.78 0.16 150 / 0.12);
+ --warn:oklch(0.82 0.16 80);--warn-soft:oklch(0.82 0.16 80 / 0.12);
+ --bad:oklch(0.70 0.20 25);--bad-soft:oklch(0.70 0.20 25 / 0.12);
+ --pending:oklch(0.68 0.19 45);
+ --accent-ink:oklch(0.50 0.11 215);--ok-ink:oklch(0.50 0.13 150);--warn-ink:oklch(0.52 0.12 70);
+ --bad-ink:oklch(0.52 0.18 25);--pend-ink:oklch(0.52 0.16 45);
+ --tla:oklch(0.93 0.004 95);--pot:oklch(0.58 0.14 215);
+ --radius:4px;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+ --bg:oklch(0.16 0.015 250);--bg-soft:oklch(0.20 0.015 250);--surface:oklch(0.21 0.015 250);
+ --line:oklch(0.32 0.018 230);--line-2:oklch(0.27 0.015 240);
+ --ink:oklch(0.98 0.005 230);--ink-2:oklch(0.86 0.010 230);--ink-3:oklch(0.74 0.012 230);--ink-4:oklch(0.62 0.012 230);
+ --accent-ink:var(--accent);--ok-ink:var(--ok);--warn-ink:var(--warn);--bad-ink:var(--bad);--pend-ink:var(--pending);
+ --tla:oklch(0.24 0.015 250);--pot:var(--accent);color-scheme:dark}}
+:root[data-theme=dark]{
+ --bg:oklch(0.16 0.015 250);--bg-soft:oklch(0.20 0.015 250);--surface:oklch(0.21 0.015 250);
+ --line:oklch(0.32 0.018 230);--line-2:oklch(0.27 0.015 240);
+ --ink:oklch(0.98 0.005 230);--ink-2:oklch(0.86 0.010 230);--ink-3:oklch(0.74 0.012 230);--ink-4:oklch(0.62 0.012 230);
+ --accent-ink:var(--accent);--ok-ink:var(--ok);--warn-ink:var(--warn);--bad-ink:var(--bad);--pend-ink:var(--pending);
+ --tla:oklch(0.24 0.015 250);--pot:var(--accent);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);background:var(--hero);color:#fff}
-nav b{font-family:"Barlow Condensed";font-size:24px;letter-spacing:.02em}nav b i{font-style:normal;color:var(--org)}
-nav .sp{flex:1}nav a{color:#d6e3f5;text-decoration:none;font-size:15px}nav a:hover{color:#fff}
-.jez{display:inline-flex;border:1px solid #ffffff55;border-radius:8px;overflow:hidden}
-.jez button{background:none;border:0;color:#fff;font:600 14px Inter;padding:10px 14px;min-height:44px;cursor:pointer}
-.jez button[aria-pressed=true]{background:var(--org)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.hero{background:var(--hero);color:#fff;padding-top:clamp(20px,3vw,48px);padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero h1{font-size:clamp(40px,5.4vw,64px);font-weight:700}
-.hero p{font-size:18px;color:#d6e3f5;max-width:34em;margin:18px 0 26px}
-.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--org);color:#fff;font-weight:600;text-decoration:none}
-.hero .txt{padding-bottom:clamp(28px,4vw,64px)}
-.hero svg{display:block;width:100%;height:auto}
-.trak{height:10px;background:repeating-linear-gradient(-45deg,var(--yel) 0 16px,#16202b 16px 32px)}
-h2{font-size:clamp(32px,3.6vw,44px);margin-bottom:10px}.lead{color:var(--mut);max-width:44em;margin:0 0 28px}
-.fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0;border-top:2px solid var(--ink)}
-.fun div{padding:20px 22px 22px 0;border-bottom:1px solid var(--line)}
-.fun h3{font-size:24px;margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
-.fun h3::before{content:"";width:12px;height:12px;flex:none;background:var(--org);transform:translateY(-2px)}
-.fun p{margin:0;color:var(--mut);font-size:15.5px}
-.zasl{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
-.okno{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 12px 30px #0b182a22}
-.okno .vrh{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
-.okno .vrh i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.okno .vrh span{margin-left:8px}
-.adm{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:330px}
-.adm aside{background:light-dark(#f4f6f8,#171c22);border-right:1px solid var(--line);padding:12px 0;font-size:13.5px}
-.adm aside div{padding:7px 14px;color:var(--mut)}.adm aside .ak{color:var(--ink);font-weight:600;border-left:3px solid var(--org);padding-left:11px}
-.adm main{padding:14px}
-.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.kpi div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--mut)}.kpi b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;font-weight:600;color:var(--mut);border-bottom:1px solid var(--line);padding:6px 8px}
-td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}td.n{text-align:right;font-variant-numeric:tabular-nums}
-code{font:12.5px ui-monospace,Consolas,monospace;color:var(--mut)}
-.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
-.t-ok{background:#2a9d6a22;color:#1f7a52}.t-n{background:#f26b1d22;color:#b8500f}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:14px;line-height:1.5;
+ -webkit-font-smoothing:antialiased;letter-spacing:-0.005em;overflow-x:clip}
+/* temna tema: mreža in sij kot v adminu */
+:root[data-theme=dark] body{background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:48px 48px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body{background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:48px 48px}}
+h1,h2,h3{margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--font-mono)}
+[data-en]{display:none}html[lang=en] [data-sl]{display:none}html[lang=en] [data-en]{display:revert}
+
+/* ── ogrodje: levi meni + zgornja vrstica ── */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;border-right:1px solid var(--line);
+ background:color-mix(in oklch,var(--bg) 70%,transparent);backdrop-filter:blur(14px) saturate(140%)}
+.brand{position:relative;height:56px;flex:none;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--line);text-decoration:none}
+.brand::after{content:"";position:absolute;left:0;bottom:-1px;width:40px;height:2px;background:var(--accent);box-shadow:var(--accent-glow)}
+.logo{width:36px;height:36px;border-radius:var(--radius);object-fit:cover;flex:none}
+.ime{font-weight:700;font-size:15px;letter-spacing:-0.02em;line-height:1.15;white-space:nowrap}
+.ime small{display:block;font:400 11px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.snav{flex:1;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.sgl{font:500 10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);padding:14px 10px 6px}
+.sgl:first-child{padding-top:4px}
+.si{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;color:var(--ink-2);font-size:13.5px;font-weight:500;text-decoration:none;border:1px solid transparent}
+.si svg{width:16px;height:16px;flex:none}
+.si:hover{background:var(--bg-soft);color:var(--ink)}
+.si[data-active=true]{background:var(--ink);color:var(--bg)}
+:root[data-theme=dark] .si[data-active=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line);box-shadow:inset 2px 0 0 var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .si[data-active=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line);box-shadow:inset 2px 0 0 var(--accent)}}
+.sfoot{border-top:1px solid var(--line);padding:12px 14px;font:400 10.5px/1.5 var(--font-mono);letter-spacing:.04em;color:var(--ink-3)}
+.ico{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.top{position:sticky;top:0;z-index:10;height:56px;display:flex;align-items:center;gap:12px;padding:0 clamp(16px,3vw,28px);
+ background:color-mix(in oklch,var(--bg) 75%,transparent);backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid var(--line)}
+.crumb{font:400 11.5px var(--font-mono);letter-spacing:.04em;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:500}.crumb i{font-style:normal;padding:0 6px;color:var(--ink-4)}
+.tbrand{display:none;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-0.02em}
+.tbrand .logo{width:28px;height:28px}
+.top .sp{flex:1}
+.seg{display:inline-flex;background:var(--bg-soft);border:1px solid var(--line);border-radius:4px;padding:2px;flex:none}
+.seg button{background:transparent;border:0;padding:4px 10px;min-height:28px;border-radius:3px;color:var(--ink-3);font:500 11px var(--font-mono);letter-spacing:.04em}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.btn{height:34px;padding:0 14px;display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:4px;
+ color:var(--ink-2);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background .12s,border-color .12s,box-shadow .12s}
+.btn:hover{background:var(--bg-soft);color:var(--ink)}
+.btn svg{width:14px;height:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600;box-shadow:var(--accent-glow)}
+.btn.primary:hover{background:color-mix(in oklch,var(--accent) 88%,white);box-shadow:0 0 16px var(--accent-line)}
+.btn.vel{height:40px;padding:0 18px;font-size:14px}
+.btn.kv{width:34px;padding:0;justify-content:center}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* ── vsebina ── */
+.canvas{max-width:1180px;padding:32px clamp(16px,3vw,40px) 40px;display:flex;flex-direction:column;gap:72px}
+.sec{display:flex;flex-direction:column;gap:18px}
+.glava{display:flex;flex-direction:column;gap:6px}
+.glava h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;letter-spacing:-0.03em;line-height:1.15}
+.glava h2::before{content:"// ";font-family:var(--font-mono);color:var(--accent-ink);font-weight:500;letter-spacing:0}
+.glava p{margin:0;max-width:62ch;color:var(--ink-2);font-size:15px}
+.kicker{font:500 10.5px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font:500 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;
+ padding:4px 9px;border-radius:4px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-ink)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+@media (prefers-reduced-motion:no-preference){.pill .dot{animation:utrip 2s infinite}@keyframes utrip{50%{opacity:.45}}}
+.hero{display:flex;flex-direction:column;gap:18px;padding-top:12px}
+.hero h1{font-size:clamp(32px,4.4vw,50px);font-weight:600;letter-spacing:-0.035em;line-height:1.06;max-width:17ch}
+.hero .uvod{margin:0;max-width:60ch;font-size:16.5px;line-height:1.55;color:var(--ink-2)}
+.akc{display:flex;flex-wrap:wrap;gap:10px}
+.card{position:relative;background:color-mix(in oklch,var(--surface) 92%,transparent);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card::before,.card::after,.kpi::before,.kpi::after{content:"";position:absolute;width:8px;height:8px;border-color:var(--accent);pointer-events:none;opacity:.7}
+.card::before{top:-1px;left:-1px;border-top:1px solid;border-left:1px solid}
+.card::after{bottom:-1px;right:-1px;border-bottom:1px solid;border-right:1px solid}
+.chead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:14px}
+.chead h3{font:600 11.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase}
+.chead .sub{font:400 10.5px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.chead .desno{margin-left:auto}
+/* KPI kot na nadzorni plošči */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kpi{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;overflow:hidden}
+.kpi::before{top:-1px;right:-1px;border-top:1px solid;border-right:1px solid}
+.kpi::after{bottom:-1px;left:-1px;border-bottom:1px solid;border-left:1px solid}
+.kpi .lab{display:flex;align-items:center;gap:6px;font:500 10.5px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.kpi .lab svg{width:13px;height:13px;flex:none}
+.kpi .val{margin-top:12px;font:500 clamp(30px,3.3vw,44px)/1 var(--font-mono);letter-spacing:-0.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .val sub{font-size:12px;letter-spacing:.04em;color:var(--ink-3);vertical-align:baseline;margin-left:4px}
+.kpi .del{margin-top:12px;font:400 11px var(--font-mono);letter-spacing:.02em;color:var(--ink-3)}
+.kpi .spark{position:absolute;top:20px;right:18px;width:64px;height:22px;opacity:.85}
+.opomba{font:400 10.5px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:-6px 0 0}
+/* funkcije */
+.fun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fun .card{display:flex;flex-direction:column;gap:10px}
+.sicon{width:36px;height:36px;border-radius:4px;display:grid;place-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-ink)}
+.sicon svg{width:17px;height:17px}
+.fun h3{font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.fun p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.55}
+
+/* ── replika admina (Dokumenti / Zaloga) ── */
+.okno{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg);box-shadow:0 18px 50px -24px rgba(0,0,0,.35)}
+.mock{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:420px}
+.mside{border-right:1px solid var(--line);display:flex;flex-direction:column;background:color-mix(in oklch,var(--bg) 70%,transparent)}
+.mside .brand{height:48px;padding:0 14px;cursor:default}.mside .logo{width:28px;height:28px}.mside .ime{font-size:13.5px}.mside .ime small{font-size:9.5px}
+.mnav{padding:10px 8px;display:flex;flex-direction:column;gap:1px}
+.mnav .sgl{padding:10px 8px 4px;font-size:9.5px}.mnav .sgl:first-child{padding-top:2px}
+.mnav .si{height:29px;font-size:12.5px;padding:0 8px;gap:9px;background:none;width:100%;text-align:left;cursor:default}
+.mnav .si svg{width:14px;height:14px}
+.mnav button.si{cursor:pointer}
+.mnav .si:not(button):hover{background:none;color:var(--ink-2)}
+.mmain{display:flex;flex-direction:column;min-width:0}
+.mtop{height:48px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--line)}
+.msearch{margin-left:auto;display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;width:min(100%,280px);background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink-3);font-size:12px;white-space:nowrap;overflow:hidden}
+.msearch svg{width:13px;height:13px;flex:none}.msearch kbd{margin-left:auto;font:400 10px var(--font-mono);padding:1px 5px;border:1px solid var(--line);border-radius:3px;background:var(--bg-soft)}
+.mbody{padding:18px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.mhead{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 16px}
+.mhead h4{margin:0;font-size:22px;font-weight:600;letter-spacing:-0.03em}
+.mhead h4::before{content:"// ";font-family:var(--font-mono);color:var(--accent-ink);font-weight:500;letter-spacing:0}
+.mhead p{margin:0;font:400 11px var(--font-mono);letter-spacing:.04em;color:var(--ink-3)}
+.mhead .seg{margin-left:auto}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{text-align:left;font:500 10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding:9px 10px;border-bottom:1px solid var(--accent-line);white-space:nowrap}
+.tbl td{padding:0 10px;height:42px;border-bottom:1px solid var(--line-2);white-space:nowrap;vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl .n{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.tbl .m{font-family:var(--font-mono);font-size:12px}
+.tbl .dim{color:var(--ink-3)}
+.tbl small{display:block;font:400 10.5px var(--font-mono);letter-spacing:.03em;color:var(--ink-3)}
+.tbl tbody tr{border-left:3px solid transparent}
+.tbl tr[data-status="0"]{border-left-color:var(--accent);background:oklch(0.80 0.16 200 / 0.10)}
+.tbl tr[data-status="1"]{border-left-color:var(--warn);background:oklch(0.82 0.16 80 / 0.14)}
+.tbl tr[data-status="3"]{border-left-color:var(--pending);background:oklch(0.68 0.19 45 / 0.16)}
+.loc{font:500 11.5px var(--font-mono);padding:2px 6px;border-radius:3px;background:var(--bg-soft);border:1px solid var(--line);letter-spacing:.02em}
+.status{display:inline-flex;align-items:center;gap:6px;font:500 10.5px var(--font-mono);letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:3px;border:1px solid}
+.status::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.status.ok{color:var(--ok-ink);border-color:color-mix(in oklch,var(--ok) 30%,transparent);background:var(--ok-soft)}
+.status.warn{color:var(--warn-ink);border-color:color-mix(in oklch,var(--warn) 30%,transparent);background:var(--warn-soft)}
+.status.pend{color:var(--pend-ink);border-color:color-mix(in oklch,var(--pending) 30%,transparent);background:oklch(0.68 0.19 45 / 0.12)}
+.status.move{color:var(--accent-ink);border-color:var(--accent-line);background:var(--accent-soft);box-shadow:0 0 8px var(--accent-soft)}
+.prog{display:flex;align-items:center;gap:8px;font:400 11px var(--font-mono)}
+.prog .tr{width:80px;height:5px;border-radius:3px;background:var(--bg-soft);overflow:hidden;flex:none}
+.prog .tr i{display:block;height:100%;border-radius:3px;background:var(--warn)}
+.prog[data-tone=ok] .tr i{background:var(--ok)}.prog[data-tone=acc] .tr i{background:var(--accent)}.prog[data-tone=pend] .tr i{background:var(--pending)}
+.op{display:inline-flex;align-items:center;gap:7px}
+.op b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 9.5px var(--font-mono);letter-spacing:.02em;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-ink)}
+.cap{margin:10px 2px 0;font-size:13px;color:var(--ink-3)}
+
+/* ── Android ── */
+.tel-k{padding:8px 18px 22px}
 /* Android skener: replika zaslonov iz kode (Jetpack Compose, svetla tema). Narisano v dp (1 dp = 1 px, 1 sp = 1 px)
    na 360 x 780 in pomanjšano na 0,75, da je telefon širok 290 px. Barve: ui/theme/Color.kt + Theme.kt. */
 .telefoni{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 36px;margin-top:28px}
@@ -190,123 +323,179 @@ code{font:12.5px ui-monospace,Consolas,monospace;color:var(--mut)}
 .ds .blsk{position:absolute;inset:0;background:#fff;opacity:0}.ds .blsk.on{animation:ds-blsk .35s ease-out}
 @keyframes ds-blsk{from{opacity:.6}to{opacity:0}}
 .ds.brez *,.ds.brez *::before,.ds.brez *::after{transition:none!important;animation:none!important}
-.korak{text-align:center;font-weight:600;color:var(--ink);min-height:3.2em}
-.naprej{display:block;margin:6px auto 0;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.tel-k .telefoni{margin-top:14px}
+.korak{text-align:center;font:500 12px/1.5 var(--font-mono);letter-spacing:.02em;color:var(--ink-2);min-height:3.2em}
+.naprej{display:flex;margin:6px auto 0}
 .naprej[hidden]{display:none}
-.cap{font-size:14px;color:var(--mut);margin:10px 2px 0}
-.d3{margin-top:24px}
-.d3 .fig{position:relative;min-height:300px;background:light-dark(#e7eaed,#11161b)}
-.d3 svg{position:absolute;inset:0;width:100%;height:100%}
-.scroll{overflow-x:auto}
-.leg{display:flex;flex-wrap:wrap;gap:14px;padding:10px 14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
-.leg span{display:inline-flex;gap:6px;align-items:center}.leg i{width:12px;height:12px;border-radius:2px}
-.teh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
-.teh h3{font-size:22px;margin-bottom:6px}.teh p{margin:0;color:var(--mut);font-size:15px}
-.kon{background:var(--hero);color:#fff}
-.kon .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
-.kon p{color:#d6e3f5;margin:10px 0 0;max-width:36em}
-.kart{background:#ffffff12;border:1px solid #ffffff33;border-radius:10px;padding:20px}
-.kart dt{font-size:13px;color:#b9cbe4}.kart dd{margin:2px 0 14px;font-size:18px;font-weight:600}
-.obr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.obr label{display:grid;gap:4px;font-size:13px;color:#b9cbe4}.obr .cela{grid-column:1/-1}
-.obr input,.obr textarea{font:16px Inter,system-ui,sans-serif;padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;width:100%}
-.obr textarea{resize:vertical}.obr input:focus,.obr textarea:focus{outline:3px solid var(--yel);outline-offset:1px}
-.obr .cta{border:0;cursor:pointer;justify-self:start;font-size:16px}.obr .cta[disabled]{opacity:.6;cursor:wait}
-.obr .stanje{grid-column:1/-1;margin:0;min-height:1.4em;color:#fff}.obr .tel-k{grid-column:1/-1;margin:0;color:#d6e3f5}
-.obr .tel-k a{color:#fff;font-weight:600;white-space:nowrap}.past{position:absolute;left:-9999px}
-@media(max-width:600px){.obr{grid-template-columns:minmax(0,1fr)}}
-footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mut)}
-[data-en]{display:none}html[lang=en] [data-sl]{display:none}html[lang=en] [data-en]{display:revert}
-@media(max-width:860px){.hero .wrap,.zasl,.kon .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:8px}}
-@media(max-width:600px){nav a{display:none}.adm{grid-template-columns:minmax(0,1fr)}.adm aside{display:none}.kpi b{font-size:18px}.hide-s{display:none}}
-@media(prefers-reduced-motion:no-preference){.pot{stroke-dasharray:8 10;animation:tece 1.4s linear infinite}@keyframes tece{to{stroke-dashoffset:-36}}}
+
+/* ── 3D ── */
+.d3k{padding:0;overflow:hidden}
+.d3k .chead{padding:14px 16px 0;margin-bottom:10px}
+.fig{position:relative;height:clamp(260px,34vw,380px);background:var(--bg-soft);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 16px;font:400 11px var(--font-mono);letter-spacing:.03em;color:var(--ink-3)}
+.leg span{display:inline-flex;gap:6px;align-items:center}.leg i{width:11px;height:11px;border-radius:2px;flex:none}
+.leg .gr{width:84px;height:9px;border-radius:2px}
+@media (prefers-reduced-motion:no-preference){.pot{stroke-dasharray:8 10;animation:tece 1.4s linear infinite}@keyframes tece{to{stroke-dashoffset:-36}}}
+
+/* ── tehnika ── */
+.teh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{position:relative;background:color-mix(in oklch,var(--surface) 92%,transparent);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 16px 20px;display:flex;flex-direction:column;gap:8px}
+.tile::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;background:var(--accent);box-shadow:0 0 6px var(--accent);border-radius:1px}
+.tile .lab{display:flex;align-items:center;gap:8px;font:500 10.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.tile .lab svg{width:15px;height:15px;color:var(--accent-ink);flex:none}
+.tile h3{font-size:15px;font-weight:600;letter-spacing:-0.01em}
+.tile p{margin:0;color:var(--ink-2);font-size:13.5px}
+
+/* ── povpraševanje ── */
+.kon{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.obr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.obr label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.obr .cela{grid-column:1/-1}
+.obr input,.obr textarea{font:400 15px var(--font-sans);color:var(--ink);padding:9px 11px;min-height:40px;border-radius:4px;border:1px solid var(--line);background:var(--surface);width:100%;transition:border-color .12s,box-shadow .12s}
+.obr input:focus,.obr textarea:focus{outline:none;border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.obr textarea{resize:vertical}
+.obr .vrsta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.obr .stanje{margin:0;font:400 12px var(--font-mono);letter-spacing:.02em;color:var(--ink-2)}
+.past{position:absolute;left:-9999px}
+.dejstva{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.dejstva li{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--ink-2)}
+.dejstva li::before{content:"›";font-family:var(--font-mono);color:var(--accent-ink);font-weight:600}
+footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px solid var(--line);font:400 10.5px/1.6 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+
+@media (max-width:1100px){.fun{grid-template-columns:repeat(2,minmax(0,1fr))}.teh{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.crumb{display:none}.tbrand{display:inline-flex}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kon{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.mock{grid-template-columns:minmax(0,1fr)}.mside{display:none}.mtop .msearch{display:none}}
+@media (max-width:600px){.fun,.teh,.obr{grid-template-columns:minmax(0,1fr)}.hide-s{display:none}.top .btn.primary{display:none}.kpi .spark{display:none}.canvas{gap:56px}}
+@media (max-width:380px){.kpis{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<nav>
-  <b>Dream<i>Shift</i> WMS</b><span class="sp"></span>
-  <a href="#funkcije"><span data-sl>Funkcije</span><span data-en>Features</span></a>
-  <a href="#zasloni"><span data-sl>Zasloni</span><span data-en>Screens</span></a>
-  <a href="#kontakt"><span data-sl>Kontakt</span><span data-en>Contact</span></a>
-  <div class="jez" role="group" aria-label="Jezik / Language"><button id="b-sl" aria-pressed="true">SL</button><button id="b-en" aria-pressed="false">EN</button></div>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="u-grid" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></symbol>
+  <symbol id="u-file" viewBox="0 0 16 16"><path d="M10 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6L10 2z"/><path d="M10 2v4h4"/><path d="M6 9h4M6 12h4"/></symbol>
+  <symbol id="u-clip" viewBox="0 0 16 16"><rect x="4" y="2" width="8" height="12" rx="1.5"/><path d="M7 5h2M6 8h4M6 11h3"/></symbol>
+  <symbol id="u-phone" viewBox="0 0 16 16"><rect x="4" y="1" width="8" height="14" rx="2"/><path d="M7.5 12h1"/></symbol>
+  <symbol id="u-box" viewBox="0 0 16 16"><path d="M8 2l5.5 3v6L8 14 2.5 11V5L8 2z"/><path d="M8 2v12M2.5 5l5.5 3 5.5-3"/></symbol>
+  <symbol id="u-pin" viewBox="0 0 16 16"><path d="M12 6.5A4 4 0 0 0 4 6.5C4 10.5 8 14 8 14s4-3.5 4-7.5z"/><circle cx="8" cy="6.5" r="1.5"/></symbol>
+  <symbol id="u-plan" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="1"/><rect x="4" y="4.5" width="3" height="7"/><rect x="9" y="4.5" width="3" height="3"/></symbol>
+  <symbol id="u-chart" viewBox="0 0 16 16"><path d="M3 12V8M7 12V5M11 12V7M15 12V3"/></symbol>
+  <symbol id="u-users" viewBox="0 0 16 16"><path d="M11 11c0-2 1.5-3 3-3s3 1 3 3"/><circle cx="14" cy="5.5" r="2.5"/><path d="M1 14c0-2.5 2-4 5-4s5 1.5 5 4"/><circle cx="6" cy="6" r="3"/></symbol>
+  <symbol id="u-settings" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/></symbol>
+  <symbol id="u-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4"/><path d="M10.5 10.5L14 14"/></symbol>
+  <symbol id="u-pulse" viewBox="0 0 16 16"><path d="M1 8h3l2-5 3 10 2-5h4"/></symbol>
+  <symbol id="u-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/></symbol>
+  <symbol id="u-moon" viewBox="0 0 16 16"><path d="M12.5 8.5A5 5 0 1 1 7.5 3.5a3.5 3.5 0 0 0 5 5z"/></symbol>
+  <symbol id="u-check" viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5 6.5-7"/></symbol>
+  <symbol id="u-stack" viewBox="0 0 16 16"><rect x="2" y="10" width="12" height="3" rx="1"/><rect x="2" y="6" width="12" height="3" rx="1"/><rect x="2" y="2" width="12" height="3" rx="1"/></symbol>
+  <symbol id="u-route" viewBox="0 0 16 16"><circle cx="3.5" cy="12.5" r="1.5"/><circle cx="12.5" cy="3.5" r="1.5"/><path d="M5 12.5h4.5a2.5 2.5 0 0 0 0-5h-3a2.5 2.5 0 0 1 0-5H11"/></symbol>
+  <symbol id="u-inbox" viewBox="0 0 16 16"><path d="M8 1.5v6M5.5 5L8 7.5 10.5 5"/><path d="M2 9.5v4h12v-4"/><path d="M2 9.5h3.5l1 1.5h3l1-1.5H14"/></symbol>
+  <symbol id="u-wh" viewBox="0 0 16 16"><path d="M1.5 14V7.5l4-3 4 3V14"/><path d="M9.5 14V9.5l2.5-2 2.5 2V14"/><path d="M1 14h14M4 14v-3h3v3"/></symbol>
+  <symbol id="u-swap" viewBox="0 0 16 16"><path d="M2 5.5h10.5L10 3M14 10.5H3.5L6 13"/></symbol>
+  <symbol id="u-server" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="4.5" rx="1"/><rect x="2" y="9" width="12" height="4.5" rx="1"/><path d="M4.5 4.75h.01M4.5 11.25h.01"/></symbol>
+  <symbol id="u-shield" viewBox="0 0 16 16"><path d="M8 1.5l5 2v4c0 3.2-2.2 5.6-5 6.5-2.8-.9-5-3.3-5-6.5v-4z"/><path d="M5.8 8l1.6 1.6L10.4 6.5"/></symbol>
+  <symbol id="u-db" viewBox="0 0 16 16"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2"/></symbol>
+  <symbol id="u-mail" viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="M2 4l6 5 6-5"/></symbol>
+</defs></svg>
 
-<header class="band hero">
-  <div class="wrap">
-    <div class="txt">
-      <h1><span data-sl>Skladišče, ki ve, kje je vsak kos.</span><span data-en>A warehouse that knows where every item is.</span></h1>
-      <p><span data-sl>DreamShift je sistem za upravljanje skladišča: prevzem, zaloga po lokacijah, nabiranje z Android skenerjem, inventura in poročila. Povezan z vašim ERP in nameščen na vašem strežniku.</span><span data-en>DreamShift is a warehouse management system: receiving, stock by location, picking with an Android scanner, stocktaking and reports. Connected to your ERP and installed on your own server.</span></p>
-      <a class="cta" href="#kontakt"><span data-sl>Dogovorite se za predstavitev</span><span data-en>Book a demo</span></a>
-    </div>
-    <svg viewBox="0 0 560 330" role="img" aria-label="Regal s paletami in potjo nabiranja">
-      <defs>
-        <g id="pal"><path d="M0 0l26 15 26-15-26-15z" fill="#c9965a"/><path d="M0 0v6l26 15V15z" fill="#9c6f3c"/><path d="M52 0v6L26 21V15z" fill="#b5844c"/></g>
-        <g id="skt"><path d="M4 -2l22 12.5 22-12.5-22-12.5z" fill="#e9c98f"/><path d="M4 -2v-22l22 12.5v22z" fill="#c99a5b" transform="translate(0,22)"/></g>
-      </defs>
-      <path d="M0 300L280 140 560 300 280 330z" fill="#0f2a4d"/>
-      <path d="M40 300L280 162 520 300" fill="none" stroke="#f5c518" stroke-width="3" stroke-dasharray="14 10" opacity=".8"/>
-      <g id="regal">
-        <g stroke="#5b93db" stroke-width="5" stroke-linecap="round">
-          <path d="M150 250V95M254 190V35M206 278V123M310 218V63"/>
-        </g>
-        <g stroke="#f26b1d" stroke-width="5" stroke-linecap="round">
-          <path d="M150 250l104-60M206 278l104-60M150 200l104-60M206 228l104-60M150 150l104-60M206 178l104-60M150 100l104-60M206 128l104-60"/>
-        </g>
-        <g>
-          <use href="#pal" x="166" y="238"/><use href="#pal" x="218" y="208"/>
-          <use href="#pal" x="166" y="188"/><use href="#pal" x="218" y="158"/>
-          <use href="#pal" x="166" y="138"/><use href="#pal" x="218" y="108"/>
-          <path d="M170 230l22 12.5 22-12.5-22-12.5z M170 230v-26l22 12.5v26z M214 230v-26l-22 12.5v26z" fill="#e2b979" stroke="#a87a43" stroke-width="1"/>
-          <path d="M222 200l22 12.5 22-12.5-22-12.5zM222 200v-24l22 12.5v24zM266 200v-24l-22 12.5v24z" fill="#d9ad6c" stroke="#a87a43" stroke-width="1"/>
-          <path d="M170 180l22 12.5 22-12.5-22-12.5zM170 180v-20l22 12.5v20zM214 180v-20l-22 12.5v20z" fill="#e2b979" stroke="#a87a43" stroke-width="1"/>
-          <path d="M222 100l22 12.5 22-12.5-22-12.5zM222 100v-26l22 12.5v26zM266 100v-26l-22 12.5v26z" fill="#d9ad6c" stroke="#a87a43" stroke-width="1"/>
-          <path d="M222 150l22 12.5 22-12.5-22-12.5zM222 150v-26l22 12.5v26zM266 150v-26l-22 12.5v26z" fill="#f5c518" stroke="#b38f0c" stroke-width="1.5"/>
-        </g>
-      </g>
-      <use href="#regal" x="190" y="60" opacity=".55"/>
-      <path class="pot" d="M430 292L330 238 300 220 262 198 244 163" fill="none" stroke="#f5c518" stroke-width="3"/>
-      <circle cx="244" cy="160" r="6" fill="#f5c518"/>
-      <g transform="translate(410 214)">
-        <rect x="0" y="0" width="46" height="78" rx="9" fill="#0b1118" stroke="#5b93db" stroke-width="2"/>
-        <rect x="5" y="8" width="36" height="46" rx="3" fill="#1d4f91"/>
-        <text x="23" y="30" fill="#fff" font-family="Barlow Condensed, sans-serif" font-size="12" font-weight="700" text-anchor="middle">B20302</text>
-        <rect x="9" y="40" width="28" height="8" rx="2" fill="#2a9d6a"/>
-      </g>
-    </svg>
-  </div>
+<div class="app">
+<aside class="side" aria-label="Meni">
+  <a class="brand" href="#pregled"><img class="logo" src="logo.png" alt="" width="36" height="36"><span class="ime">DreamShift<small>Warehouse</small></span></a>
+  <nav class="snav" id="snav">
+    <div class="sgl"><span data-sl>Sistem</span><span data-en>Product</span></div>
+    <a class="si" href="#pregled" data-s="pregled"><svg class="ico"><use href="#u-grid"/></svg><span data-sl>Pregled</span><span data-en>Overview</span></a>
+    <a class="si" href="#funkcije" data-s="funkcije"><svg class="ico"><use href="#u-box"/></svg><span data-sl>Funkcije</span><span data-en>Features</span></a>
+    <div class="sgl"><span data-sl>Zasloni</span><span data-en>Screens</span></div>
+    <a class="si" href="#admin" data-s="admin"><svg class="ico"><use href="#u-file"/></svg><span data-sl>Spletni admin</span><span data-en>Web admin</span></a>
+    <a class="si" href="#android" data-s="android"><svg class="ico"><use href="#u-phone"/></svg><span data-sl>Android skener</span><span data-en>Android scanner</span></a>
+    <a class="si" href="#nacrt" data-s="nacrt"><svg class="ico"><use href="#u-plan"/></svg><span data-sl>3D načrt</span><span data-en>3D plan</span></a>
+    <div class="sgl"><span data-sl>Več</span><span data-en>More</span></div>
+    <a class="si" href="#tehnika" data-s="tehnika"><svg class="ico"><use href="#u-settings"/></svg><span data-sl>Tehnično</span><span data-en>Under the hood</span></a>
+    <a class="si" href="#kontakt" data-s="kontakt"><svg class="ico"><use href="#u-mail"/></svg><span data-sl>Povpraševanje</span><span data-en>Enquiry</span></a>
+  </nav>
+  <div class="sfoot"><span data-sl>Zasloni na tej strani so ilustracije s testnimi podatki.</span><span data-en>Screens on this page are illustrations with sample data.</span></div>
+</aside>
+
+<div class="glavni">
+<header class="top">
+  <a class="tbrand" href="#pregled"><img class="logo" src="logo.png" alt="" width="28" height="28">DreamShift</a>
+  <div class="crumb">DreamShift<i>/</i><b id="crumb"></b></div>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="Jezik / Language"><button type="button" id="b-sl" aria-pressed="true">SL</button><button type="button" id="b-en" aria-pressed="false">EN</button></div>
+  <button type="button" class="btn kv" id="tema" aria-label="Temni način"><svg class="ico"><use id="tema-ic" href="#u-moon"/></svg></button>
+  <a class="btn primary" href="#kontakt"><span data-sl>Povpraševanje</span><span data-en>Enquiry</span></a>
 </header>
-<div class="trak" aria-hidden="true"></div>
 
-<section class="band" id="funkcije"><div class="wrap">
-  <h2><span data-sl>Vse skladiščne poti na enem mestu</span><span data-en>Every warehouse flow in one place</span></h2>
-  <p class="lead"><span data-sl>Narejeno v resnem skladišču s tisoči artiklov, regali na več nivojih in vsakodnevnimi odpremami v trgovske verige.</span><span data-en>Built in a busy warehouse with thousands of items, multi-level racking and daily shipments to retail chains.</span></p>
-  <div class="fun" id="fun"></div>
-</div></section>
+<main class="canvas">
+  <section class="hero" id="pregled">
+    <span class="pill"><span class="dot"></span><span data-sl>WMS · Android skener · 3D načrt</span><span data-en>WMS · Android scanner · 3D plan</span></span>
+    <h1><span data-sl>Skladišče, ki ve, kje je vsak kos.</span><span data-en>A warehouse that knows where every item is.</span></h1>
+    <p class="uvod"><span data-sl>DreamShift je sistem za upravljanje skladišča: prevzem, zaloga po lokacijah, nabiranje z Android skenerjem, inventura in poročila. Povezan z vašim ERP in nameščen na vašem strežniku.</span><span data-en>DreamShift is a warehouse management system: receiving, stock by location, picking with an Android scanner, stocktaking and reports. Connected to your ERP and installed on your own server.</span></p>
+    <div class="akc">
+      <a class="btn primary vel" href="#kontakt"><span data-sl>Dogovorite se za predstavitev</span><span data-en>Book a demo</span></a>
+      <a class="btn vel" href="#admin"><span data-sl>Poglejte zaslone</span><span data-en>See the screens</span></a>
+    </div>
+    <div class="kpis" aria-label="Nadzorna plošča, testni podatki">
+      <div class="kpi"><div class="lab"><svg class="ico"><use href="#u-clip"/></svg><span data-sl>Odprta dela</span><span data-en>Open work</span></div>
+        <div class="val">23</div><div class="del"><span data-sl>čaka na obdelavo</span><span data-en>awaiting processing</span></div>
+        <svg class="spark" viewBox="0 0 64 22" aria-hidden="true"><polyline points="0,15 8,12 16,14 24,9 32,11 40,6 48,8 56,4 64,7" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg></div>
+      <div class="kpi"><div class="lab"><svg class="ico"><use href="#u-check"/></svg><span data-sl>Danes zaključeno</span><span data-en>Completed today</span></div>
+        <div class="val" style="color:var(--ok-ink)">41</div><div class="del"><span data-sl>dokumentov</span><span data-en>documents</span></div>
+        <svg class="spark" viewBox="0 0 64 22" aria-hidden="true"><polyline points="0,18 8,16 16,17 24,12 32,13 40,9 48,10 56,6 64,3" fill="none" stroke="var(--ok)" stroke-width="1.5"/></svg></div>
+      <div class="kpi"><div class="lab"><svg class="ico"><use href="#u-stack"/></svg><span data-sl>Artiklov v zalogi</span><span data-en>Units in stock</span></div>
+        <div class="val" id="kpi-zal">186 420</div><div class="del"><span data-sl>skupna količina</span><span data-en>total quantity</span></div></div>
+      <div class="kpi"><div class="lab"><svg class="ico"><use href="#u-route"/></svg><span data-sl>Prehojeno</span><span data-en>Distance walked</span></div>
+        <div class="val" id="kpi-pot">6,4<sub>km</sub></div><div class="del"><span data-sl>danes, po hodnikih</span><span data-en>today, along the aisles</span></div></div>
+    </div>
+    <p class="opomba"><span data-sl>Nadzorna plošča · testni podatki</span><span data-en>Dashboard · sample data</span></p>
+  </section>
 
-<section class="band" id="zasloni" style="background:light-dark(#e3e7ea,#181e25)"><div class="wrap">
-  <h2><span data-sl>Kako izgleda</span><span data-en>What it looks like</span></h2>
-  <p class="lead"><span data-sl>Ilustracije zaslonov s testnimi podatki.</span><span data-en>Screen illustrations with sample data.</span></p>
-  <div class="zasl">
-    <div>
-      <div class="okno">
-        <div class="vrh"><i></i><i></i><i></i><span data-sl>Zaloga · spletni admin</span><span data-en>Stock · web admin</span></div>
-        <div class="adm">
-          <aside><div data-sl>Nadzorna plošča</div><div data-en>Dashboard</div><div data-sl>Dokumenti</div><div data-en>Documents</div><div class="ak"><span data-sl>Zaloga</span><span data-en>Stock</span></div><div data-sl>Lokacije &amp; pot</div><div data-en>Locations &amp; route</div><div>3D</div><div data-sl>Poročila</div><div data-en>Reports</div></aside>
-          <main>
-            <div class="kpi">
-              <div><span data-sl>Artiklov na zalogi</span><span data-en>Items in stock</span><b>4 812</b></div>
-              <div><span data-sl>Zasedenih polj</span><span data-en>Occupied bins</span><b>87 %</b></div>
-              <div><span data-sl>Odprti nalogi</span><span data-en>Open orders</span><b>23</b></div>
-            </div>
-            <div class="scroll"><table><thead><tr><th>EAN</th><th data-sl>Artikel</th><th data-en>Item</th><th class="hide-s" data-sl>Lokacija</th><th class="hide-s" data-en>Location</th><th style="text-align:right" data-sl>Kos</th><th style="text-align:right" data-en>Qty</th><th></th></tr></thead>
-            <tbody id="tab"></tbody></table></div>
-          </main>
+  <section class="sec" id="funkcije">
+    <div class="glava"><span class="kicker">01</span><h2><span data-sl>Funkcije</span><span data-en>Features</span></h2>
+      <p><span data-sl>Vse skladiščne poti na enem mestu. Narejeno v resnem skladišču s tisoči artiklov, regali na več nivojih in vsakodnevnimi odpremami v trgovske verige.</span><span data-en>Every warehouse flow in one place. Built in a busy warehouse with thousands of items, multi-level racking and daily shipments to retail chains.</span></p></div>
+    <div class="fun" id="fun"></div>
+  </section>
+
+  <section class="sec" id="admin">
+    <div class="glava"><span class="kicker">02</span><h2><span data-sl>Spletni admin</span><span data-en>Web admin</span></h2>
+      <p><span data-sl>Pisarna dela v brskalniku: dokumenti, zaloga po poljih, lokacije in poročila. V meniju kliknite Dokumenti ali Zaloga.</span><span data-en>The office works in the browser: documents, stock by bin, locations and reports. Click Documents or Stock in the menu.</span></p></div>
+    <div class="okno">
+      <div class="mock">
+        <div class="mside">
+          <div class="brand"><img class="logo" src="logo.png" alt="" width="28" height="28"><span class="ime">DreamShift<small>Warehouse</small></span></div>
+          <div class="mnav" id="mnav">
+            <div class="sgl"><span data-sl>Operativa</span><span data-en>Operations</span></div>
+            <div class="si"><svg class="ico"><use href="#u-grid"/></svg><span data-sl>Nadzorna plošča</span><span data-en>Dashboard</span></div>
+            <button type="button" class="si" data-p="dok" data-active="true"><svg class="ico"><use href="#u-file"/></svg><span data-sl>Dokumenti</span><span data-en>Documents</span></button>
+            <div class="si"><svg class="ico"><use href="#u-clip"/></svg><span data-sl>Inventura</span><span data-en>Stocktaking</span></div>
+            <div class="sgl"><span data-sl>Zaloge</span><span data-en>Stock</span></div>
+            <button type="button" class="si" data-p="zal"><svg class="ico"><use href="#u-box"/></svg><span data-sl>Zaloga</span><span data-en>Stock</span></button>
+            <div class="si"><svg class="ico"><use href="#u-pin"/></svg><span data-sl>Lokacije &amp; Pot</span><span data-en>Locations &amp; Route</span></div>
+            <div class="si"><svg class="ico"><use href="#u-plan"/></svg><span data-sl>Skladišče</span><span data-en>Warehouse</span></div>
+            <div class="si"><svg class="ico"><use href="#u-chart"/></svg><span data-sl>Poročila</span><span data-en>Reports</span></div>
+            <div class="sgl"><span data-sl>Sistem</span><span data-en>System</span></div>
+            <div class="si"><svg class="ico"><use href="#u-users"/></svg><span data-sl>Uporabniki</span><span data-en>Users</span></div>
+            <div class="si"><svg class="ico"><use href="#u-settings"/></svg><span data-sl>Nastavitve</span><span data-en>Settings</span></div>
+          </div>
+        </div>
+        <div class="mmain">
+          <div class="mtop"><div class="crumb" style="display:block" id="mcrumb"></div>
+            <div class="msearch"><svg class="ico"><use href="#u-search"/></svg><span data-sl>Išči artikel, EAN, dokument …</span><span data-en>Search item, EAN, document …</span><kbd>Ctrl K</kbd></div></div>
+          <div class="mbody">
+            <div class="mhead"><div><h4 id="mnaslov"></h4><p id="mpod"></p></div><div class="seg" id="mseg" aria-hidden="true"></div></div>
+            <div class="tw"><table class="tbl"><thead id="mthead"></thead><tbody id="mtbody"></tbody></table></div>
+          </div>
         </div>
       </div>
-      <p class="cap"><span data-sl>Zaloga po artiklih in poljih, s statusom in zgodovino vsakega artikla.</span><span data-en>Stock by item and bin, with status and full history for each item.</span></p>
     </div>
-  </div>
+    <p class="cap" id="mcap"></p>
+  </section>
 
+  <section class="sec" id="android">
+    <div class="glava"><span class="kicker">03</span><h2><span data-sl>Android skener</span><span data-en>Android scanner</span></h2>
+      <p><span data-sl>Skladiščnik dela s skenerjem: odprti nalogi, nabiranje po poljih in prevzem. Zasloni so narisani po aplikaciji, srednji prikazuje potek nabiranja.</span><span data-en>Warehouse staff work with a handheld scanner: open orders, picking by bin and receiving. The screens follow the app; the middle one plays through a pick.</span></p></div>
+    <div class="card tel-k">
   <!-- Android skener: tri zaslone nariše koda aplikacije (svetla tema, testni podatki). -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
     <symbol id="ic-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
@@ -420,7 +609,7 @@ footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mut)}
       </div></div></div>
       <figcaption class="cap"><span data-sl>Nabiranje: koliko vzeti in s katerega polja, polje se skenira, potrdi se z držanjem gumba.</span><span data-en>Picking: how many to take and from which bin; the bin is scanned and confirmed by holding the button.</span></figcaption>
       <p class="cap korak"><span data-sl id="k-sl"></span><span data-en id="k-en"></span></p>
-      <button type="button" class="naprej" id="k-naprej" hidden><span data-sl>Naslednji korak</span><span data-en>Next step</span></button>
+      <button type="button" class="btn naprej" id="k-naprej" hidden><span data-sl>Naslednji korak</span><span data-en>Next step</span></button>
     </figure>
 
     <!-- 3. Prevzem: DocumentScreenBody.kt (napredek), LineCard.kt (veja PREVZEM: Za prevzeti / Prevzeto / Pick polje ali NOVO POLJE) -->
@@ -457,64 +646,126 @@ footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mut)}
       <figcaption class="cap"><span data-sl>Prevzem: vrstice naloga s ciljnim poljem; artikel brez polja dobi oznako »novo polje«.</span><span data-en>Receiving: order lines with the target bin; an item without a bin is marked “new bin”.</span></figcaption>
     </figure>
   </div>
-  <div class="okno d3">
-    <div class="vrh"><i></i><i></i><i></i><span data-sl>3D načrt skladišča · zasedenost</span><span data-en>3D warehouse plan · occupancy</span></div>
-    <div class="fig"><svg id="d3" aria-label="3D načrt skladišča"></svg></div>
-    <div class="leg"><span><i style="background:#c79f63"></i><span data-sl>zasedeno</span><span data-en>occupied</span></span><span><i style="background:#2a9d6a"></i><span data-sl>prosto</span><span data-en>free</span></span><span><i style="background:#a4123f"></i><span data-sl>brez gibanja več kot 180 dni</span><span data-en>no movement for 180+ days</span></span><span><i style="background:#f5c518"></i><span data-sl>pot naloga</span><span data-en>order route</span></span></div>
-  </div>
-</div></section>
+    </div>
+  </section>
 
-<section class="band"><div class="wrap">
-  <h2><span data-sl>Tehnično</span><span data-en>Under the hood</span></h2>
-  <p class="lead"><span data-sl>Sistem teče pri vas, podatki ostanejo v vaši hiši.</span><span data-en>It runs on your premises; your data stays in-house.</span></p>
-  <div class="teh" id="teh"></div>
-</div></section>
+  <section class="sec" id="nacrt">
+    <div class="glava"><span class="kicker">04</span><h2><span data-sl>3D načrt skladišča</span><span data-en>3D warehouse plan</span></h2>
+      <p><span data-sl>Regali v 3D z istimi načini kot v sistemu. Preklopite način in poglejte, kaj pokaže.</span><span data-en>Racks in 3D with the same views as in the system. Switch the view to see what it shows.</span></p></div>
+    <div class="card d3k">
+      <div class="chead"><h3><span data-sl>Hala · regali A–E</span><span data-en>Hall · racks A–E</span></h3><span class="sub" id="d3-sub"></span>
+        <div class="seg desno" role="group" aria-label="Način" id="d3-seg"></div></div>
+      <div class="fig"><svg id="d3" role="img" aria-label="3D načrt skladišča"></svg></div>
+      <div class="leg" id="d3-leg"></div>
+    </div>
+  </section>
 
-<section class="band kon" id="kontakt"><div class="wrap">
-  <div>
-    <h2><span data-sl>Pokažemo vam na vaših podatkih</span><span data-en>We'll show you on your own data</span></h2>
-    <p><span data-sl>Pišite nam, dogovorimo se za predstavitev in pregled vašega skladišča. Cena je po dogovoru, glede na obseg in povezave.</span><span data-en>Write to us to arrange a demo and a look at your warehouse. Pricing is by agreement, depending on scope and integrations.</span></p>
-  </div>
-  <form class="kart obr" id="obr" novalidate>
-    <input type="checkbox" name="botcheck" class="past" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label><span data-sl>Ime in priimek</span><span data-en>Name</span><input name="ime" required autocomplete="name"></label>
-    <label><span data-sl>Podjetje</span><span data-en>Company</span><input name="podjetje" autocomplete="organization"></label>
-    <label><span data-sl>E-pošta</span><span data-en>Email</span><input name="email" type="email" required autocomplete="email"></label>
-    <label><span data-sl>Telefon (neobvezno)</span><span data-en>Phone (optional)</span><input name="telefon" type="tel" autocomplete="tel"></label>
-    <label class="cela"><span data-sl>Sporočilo</span><span data-en>Message</span><textarea name="sporocilo" rows="4" required></textarea></label>
-    <button type="submit" class="cta"><span data-sl>Pošlji povpraševanje</span><span data-en>Send enquiry</span></button>
-    <p class="stanje" id="obr-st" role="status"></p>
-    <p class="tel-k"><span data-sl>Ali pokličite:</span><span data-en>Or call:</span> <a href="tel:+38640988800">040 988 800</a></p>
-  </form>
-</div></section>
-<footer>DreamShift WMS · <span data-sl>slike zaslonov so ilustracije s testnimi podatki</span><span data-en>screens are illustrations with sample data</span></footer>
+  <section class="sec" id="tehnika">
+    <div class="glava"><span class="kicker">05</span><h2><span data-sl>Tehnično</span><span data-en>Under the hood</span></h2>
+      <p><span data-sl>Sistem teče pri vas, podatki ostanejo v vaši hiši.</span><span data-en>It runs on your premises; your data stays in-house.</span></p></div>
+    <div class="teh" id="teh"></div>
+  </section>
+
+  <section class="sec" id="kontakt">
+    <div class="kon">
+      <div class="glava"><span class="kicker">06</span><h2><span data-sl>Povpraševanje</span><span data-en>Enquiry</span></h2>
+        <p><span data-sl>Pišite nam, dogovorimo se za predstavitev in pregled vašega skladišča. Pokažemo vam na vaših podatkih.</span><span data-en>Write to us to arrange a demo and a look at your warehouse. We'll show you on your own data.</span></p>
+        <ul class="dejstva">
+          <li><span data-sl>Namestitev na vašem strežniku</span><span data-en>Installed on your own server</span></li>
+          <li><span data-sl>Povezava z vašim ERP</span><span data-en>Connected to your ERP</span></li>
+          <li><span data-sl>Cena po dogovoru, glede na obseg in povezave</span><span data-en>Pricing by agreement, depending on scope and integrations</span></li>
+        </ul></div>
+      <form class="card obr" id="obr" novalidate>
+        <input type="checkbox" name="botcheck" class="past" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label><span data-sl>Ime in priimek</span><span data-en>Name</span><input name="ime" required autocomplete="name"></label>
+        <label><span data-sl>Podjetje</span><span data-en>Company</span><input name="podjetje" autocomplete="organization"></label>
+        <label><span data-sl>E-pošta</span><span data-en>Email</span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span data-sl>Telefon (neobvezno)</span><span data-en>Phone (optional)</span><input name="telefon" type="tel" autocomplete="tel"></label>
+        <label class="cela"><span data-sl>Sporočilo</span><span data-en>Message</span><textarea name="sporocilo" rows="5" required></textarea></label>
+        <div class="vrsta"><button type="submit" class="btn primary vel"><span data-sl>Pošlji povpraševanje</span><span data-en>Send enquiry</span></button>
+          <p class="stanje" id="obr-st" role="status"></p></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>DreamShift WMS · <span data-sl>zasloni so ilustracije s testnimi podatki</span><span data-en>screens are illustrations with sample data</span></footer>
+</div>
+</div>
 
 <script>
 {
 const FUN=[
- ['Prevzem','Receiving','Prevzem s skenerjem po dobavnici ali naročilu, predlog prostega paletnega mesta glede na višino palete, nalepke in paletni listi.','Scan-based receiving against delivery notes or orders, a suggested free pallet slot based on pallet height, labels and pallet sheets.'],
- ['Zaloga po lokacijah','Stock by location','Vsak kos na polju, nivoju in paleti; FIFO po datumu prevzema, karantena, zgodovina gibanja vsakega artikla.','Every item on its bin, level and pallet; FIFO by receipt date, quarantine, full movement history per item.'],
- ['Nabiranje s skenerjem','Scanner picking','Android aplikacija vodi delavca po najkrajši poti med regali, potrdi vsako polje in količino, prijava s PIN kodo.','An Android app guides the picker along the shortest route, confirms every bin and quantity, PIN sign-in.'],
- ['Inventura','Stocktaking','Popis po poljih ali artiklih s skenerjem, razlike takoj vidne, popravek zaloge z zapisom kdo in kdaj.','Count by bin or item with the scanner, differences shown at once, stock corrections logged with who and when.'],
- ['Več skladišč','Multiple warehouses','Zaloga oddaljenih skladišč, transferji med njimi in predlogi, kaj prenesti, preden zmanjka.','Stock in remote warehouses, transfers between them and suggestions on what to move before it runs out.'],
- ['3D načrt skladišča','3D warehouse plan','Regali v 3D: zasedenost, prosta mesta, obiskanost polj, mirujoča zaloga, predvajanje poti naloga in sprehod med regali.','Racks in 3D: occupancy, free slots, bin visits, idle stock, order route replay and a walk-through between racks.'],
- ['Poročila','Reports','ABC analiza, starost zaloge, predlog minimumov iz dejanske izdaje, učinek delavcev in prehojeni metri.','ABC analysis, stock age, minimum-stock suggestions from real outflow, picker performance and distance walked.'],
- ['Povezava z ERP','ERP integration','Prevzemi in dobavnice se izmenjujejo z ERP prek XML; status dokumentov je viden v obeh sistemih.','Receipts and delivery notes are exchanged with your ERP via XML; document status is visible in both systems.'],
+ ['u-inbox','Prevzem','Receiving','Prevzem s skenerjem po dobavnici ali naročilu, predlog prostega paletnega mesta glede na višino palete, nalepke in paletni listi.','Scan-based receiving against delivery notes or orders, a suggested free pallet slot based on pallet height, labels and pallet sheets.'],
+ ['u-pin','Zaloga po lokacijah','Stock by location','Vsak kos na polju, nivoju in paleti; FIFO po datumu prevzema, karantena, zgodovina gibanja vsakega artikla.','Every item on its bin, level and pallet; FIFO by receipt date, quarantine, full movement history per item.'],
+ ['u-phone','Nabiranje s skenerjem','Scanner picking','Android aplikacija vodi delavca po najkrajši poti med regali, potrdi vsako polje in količino, prijava s PIN kodo.','An Android app guides the picker along the shortest route, confirms every bin and quantity, PIN sign-in.'],
+ ['u-clip','Inventura','Stocktaking','Popis po poljih ali artiklih s skenerjem, razlike takoj vidne, popravek zaloge z zapisom kdo in kdaj.','Count by bin or item with the scanner, differences shown at once, stock corrections logged with who and when.'],
+ ['u-wh','Več skladišč','Multiple warehouses','Zaloga oddaljenih skladišč, transferji med njimi in predlogi, kaj prenesti, preden zmanjka.','Stock in remote warehouses, transfers between them and suggestions on what to move before it runs out.'],
+ ['u-plan','3D načrt skladišča','3D warehouse plan','Regali v 3D: zasedenost, prosta mesta, obiskanost polj, mirujoča zaloga, predvajanje poti naloga in sprehod med regali.','Racks in 3D: occupancy, free slots, bin visits, idle stock, order route replay and a walk-through between racks.'],
+ ['u-chart','Poročila','Reports','ABC analiza, starost zaloge, predlog minimumov iz dejanske izdaje, učinek delavcev in prehojeni metri.','ABC analysis, stock age, minimum-stock suggestions from real outflow, picker performance and distance walked.'],
+ ['u-swap','Povezava z ERP','ERP integration','Prevzemi in dobavnice se izmenjujejo z ERP prek XML; status dokumentov je viden v obeh sistemih.','Receipts and delivery notes are exchanged with your ERP via XML; document status is visible in both systems.'],
 ];
 const TEH=[
- ['Na vašem strežniku','On your server','Docker namestitev, šifrirana povezava (TLS), dostop samo iz vašega omrežja.','Docker deployment, encrypted connection (TLS), reachable only from your network.'],
- ['Vloge in varnost','Roles and security','Administrator in skladiščnik, zaklep po neuspelih prijavah, dnevnik sprememb.','Administrator and warehouse roles, lockout after failed sign-ins, audit log.'],
- ['Varnostne kopije','Backups','Samodejna nočna varnostna kopija baze in redna vaja obnove.','Automatic nightly database backup and regular restore drills.'],
- ['Nadzor','Monitoring','Metrike in opozorila po e-pošti, ko kaj ne teče, kot bi moralo.','Metrics and email alerts when something isn’t running as it should.'],
+ ['u-server','Strežnik','Server','Na vašem strežniku','On your server','Docker namestitev, šifrirana povezava (TLS), dostop samo iz vašega omrežja.','Docker deployment, encrypted connection (TLS), reachable only from your network.'],
+ ['u-shield','Dostop','Access','Vloge in varnost','Roles and security','Administrator in skladiščnik, zaklep po neuspelih prijavah, dnevnik sprememb.','Administrator and warehouse roles, lockout after failed sign-ins, audit log.'],
+ ['u-db','Podatki','Data','Varnostne kopije','Backups','Samodejna nočna varnostna kopija baze in redna vaja obnove.','Automatic nightly database backup and regular restore drills.'],
+ ['u-pulse','Nadzor','Monitoring','Metrike in opozorila','Metrics and alerts','Opozorila po e-pošti, ko kaj ne teče, kot bi moralo.','Email alerts when something isn’t running as it should.'],
 ];
-const ART=[['3830000004127','Sestavljanka 500 kosov','Jigsaw puzzle 500 pcs','B20302',148,1],['3830000011835','Slikanica Gozdne živali','Picture book Forest animals','C10100',62,1],['3830000020493','Pobarvanka z nalepkami','Sticker colouring book','A40201',8,0],['3830000007319','Družabna igra Spomin','Memory board game','D20503',240,1],['3830000015581','Kartonka Moj prvi dan','Board book My first day','F10001',31,1]];
+// Replika admina: testni podatki (isti nalogi kot na Android zaslonih)
+const DOK=[
+ ['Dobavnica','Delivery note','05218','Knjigarna Center',1,5,13,'MK'],
+ ['Dobavnica','Delivery note','05221','Papirnica Sonček',0,0,8,''],
+ ['Dobavnica','Delivery note','05224','Igrače Mavrica',1,7,21,'AN'],
+ ['Prevzem','Receipt','01287','Založba Zvezdica',1,2,9,'LK'],
+ ['Interna','Internal','00412',['Skladišče 2','Warehouse 2'],3,6,6,'AN'],
+ ['Dobavnica','Delivery note','05209','Knjigarna Center',2,11,11,'MK'],
+];
+const ST={0:['move','Novo','New'],1:['warn','V delu','In progress'],2:['ok','Zaključeno','Completed'],3:['pend','Čaka zaključek','Awaiting close']};
+const ART=[['3830000004127','Sestavljanka 500 kosov','Jigsaw puzzle 500 pcs','B20302',148,40],['3830000011835','Slikanica Gozdne živali','Picture book Forest animals','C10100',62,30],['3830000020493','Pobarvanka z nalepkami','Sticker colouring book','A40201',8,24],['3830000007319','Družabna igra Spomin','Memory board game','D20503',240,60],['3830000015581','Kartonka Moj prvi dan','Board book My first day','F10001',31,12],['3830000009221','Kocke z abecedo','Alphabet blocks','B30112',17,20]];
+const SEK={pregled:['Pregled','Overview'],funkcije:['Funkcije','Features'],admin:['Spletni admin','Web admin'],android:['Android skener','Android scanner'],nacrt:['3D načrt','3D plan'],tehnika:['Tehnično','Under the hood'],kontakt:['Povpraševanje','Enquiry']};
 const L=()=>document.documentElement.lang==='en'?1:0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st=n=>n.toLocaleString(L()?'en':'sl-SI').replace(/ /g,' ');
+const ic=(id)=>`<svg class="ico"><use href="#${id}"/></svg>`;
+let pogled='dok',aktivna='pregled';
+
+function mock(){
+ const e=L(), $=id=>document.getElementById(id);
+ document.querySelectorAll('#mnav button.si').forEach(b=>b.dataset.active=String(b.dataset.p===pogled));
+ if(pogled==='dok'){
+  const odp=DOK.filter(d=>d[4]!==2).length;
+  $('mcrumb').innerHTML=(e?'Operations':'Operativa')+'<i>/</i><b>'+(e?'Documents':'Dokumenti')+'</b>';
+  $('mnaslov').textContent=e?'Documents':'Dokumenti';
+  $('mpod').textContent=e?`${odp} open · 1 awaiting close`:`${odp} odprtih · 1 čaka zaključek`;
+  $('mseg').innerHTML=(e?['All','Delivery','Receipts']:['Vsi','Dobavnice','Prevzemi']).map((t,i)=>`<button type="button" tabindex="-1" aria-pressed="${i===0}">${t}</button>`).join('');
+  $('mthead').innerHTML=`<tr><th>${e?'Type':'Tip'}</th><th>${e?'Doc. no.':'Dok. št.'}</th><th>${e?'Deliver to':'Dostava'}</th><th>Status</th><th class="hide-s">${e?'Progress':'Napredek'}</th><th class="hide-s">${e?'Picker':'Nabiral'}</th></tr>`;
+  $('mtbody').innerHTML=DOK.map(d=>{const p=Math.round(d[5]*100/d[6]),s=ST[d[4]],ton=d[4]===2?'ok':d[4]===3?'pend':d[4]===0?'acc':'warn',par=Array.isArray(d[3])?d[3][e]:d[3];
+   return `<tr data-status="${d[4]}"><td>${esc(d[e])}</td><td class="m">${d[2]}</td><td>${esc(par)}</td><td><span class="status ${s[0]}">${esc(s[1+e])}</span></td>`+
+   `<td class="hide-s"><div class="prog" data-tone="${ton}"><span class="tr"><i style="width:${p}%"></i></span><span>${d[5]}/${d[6]}</span></div></td>`+
+   `<td class="hide-s">${d[7]?`<span class="op"><b>${d[7]}</b></span>`:'<span class="dim mono">—</span>'}</td></tr>`}).join('');
+  $('mcap').textContent=e?'Documents: rows are coloured by status — new, in progress, awaiting close; completed stay plain.':'Dokumenti: vrstice so obarvane po stanju — novo, v delu, čaka zaključek; zaključeni ostanejo brez barve.';
+ }else{
+  $('mcrumb').innerHTML=(e?'Stock':'Zaloge')+'<i>/</i><b>'+(e?'Stock':'Zaloga')+'</b>';
+  $('mnaslov').textContent=e?'Stock':'Zaloga';
+  $('mpod').textContent=e?`${ART.length} items · 2 below minimum`:`${ART.length} artiklov · 2 pod minimumom`;
+  $('mseg').innerHTML=(e?['Items','Bins','Transfers']:['Artikli','Polja','Transferji']).map((t,i)=>`<button type="button" tabindex="-1" aria-pressed="${i===0}">${t}</button>`).join('');
+  $('mthead').innerHTML=`<tr><th>${e?'Item':'Artikel'}</th><th class="hide-s">${e?'Bin':'Polje'}</th><th style="text-align:right">${e?'Qty':'Zaloga'}</th><th style="text-align:right" class="hide-s">Min</th><th>${e?'Status':'Stanje'}</th></tr>`;
+  $('mtbody').innerHTML=ART.map(a=>{const nizka=a[4]<a[5];
+   return `<tr${nizka?' data-status="1"':''}><td>${esc(a[1+e])}<small>${a[0]}</small></td><td class="hide-s"><span class="loc">${a[3]}</span></td><td class="n">${st(a[4])}</td><td class="n dim hide-s">${a[5]}</td>`+
+   `<td>${nizka?`<span class="status warn">${e?'Below min':'Pod min.'}</span>`:`<span class="status ok">${e?'OK':'V redu'}</span>`}</td></tr>`}).join('');
+  $('mcap').textContent=e?'Stock: every item with its pick bin and minimum; items below minimum stand out.':'Zaloga: vsak artikel s pick poljem in minimumom; artikli pod minimumom izstopajo.';
+ }
+}
+document.querySelectorAll('#mnav button.si').forEach(b=>b.addEventListener('click',()=>{pogled=b.dataset.p;mock()}));
+
 function risi(){
  const e=L();
- document.getElementById('fun').innerHTML=FUN.map(f=>`<div><h3>${esc(f[e])}</h3><p>${esc(f[2+e])}</p></div>`).join('');
- document.getElementById('teh').innerHTML=TEH.map(f=>`<div><h3>${esc(f[e])}</h3><p>${esc(f[2+e])}</p></div>`).join('');
- document.getElementById('tab').innerHTML=ART.map(a=>`<tr><td><code>${a[0]}</code></td><td>${esc(a[1+e])}</td><td class="hide-s">${a[3]}</td><td class="n">${a[4].toLocaleString(e?'en':'sl-SI')}</td><td>${a[5]?`<span class="tag t-ok">${e?'OK':'v redu'}</span>`:`<span class="tag t-n">${e?'Low':'nizka'}</span>`}</td></tr>`).join('');
+ document.getElementById('fun').innerHTML=FUN.map(f=>`<div class="card"><span class="sicon">${ic(f[0])}</span><h3>${esc(f[1+e])}</h3><p>${esc(f[3+e])}</p></div>`).join('');
+ document.getElementById('teh').innerHTML=TEH.map(f=>`<div class="tile"><span class="lab">${ic(f[0])}${esc(f[1+e])}</span><h3>${esc(f[3+e])}</h3><p>${esc(f[5+e])}</p></div>`).join('');
+ document.getElementById('kpi-zal').textContent=st(186420);
+ document.getElementById('kpi-pot').innerHTML=(e?'6.4':'6,4')+'<sub>km</sub>';
+ document.getElementById('crumb').textContent=SEK[aktivna][e];
+ mock();
+ if(window.risi3d) window.risi3d();
 }
 function jezik(j){
  document.documentElement.lang=j;
@@ -525,40 +776,76 @@ function jezik(j){
 }
 document.getElementById('b-sl').addEventListener('click',()=>jezik('sl'));
 document.getElementById('b-en').addEventListener('click',()=>jezik('en'));
-let zac='sl';try{zac=localStorage.getItem('ds-jezik')||((navigator.language||'sl').startsWith('sl')?'sl':'en')}catch(_){}
-jezik(zac==='en'?'en':'sl');
 
-// 3D načrt: izometrične vrste polj, barve po zasedenosti; pot naloga
+// tema: svetla privzeto po sistemu, gumb jo zamenja in si zapomni
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+const temna=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+function ikona(){const d=temna();document.getElementById('tema-ic').setAttribute('href',d?'#u-sun':'#u-moon');
+ document.getElementById('tema').setAttribute('aria-label',d?(L()?'Light mode':'Svetli način'):(L()?'Dark mode':'Temni način'))}
+try{const t=localStorage.getItem('ds-tema');if(t==='dark'||t==='light')root.dataset.theme=t}catch(_){}
+document.getElementById('tema').addEventListener('click',()=>{const t=temna()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('ds-tema',t)}catch(_){}ikona()});
+if(mq.addEventListener)mq.addEventListener('change',ikona);
+
+let zac='sl';try{zac=localStorage.getItem('ds-jezik')||((navigator.language||'sl').startsWith('sl')?'sl':'en')}catch(_){}
+jezik(zac==='en'?'en':'sl');ikona();
+
+// meni sledi razdelku na zaslonu (kot aktivna stran v adminu)
+const vnosi=[...document.querySelectorAll('#snav .si')];
+function oznaci(id){aktivna=id;vnosi.forEach(a=>a.dataset.active=String(a.dataset.s===id));document.getElementById('crumb').textContent=SEK[id][L()]}
+oznaci('pregled');
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting)oznaci(x.target.id)})},{rootMargin:'-40% 0px -55% 0px'});
+ Object.keys(SEK).forEach(id=>io.observe(document.getElementById(id)));
+}
+
+// 3D načrt: izometrične vrste polj; načini in barve kot v sistemu (skladisce3d/scena.js)
 const s=document.getElementById('d3');
-const BARVE=['#c79f63','#c79f63','#c79f63','#2a9d6a','#c79f63','#a4123f','#c79f63'];
+let r=0x2f6b1d;const rnd=()=>{r=(r+0x6D2B79F5)>>>0;let t=r;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
+const CEL=[];
+for(let v=0;v<5;v++)for(let c=0;c<10;c++)for(let n=0;n<3;n++){
+ const z=rnd()<0.8, obi=Math.max(0,Math.min(5,Math.round(rnd()*2+(4-v)*0.7+(c>6?1:0)-(n===2?1:0)))), x=rnd();
+ CEL.push({v,c,n,z,niz:!z&&rnd()<0.4,obi,st:x<.35?0:x<.6?1:x<.78?2:x<.9?3:4});
+}
+const LEST=['#fee8c8','#fdd49e','#fdbb84','#fc8d59','#e34a33','#b30000'];
+const STAR=['#2a9d6a','#8fb83a','#e8b230','#e0662b','#a4123f'];
+const PRAZNO='#ecdfc6';
+const NAC={
+ zas:{ime:['Zasedenost','Occupancy'],b:c=>c.z?'#c79f63':PRAZNO,leg:()=>[['#c79f63','zasedeno','occupied'],[PRAZNO,'prazno','empty']]},
+ pro:{ime:['Prosta mesta','Free slots'],b:c=>c.z?'#b9bfc8':c.niz?'#8d99a8':'#1f9d55',leg:()=>[['#1f9d55','prosto','free'],['#8d99a8','prosto, nizko','free, low'],['#b9bfc8','zasedeno','occupied']]},
+ obi:{ime:['Obiskanost','Bin visits'],b:c=>LEST[c.obi],leg:()=>[[`linear-gradient(90deg,${LEST.join(',')})`,'malo → veliko obiskov','few → many visits',1]]},
+ mir:{ime:['Mirovanje','Idle stock'],b:c=>c.z?STAR[c.st]:PRAZNO,leg:()=>[[STAR[0],'0–30 dni','0–30 days'],[STAR[1],'31–90','31–90'],[STAR[2],'91–180','91–180'],[STAR[3],'181–365','181–365'],[STAR[4],'več kot 365','over 365'],[PRAZNO,'prazno','empty']]},
+};
+let nacin='zas';
+const seg=document.getElementById('d3-seg');
 function d3(){
  const W=s.clientWidth,H=s.clientHeight; if(!W||!H) return;
- const k=Math.min(W/900,H/330)*1.0, ox=W/2, oy=H*0.18;
+ const k=Math.min(W/900,H/330), ox=W/2, oy=H*0.18;
  const iso=(x,y,z)=>[ox+(x-y)*0.866*k, oy+(x+y)*0.5*k - z*k];
- let out='';
  const poly=(pts,f,o)=>`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}z" style="fill:${f}"${o?` opacity="${o}"`:''}/>`;
- out+=poly([iso(-40,-40,0),iso(560,-40,0),iso(560,420,0),iso(-40,420,0)],'var(--tla)');
- let i=0;
- for(let r=0;r<5;r++){
-  const y=r*80;
-  for(let c=0;c<10;c++){
-   const x=c*50;
-   for(let n=0;n<3;n++){
-    const z=n*34, h=26, w=44, d=30;
-    const b=BARVE[(i++*7+r*3+n)%BARVE.length];
-    out+=poly([iso(x,y,z+h),iso(x+w,y,z+h),iso(x+w,y+d,z+h),iso(x,y+d,z+h)],b);
-    out+=poly([iso(x,y+d,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x,y+d,z+h)],b,.82);
-    out+=poly([iso(x+w,y,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x+w,y,z+h)],b,.66);
-   }
-  }
+ let out=poly([iso(-40,-40,0),iso(560,-40,0),iso(560,420,0),iso(-40,420,0)],'var(--tla)');
+ const f=NAC[nacin].b;
+ for(const c of CEL){
+  const x=c.c*50,y=c.v*80,z=c.n*34,h=26,w=44,d=30,b=f(c);
+  out+=poly([iso(x,y,z+h),iso(x+w,y,z+h),iso(x+w,y+d,z+h),iso(x,y+d,z+h)],b);
+  out+=poly([iso(x,y+d,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x,y+d,z+h)],b,.82);
+  out+=poly([iso(x+w,y,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x+w,y,z+h)],b,.66);
  }
  const pot=[[520,400],[520,55],[260,55],[260,135],[90,135],[90,215],[350,215]].map(([x,y])=>iso(x,y,2));
- out+=`<path class="pot" d="M${pot.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#f5c518" stroke-width="${Math.max(2,3*k)}" stroke-linejoin="round"/>`;
+ out+=`<path class="pot" d="M${pot.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" style="stroke:var(--pot)" stroke-width="${Math.max(2,3*k).toFixed(1)}" stroke-linejoin="round"/>`;
  const kon=pot[pot.length-1];
- out+=`<circle cx="${kon[0].toFixed(1)}" cy="${kon[1].toFixed(1)}" r="${Math.max(4,6*k)}" fill="#f5c518" stroke="#16202b" stroke-width="1.5"/>`;
+ out+=`<circle cx="${kon[0].toFixed(1)}" cy="${kon[1].toFixed(1)}" r="${Math.max(4,6*k).toFixed(1)}" style="fill:var(--pot);stroke:var(--bg)" stroke-width="2"/>`;
  s.innerHTML=out;
 }
-const ro=new ResizeObserver(d3);ro.observe(s);d3();
+window.risi3d=function(){
+ const e=L();
+ seg.innerHTML=Object.keys(NAC).map(id=>`<button type="button" data-n="${id}" aria-pressed="${id===nacin}">${esc(NAC[id].ime[e])}</button>`).join('');
+ document.getElementById('d3-sub').textContent=NAC[nacin].ime[e];
+ document.getElementById('d3-leg').innerHTML=NAC[nacin].leg().map(l=>`<span><i class="${l[3]?'gr':''}" style="background:${l[0]}"></i>${esc(l[1+e])}</span>`).join('')+
+  `<span><i style="background:var(--pot)"></i>${e?'order route':'pot naloga'}</span>`;
+ d3();
+};
+seg.addEventListener('click',ev=>{const b=ev.target.closest('button[data-n]');if(!b)return;nacin=b.dataset.n;window.risi3d()});
+new ResizeObserver(d3).observe(s);window.risi3d();
 }
 </script>
 <script>
@@ -654,18 +941,19 @@ f.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!f.reportValidity()) return;
   if(f.botcheck.checked) return;
-  if(!KLJUC){ st.textContent=en()?'The form is not active yet. Please call 040 988 800.':'Obrazec še ni aktiven. Pokličite 040 988 800.'; return; }
+  if(!KLJUC){ st.textContent=en()?'The form is not active yet.':'Obrazec še ni aktiven.'; return; }
   const gumb=f.querySelector('button'); gumb.disabled=true;
   st.textContent=en()?'Sending…':'Pošiljam …';
   const p=Object.fromEntries(new FormData(f));
+  const napaka=en()?'Sending failed. Please try again later.':'Pošiljanje ni uspelo. Poskusite znova kasneje.';
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({access_key:KLJUC,subject:'DreamShift povpraševanje: '+(p.podjetje||p.ime),from_name:'DreamShift stran',
         replyto:p.email,ime:p.ime,podjetje:p.podjetje,email:p.email,telefon:p.telefon,sporocilo:p.sporocilo,botcheck:false})});
     const j=await r.json().catch(()=>({}));
     if(r.ok&&j.success){ f.reset(); st.textContent=en()?'Thank you, we will get back to you shortly.':'Hvala, odgovorimo vam v kratkem.'; }
-    else st.textContent=en()?'Sending failed. Please call 040 988 800.':'Pošiljanje ni uspelo. Pokličite 040 988 800.';
-  }catch(_){ st.textContent=en()?'Sending failed. Please call 040 988 800.':'Pošiljanje ni uspelo. Pokličite 040 988 800.'; }
+    else st.textContent=napaka;
+  }catch(_){ st.textContent=napaka; }
   finally{ gumb.disabled=false; }
 });
 }
