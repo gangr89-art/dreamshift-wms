@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamShift WMS</title>
+<meta name="claude:search" content="Predstavitvena stran za DreamShift, sistem za upravljanje skladišča (WMS) z Android skenerjem, 3D modelom skladišča in povezavo z ERP. Dvojezična (slovenščina in angleščina), z opisom funkcij in ilustracijami zaslonov. Podobno kot pristajalna stran programske opreme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&family=Roboto+Mono:wght@400;500;700&display=swap">
+<style>
+/* VOICE: delovno, samozavestno, brez pretiravanja -- kot dober tehnični prospekt opreme za skladišča.
+   IDEA: regalna vrsta v hali: modri stebri, oranžne prečke, betonska tla, rumena talna oznaka.
+   PICTURE: izometrični regal s paletami in svetlečo potjo nabiranja do skenerja.
+   COLOUR+TYPE: regalno modra, prečkno oranžna, beton; Barlow Condensed (napisi na halah) + Inter.
+   LAYOUT: prvi zaslon napis + slika, nato funkcije, trije zasloni, tehnika, kontakt. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#eef0f1,#14181d);--panel:light-dark(#ffffff,#1c2229);--ink:light-dark(#16202b,#e8edf2);--mut:light-dark(#566270,#9aa7b4);
+ --blue:light-dark(#1d4f91,#5b93db);--blue-d:#163d70;--org:#f26b1d;--yel:#f5c518;--line:light-dark(#d4d9de,#2c343d);--tla:light-dark(#cfd5da,#1f262e);--hero:light-dark(#1d4f91,#10243f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);background:var(--hero);color:#fff}
+nav b{font-family:"Barlow Condensed";font-size:24px;letter-spacing:.02em}nav b i{font-style:normal;color:var(--org)}
+nav .sp{flex:1}nav a{color:#d6e3f5;text-decoration:none;font-size:15px}nav a:hover{color:#fff}
+.jez{display:inline-flex;border:1px solid #ffffff55;border-radius:8px;overflow:hidden}
+.jez button{background:none;border:0;color:#fff;font:600 14px Inter;padding:10px 14px;min-height:44px;cursor:pointer}
+.jez button[aria-pressed=true]{background:var(--org)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;padding-top:clamp(20px,3vw,48px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,5.4vw,64px);font-weight:700}
+.hero p{font-size:18px;color:#d6e3f5;max-width:34em;margin:18px 0 26px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--org);color:#fff;font-weight:600;text-decoration:none}
+.hero .txt{padding-bottom:clamp(28px,4vw,64px)}
+.hero svg{display:block;width:100%;height:auto}
+.trak{height:10px;background:repeating-linear-gradient(-45deg,var(--yel) 0 16px,#16202b 16px 32px)}
+h2{font-size:clamp(32px,3.6vw,44px);margin-bottom:10px}.lead{color:var(--mut);max-width:44em;margin:0 0 28px}
+.fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0;border-top:2px solid var(--ink)}
+.fun div{padding:20px 22px 22px 0;border-bottom:1px solid var(--line)}
+.fun h3{font-size:24px;margin-bottom:6px;display:flex;gap:10px;align-items:baseline}
+.fun h3::before{content:"";width:12px;height:12px;flex:none;background:var(--org);transform:translateY(-2px)}
+.fun p{margin:0;color:var(--mut);font-size:15.5px}
+.zasl{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.okno{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 12px 30px #0b182a22}
+.okno .vrh{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.okno .vrh i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.okno .vrh span{margin-left:8px}
+.adm{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:330px}
+.adm aside{background:light-dark(#f4f6f8,#171c22);border-right:1px solid var(--line);padding:12px 0;font-size:13.5px}
+.adm aside div{padding:7px 14px;color:var(--mut)}.adm aside .ak{color:var(--ink);font-weight:600;border-left:3px solid var(--org);padding-left:11px}
+.adm main{padding:14px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpi div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--mut)}.kpi b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;color:var(--mut);border-bottom:1px solid var(--line);padding:6px 8px}
+td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}td.n{text-align:right;font-variant-numeric:tabular-nums}
+code{font:12.5px ui-monospace,Consolas,monospace;color:var(--mut)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-ok{background:#2a9d6a22;color:#1f7a52}.t-n{background:#f26b1d22;color:#b8500f}
+/* Android skener: replika zaslonov iz kode (Jetpack Compose, svetla tema). Narisano v dp (1 dp = 1 px, 1 sp = 1 px)
+   na 360 x 780 in pomanjšano na 0,75, da je telefon širok 290 px. Barve: ui/theme/Color.kt + Theme.kt. */
+.telefoni{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 36px;margin-top:28px}
+.telefon{margin:0;width:290px;flex:none}
+.okvir{width:290px;height:605px;background:#0f141a;border-radius:36px;padding:10px;box-shadow:0 12px 30px #0b182a33}
+.ekran{position:relative;width:270px;height:585px;border-radius:26px;overflow:hidden;background:#EEF2F5}
+.telefon .cap{text-align:center}
+.ds{--p:#005F94;--pc:#CCE8F8;--on:#001E2E;--onv:#40515C;--ov:#CBD3DA;--bg:#EEF2F5;position:absolute;left:0;top:0;width:360px;height:780px;transform:scale(.75);transform-origin:0 0;overflow:hidden;background:var(--bg);color:var(--on);font:400 16px/24px Roboto,"Segoe UI",system-ui,sans-serif;letter-spacing:.5px;text-align:left;-webkit-font-smoothing:antialiased}
+.ds .m{font-family:"Roboto Mono",ui-monospace,Consolas,monospace}
+.ds .i{display:block;flex:none;fill:currentColor}
+.ds .sb{height:24px;background:#fff;display:flex;align-items:center;gap:3px;padding:0 14px 0 18px;font:500 14px/24px Roboto,sans-serif;letter-spacing:.2px;color:#1b1b1b}
+.ds .sb .sp{flex:1}.ds .sb .i{width:15px;height:15px}
+.ds .gb{position:absolute;left:0;right:0;bottom:0;height:20px;display:flex;align-items:center;justify-content:center}
+.ds .gb::after{content:"";width:108px;height:4px;border-radius:2px;background:#001E2E;opacity:.5}
+.ds .tb{background:#fff;border-bottom:1px solid var(--ov);display:flex;height:65px;padding:0 8px}
+.ds .zg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.ds .zg .i,.ds .zt .i{width:28px;height:28px}
+.ds .tbd{padding:0}
+.ds .zt{position:relative;width:64px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.ds .zt.nz{width:56px}.ds .zt>span{margin-top:2px}
+.ds .skb{width:40px;height:34px;border-radius:8px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center}
+.ds .skb .i{width:26px;height:26px}
+.ds .zn{position:absolute;top:4px;right:4px;min-width:22px;height:20px;border-radius:10px;padding:0 5px;background:var(--pc);color:var(--p);font-size:12px;line-height:20px;font-weight:700;text-align:center}
+.ds .nsl{flex:1;padding-left:4px;display:flex;flex-direction:column;justify-content:center;font-weight:700;white-space:nowrap}
+.ds .nsl .t{font-size:13px;line-height:18px;color:var(--tip)}.ds .nsl .n{font-size:22px;line-height:28px}
+.ds .tabs{background:#fff;display:flex;height:57px;border-bottom:1px solid var(--ov);overflow:hidden}
+.ds .tab{position:relative;flex:none;min-width:90px;height:56px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;color:var(--onv);white-space:nowrap}
+.ds .tab.iz{color:var(--on)}.ds .tab.iz::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;background:var(--p)}
+.ds .stv{min-width:26px;height:24px;border-radius:12px;padding:0 7px;background:var(--ov);color:var(--onv);font-size:13px;line-height:24px;font-weight:700;text-align:center}
+.ds .tab.iz .stv{background:var(--pc);color:var(--p)}
+.ds .sez{padding:12px;display:flex;flex-direction:column;gap:8px}
+.ds .sezd{padding:12px;display:flex;flex-direction:column;gap:10px}
+.ds .kt{position:relative;flex:none;background:#fff;border:1px solid var(--ov);border-radius:12px;overflow:hidden;padding:14px 14px 14px 22px}
+.ds .kt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--tip)}
+.ds .kt.sel{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p)}
+.ds .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ds .nsv{font-weight:700;min-width:0}.ds .nsv .t{font-size:15px;color:var(--tip)}.ds .nsv .n{font-size:22px}
+.ds .pl{display:flex;gap:6px;flex:none}
+.ds .pil{height:28px;border-radius:8px;padding:0 10px;display:inline-flex;align-items:center;gap:4px;font-size:13px;line-height:28px;font-weight:800;letter-spacing:.4px;white-space:nowrap}
+.ds .pil .i{width:14px;height:14px}
+.ds .p-ok{background:#DCFCE7;color:#14532D}.ds .p-wa{background:#FEF3C7;color:#78350F}.ds .p-in{background:#DBEAFE;color:#1E3A8A}.ds .p-er{background:#FDE8E8;color:#7F1D1D}
+.ds .ime{margin-top:8px;font-size:16px;font-weight:500}
+.ds .chips{margin-top:8px;display:flex;gap:6px}
+.ds .chip{min-height:26px;padding:0 10px;border-radius:8px;display:flex;align-items:center;font-size:13px;line-height:18px;font-weight:700}
+.ds .mer{margin-top:10px;display:flex;gap:8px}.ds .mer>div{flex:1;border-top:2px solid var(--ov);padding-top:6px}
+.ds .mer .o{font-size:12px;line-height:16px;font-weight:500;color:var(--onv)}.ds .mer .v{font-size:18px;line-height:24px;font-weight:700}
+.ds .mer .v small{font:500 12px Roboto,sans-serif}
+.ds .np{margin-top:8px;display:flex;align-items:center;gap:10px}
+.ds .bar{flex:1;height:8px;border-radius:4px;background:var(--ov);overflow:hidden}.ds .bar i{display:block;height:100%;border-radius:4px;background:#3B82F6}
+.ds .pct{min-width:38px;text-align:right;font-size:14px;font-weight:700}
+.ds .zak{margin-top:8px;display:flex;gap:6px;align-items:center;font-size:13px;line-height:20px;color:var(--onv)}.ds .zak .i{width:16px;height:16px}
+.ds .ban{background:#fff;border-bottom:1px solid var(--ov);padding:8px 16px}.ds .ban div{font-size:16px;font-weight:500}.ds .ban span{font-size:13px;line-height:20px;color:var(--onv)}
+.ds .dnp{padding:10px 16px 8px}.ds .dnp .r{display:flex;justify-content:space-between;align-items:flex-end}
+.ds .dnp .l{font-size:14px;font-weight:500;color:var(--onv)}.ds .dnp .pc{font-size:22px;line-height:28px;font-weight:700}.ds .dnp .bar{margin-top:6px;flex:none}
+.ds .lk{padding:12px 12px 12px 22px}
+.ds .lr{display:flex;align-items:flex-start}
+.ds .sl{width:56px;height:56px;flex:none;border-radius:8px;background:var(--bg);border:1px solid var(--ov);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--onv)}
+.ds .sl svg{display:block;width:100%;height:100%}.ds .sl .i{width:28px;height:28px}
+.ds .lt{flex:1;margin-left:10px;min-width:0}
+.ds .lt .na{font-size:16px;line-height:24px;font-weight:700}.ds .n1{font-size:13px;line-height:20px;color:var(--onv);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds .ean{display:flex;align-items:center}.ds .ean .e{font-size:15px;font-weight:700;color:var(--p)}
+.ds .kp{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--onv)}.ds .kp .i{width:20px;height:20px}
+.ds .ed{width:56px;height:56px;flex:none;transform:translate(6px,-6px);display:flex;align-items:center;justify-content:center;color:var(--onv)}.ds .ed .i{width:22px;height:22px}
+.ds .lv{margin-top:8px;display:flex;justify-content:space-between;align-items:flex-end;gap:4px}
+.ds .lv .c{display:flex;flex-direction:column;align-items:center}
+.ds .lv .o{font-size:12px;line-height:16px;font-weight:500;color:var(--onv);white-space:nowrap}
+.ds .lv .v{font-size:26px;line-height:34px;font-weight:700;white-space:nowrap}
+.ds .lv .pp{border-radius:8px;padding:2px 4px;background:var(--pc);color:var(--p)}.ds .lv .pp .o{color:inherit}.ds .lv .pp .v{font-size:22px;line-height:30px}
+.ds .lv .pp.nov{background:#9EF2E4;color:#006B5D}.ds .lv .pp.nov .v{font-size:14px}
+.ds .lv.w4{justify-content:flex-start}.ds .lv.w4 .c{flex:.8 1 0}.ds .lv.w4 .pp{flex:1.45 1 0}.ds .lv.w4 .c:last-child{flex:1 1 0}
+.ds .opz{position:relative;margin-top:8px;border-radius:8px;overflow:hidden;background:#FDE8E8;padding:8px 10px 8px 16px;font-size:14px;line-height:20px;font-weight:700;color:#7F1D1D}
+.ds .opz::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#BA1A1A}
+.ds .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.ds .sh{position:absolute;left:0;right:0;top:126px;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:0 20px}
+.ds .rh{height:49px;display:flex;align-items:center;justify-content:center}.ds .rh::after{content:"";width:40px;height:5px;border-radius:3px;background:var(--ov)}
+.ds .gl{display:flex;gap:12px;align-items:flex-start}.ds .gl .sl{width:64px;height:64px}
+.ds .gl .na{font-size:17px;line-height:24px;font-weight:700}.ds .gl .ean .e{font-size:17px;font-weight:800}.ds .gl .kp .i{width:22px;height:22px}
+.ds .nb{margin-top:10px;display:flex;background:var(--bg);border:1px solid var(--ov);border-radius:12px;overflow:hidden}
+.ds .nb>div{padding:8px 14px}.ds .nb .a{min-width:112px}.ds .nb .b{flex:1;border-left:1px solid var(--ov)}
+.ds .nb .o{font-size:12px;line-height:16px;font-weight:800;letter-spacing:1px;color:var(--onv)}
+.ds .nb .v{font-size:44px;line-height:52px;font-weight:700}.ds .nb .b .v{font-size:38px;color:var(--p)}
+.ds .znp{margin-top:6px;text-align:center;font-size:14px;line-height:20px;font-weight:500;color:#1E3A8A}
+.ds .vn{margin-top:14px;display:flex;gap:10px}
+.ds .of{position:relative;height:64px;border:1px solid var(--ov);border-radius:12px;background:#fff;display:flex;align-items:center}
+.ds .of .lab{position:absolute;top:-9px;left:12px;padding:0 4px;background:#fff;font-size:12px;line-height:16px;letter-spacing:.4px;color:var(--onv);white-space:nowrap}
+.ds .of.k{width:96px;flex:none;justify-content:center}.ds .of.k .val{font-size:26px;font-weight:700}
+.ds .of.p{flex:1;border-color:var(--p);padding-left:16px}.ds .of.p .val{flex:1;text-align:center;font-size:20px;font-weight:700}
+.ds .of .ok{width:20px;height:20px;color:#22C55E}.ds .of .sk{width:56px;height:56px;display:flex;align-items:center;justify-content:center;color:var(--p)}.ds .of .sk .i{width:28px;height:28px}
+.ds .of .dd{width:24px;height:24px;margin-right:12px;color:var(--onv)}
+.ds .po{margin-top:16px;display:flex;justify-content:center;gap:44px}.ds .po .c{text-align:center}
+.ds .po .o{font-size:12px;line-height:16px;font-weight:800;color:var(--onv)}.ds .po .v{font-size:24px;line-height:32px;font-weight:700}
+.ds .gm{margin-top:16px;display:flex;gap:10px}.ds .gm>div{height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;letter-spacing:.1px}
+.ds .gm .pr{flex:1;border:2px solid var(--ov);font-size:16px;font-weight:700}.ds .gm .pt{flex:1.3;background:var(--p);color:#fff;font-size:17px;font-weight:800}
+/* animacija nabiranja (telefon 2) */
+.ds .gm .pt{position:relative;overflow:hidden;transition:transform .1s}.ds .gm .pt.dol{transform:scale(.97)}
+.ds .gm .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#004165}
+.ds .gm .fill::after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:#fff}
+.ds .gm .fill.go{width:100%;transition:width .6s linear}.ds .gm .fill.pol{width:60%}
+.ds .gm .tx{position:relative}
+.ds .gm .flash{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(34,197,94,.55);opacity:0}
+.ds .gm .flash .i{width:36px;height:36px;color:#fff}.ds .gm .flash.on{animation:ds-utrip .45s linear}
+@keyframes ds-utrip{from{opacity:1}to{opacity:0}}
+.ds .of .ok{transition:transform .18s}.ds .of .ok.skr{transform:scale(0);transition:none}
+.ds .of .sk{border-radius:50%;transition:background .15s}.ds .of .sk.dol{background:rgba(0,95,148,.16)}
+.ds .vs{transition:opacity .2s}.ds .vs.fade{opacity:0}
+.ds .fb{position:absolute;top:32px;left:16px;right:16px;background:#DCFCE7;border:1px solid #22C55E;border-radius:12px;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.25);color:#14532D;transform:translateY(-170px);opacity:0;transition:transform .3s,opacity .3s}
+.ds .fb.on{transform:none;opacity:1}
+.ds .fb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#22C55E}
+.ds .fbr{display:flex;align-items:center;gap:12px;padding:12px 14px 16px 20px}.ds .fbi{width:40px;height:40px}
+.ds .fbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ds .fn{font-size:18px;line-height:24px;font-weight:800;white-space:nowrap;overflow:hidden}.ds .fe{font-size:15px;line-height:20px}
+.ds .fq{font-size:22px;line-height:28px;font-weight:700}.ds .fz{font-size:15px;line-height:20px;font-weight:800}
+.ds .ftr{position:absolute;left:8px;right:0;bottom:0;height:4px;background:rgba(34,197,94,.25)}.ds .ftr i{display:block;height:100%;width:100%;background:#22C55E}
+.ds .fb.on .ftr i{width:0;transition:width 3s linear}
+.ds .scan{position:absolute;inset:0;background:#F4FAFF;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.ds .scan.on{opacity:1;visibility:visible}
+.ds .stb{height:64px;display:flex;align-items:center;gap:4px;padding-left:4px;font-size:20px;font-weight:800;letter-spacing:0}
+.ds .stb .bk{width:56px;height:56px;display:flex;align-items:center;justify-content:center}.ds .stb .i{width:24px;height:24px}
+.ds .kam{position:absolute;left:0;right:0;top:88px;bottom:0;overflow:hidden;background:linear-gradient(180deg,#5d666e,#3d444b 55%,#2a3036)}
+.ds .kam::before{content:"";position:absolute;left:0;right:0;top:calc(50% + 36px);height:44px;background:#c4561a}
+.ds .nal{position:absolute;left:50%;top:50%;width:180px;transform:translate(-50%,-50%);padding:10px 12px 6px;background:#fff;border-radius:4px;text-align:center;color:#111}
+.ds .crt{height:56px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 7px,#fff 7px 8px,#111 8px 9px,#fff 9px 12px)}
+.ds .nal .m{font-size:22px;line-height:30px;font-weight:700;letter-spacing:2px}
+.ds .okv{position:absolute;left:50%;top:50%;width:260px;height:260px;transform:translate(-50%,-50%);border:4px solid #fff;border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.33);display:flex;align-items:center;justify-content:center}
+.ds .okv i{width:85%;height:3px;background:#22C55E}
+.ds .nav{position:absolute;left:16px;right:16px;bottom:48px;background:rgba(0,0,0,.8);border-radius:12px;padding:14px 16px;color:#fff;font-size:18px;line-height:24px;font-weight:700;text-align:center}
+.ds .blsk{position:absolute;inset:0;background:#fff;opacity:0}.ds .blsk.on{animation:ds-blsk .35s ease-out}
+@keyframes ds-blsk{from{opacity:.6}to{opacity:0}}
+.ds.brez *,.ds.brez *::before,.ds.brez *::after{transition:none!important;animation:none!important}
+.korak{text-align:center;font-weight:600;color:var(--ink);min-height:3.2em}
+.naprej{display:block;margin:6px auto 0;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.naprej[hidden]{display:none}
+.cap{font-size:14px;color:var(--mut);margin:10px 2px 0}
+.d3{margin-top:24px}
+.d3 .fig{position:relative;min-height:300px;background:light-dark(#e7eaed,#11161b)}
+.d3 svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+.leg{display:flex;flex-wrap:wrap;gap:14px;padding:10px 14px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+.leg span{display:inline-flex;gap:6px;align-items:center}.leg i{width:12px;height:12px;border-radius:2px}
+.teh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
+.teh h3{font-size:22px;margin-bottom:6px}.teh p{margin:0;color:var(--mut);font-size:15px}
+.kon{background:var(--hero);color:#fff}
+.kon .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.kon p{color:#d6e3f5;margin:10px 0 0;max-width:36em}
+.kart{background:#ffffff12;border:1px solid #ffffff33;border-radius:10px;padding:20px}
+.kart dt{font-size:13px;color:#b9cbe4}.kart dd{margin:2px 0 14px;font-size:18px;font-weight:600}
+.obr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.obr label{display:grid;gap:4px;font-size:13px;color:#b9cbe4}.obr .cela{grid-column:1/-1}
+.obr input,.obr textarea{font:16px Inter,system-ui,sans-serif;padding:10px 12px;min-height:44px;border-radius:8px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;width:100%}
+.obr textarea{resize:vertical}.obr input:focus,.obr textarea:focus{outline:3px solid var(--yel);outline-offset:1px}
+.obr .cta{border:0;cursor:pointer;justify-self:start;font-size:16px}.obr .cta[disabled]{opacity:.6;cursor:wait}
+.obr .stanje{grid-column:1/-1;margin:0;min-height:1.4em;color:#fff}.obr .tel-k{grid-column:1/-1;margin:0;color:#d6e3f5}
+.obr .tel-k a{color:#fff;font-weight:600;white-space:nowrap}.past{position:absolute;left:-9999px}
+@media(max-width:600px){.obr{grid-template-columns:minmax(0,1fr)}}
+footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mut)}
+[data-en]{display:none}html[lang=en] [data-sl]{display:none}html[lang=en] [data-en]{display:revert}
+@media(max-width:860px){.hero .wrap,.zasl,.kon .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:8px}}
+@media(max-width:600px){nav a{display:none}.adm{grid-template-columns:minmax(0,1fr)}.adm aside{display:none}.kpi b{font-size:18px}.hide-s{display:none}}
+@media(prefers-reduced-motion:no-preference){.pot{stroke-dasharray:8 10;animation:tece 1.4s linear infinite}@keyframes tece{to{stroke-dashoffset:-36}}}
+</style>
+</head>
+<body>
+<nav>
+  <b>Dream<i>Shift</i> WMS</b><span class="sp"></span>
+  <a href="#funkcije"><span data-sl>Funkcije</span><span data-en>Features</span></a>
+  <a href="#zasloni"><span data-sl>Zasloni</span><span data-en>Screens</span></a>
+  <a href="#kontakt"><span data-sl>Kontakt</span><span data-en>Contact</span></a>
+  <div class="jez" role="group" aria-label="Jezik / Language"><button id="b-sl" aria-pressed="true">SL</button><button id="b-en" aria-pressed="false">EN</button></div>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="txt">
+      <h1><span data-sl>Skladišče, ki ve, kje je vsak kos.</span><span data-en>A warehouse that knows where every item is.</span></h1>
+      <p><span data-sl>DreamShift je sistem za upravljanje skladišča: prevzem, zaloga po lokacijah, nabiranje z Android skenerjem, inventura in poročila. Povezan z vašim ERP in nameščen na vašem strežniku.</span><span data-en>DreamShift is a warehouse management system: receiving, stock by location, picking with an Android scanner, stocktaking and reports. Connected to your ERP and installed on your own server.</span></p>
+      <a class="cta" href="#kontakt"><span data-sl>Dogovorite se za predstavitev</span><span data-en>Book a demo</span></a>
+    </div>
+    <svg viewBox="0 0 560 330" role="img" aria-label="Regal s paletami in potjo nabiranja">
+      <defs>
+        <g id="pal"><path d="M0 0l26 15 26-15-26-15z" fill="#c9965a"/><path d="M0 0v6l26 15V15z" fill="#9c6f3c"/><path d="M52 0v6L26 21V15z" fill="#b5844c"/></g>
+        <g id="skt"><path d="M4 -2l22 12.5 22-12.5-22-12.5z" fill="#e9c98f"/><path d="M4 -2v-22l22 12.5v22z" fill="#c99a5b" transform="translate(0,22)"/></g>
+      </defs>
+      <path d="M0 300L280 140 560 300 280 330z" fill="#0f2a4d"/>
+      <path d="M40 300L280 162 520 300" fill="none" stroke="#f5c518" stroke-width="3" stroke-dasharray="14 10" opacity=".8"/>
+      <g id="regal">
+        <g stroke="#5b93db" stroke-width="5" stroke-linecap="round">
+          <path d="M150 250V95M254 190V35M206 278V123M310 218V63"/>
+        </g>
+        <g stroke="#f26b1d" stroke-width="5" stroke-linecap="round">
+          <path d="M150 250l104-60M206 278l104-60M150 200l104-60M206 228l104-60M150 150l104-60M206 178l104-60M150 100l104-60M206 128l104-60"/>
+        </g>
+        <g>
+          <use href="#pal" x="166" y="238"/><use href="#pal" x="218" y="208"/>
+          <use href="#pal" x="166" y="188"/><use href="#pal" x="218" y="158"/>
+          <use href="#pal" x="166" y="138"/><use href="#pal" x="218" y="108"/>
+          <path d="M170 230l22 12.5 22-12.5-22-12.5z M170 230v-26l22 12.5v26z M214 230v-26l-22 12.5v26z" fill="#e2b979" stroke="#a87a43" stroke-width="1"/>
+          <path d="M222 200l22 12.5 22-12.5-22-12.5zM222 200v-24l22 12.5v24zM266 200v-24l-22 12.5v24z" fill="#d9ad6c" stroke="#a87a43" stroke-width="1"/>
+          <path d="M170 180l22 12.5 22-12.5-22-12.5zM170 180v-20l22 12.5v20zM214 180v-20l-22 12.5v20z" fill="#e2b979" stroke="#a87a43" stroke-width="1"/>
+          <path d="M222 100l22 12.5 22-12.5-22-12.5zM222 100v-26l22 12.5v26zM266 100v-26l-22 12.5v26z" fill="#d9ad6c" stroke="#a87a43" stroke-width="1"/>
+          <path d="M222 150l22 12.5 22-12.5-22-12.5zM222 150v-26l22 12.5v26zM266 150v-26l-22 12.5v26z" fill="#f5c518" stroke="#b38f0c" stroke-width="1.5"/>
+        </g>
+      </g>
+      <use href="#regal" x="190" y="60" opacity=".55"/>
+      <path class="pot" d="M430 292L330 238 300 220 262 198 244 163" fill="none" stroke="#f5c518" stroke-width="3"/>
+      <circle cx="244" cy="160" r="6" fill="#f5c518"/>
+      <g transform="translate(410 214)">
+        <rect x="0" y="0" width="46" height="78" rx="9" fill="#0b1118" stroke="#5b93db" stroke-width="2"/>
+        <rect x="5" y="8" width="36" height="46" rx="3" fill="#1d4f91"/>
+        <text x="23" y="30" fill="#fff" font-family="Barlow Condensed, sans-serif" font-size="12" font-weight="700" text-anchor="middle">B20302</text>
+        <rect x="9" y="40" width="28" height="8" rx="2" fill="#2a9d6a"/>
+      </g>
+    </svg>
+  </div>
+</header>
+<div class="trak" aria-hidden="true"></div>
+
+<section class="band" id="funkcije"><div class="wrap">
+  <h2><span data-sl>Vse skladiščne poti na enem mestu</span><span data-en>Every warehouse flow in one place</span></h2>
+  <p class="lead"><span data-sl>Narejeno v resnem skladišču s tisoči artiklov, regali na več nivojih in vsakodnevnimi odpremami v trgovske verige.</span><span data-en>Built in a busy warehouse with thousands of items, multi-level racking and daily shipments to retail chains.</span></p>
+  <div class="fun" id="fun"></div>
+</div></section>
+
+<section class="band" id="zasloni" style="background:light-dark(#e3e7ea,#181e25)"><div class="wrap">
+  <h2><span data-sl>Kako izgleda</span><span data-en>What it looks like</span></h2>
+  <p class="lead"><span data-sl>Ilustracije zaslonov s testnimi podatki.</span><span data-en>Screen illustrations with sample data.</span></p>
+  <div class="zasl">
+    <div>
+      <div class="okno">
+        <div class="vrh"><i></i><i></i><i></i><span data-sl>Zaloga · spletni admin</span><span data-en>Stock · web admin</span></div>
+        <div class="adm">
+          <aside><div data-sl>Nadzorna plošča</div><div data-en>Dashboard</div><div data-sl>Dokumenti</div><div data-en>Documents</div><div class="ak"><span data-sl>Zaloga</span><span data-en>Stock</span></div><div data-sl>Lokacije &amp; pot</div><div data-en>Locations &amp; route</div><div>3D</div><div data-sl>Poročila</div><div data-en>Reports</div></aside>
+          <main>
+            <div class="kpi">
+              <div><span data-sl>Artiklov na zalogi</span><span data-en>Items in stock</span><b>4 812</b></div>
+              <div><span data-sl>Zasedenih polj</span><span data-en>Occupied bins</span><b>87 %</b></div>
+              <div><span data-sl>Odprti nalogi</span><span data-en>Open orders</span><b>23</b></div>
+            </div>
+            <div class="scroll"><table><thead><tr><th>EAN</th><th data-sl>Artikel</th><th data-en>Item</th><th class="hide-s" data-sl>Lokacija</th><th class="hide-s" data-en>Location</th><th style="text-align:right" data-sl>Kos</th><th style="text-align:right" data-en>Qty</th><th></th></tr></thead>
+            <tbody id="tab"></tbody></table></div>
+          </main>
+        </div>
+      </div>
+      <p class="cap"><span data-sl>Zaloga po artiklih in poljih, s statusom in zgodovino vsakega artikla.</span><span data-en>Stock by item and bin, with status and full history for each item.</span></p>
+    </div>
+  </div>
+
+  <!-- Android skener: tri zaslone nariše koda aplikacije (svetla tema, testni podatki). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <symbol id="ic-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+    <symbol id="ic-swap" viewBox="0 0 24 24"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></symbol>
+    <symbol id="ic-logout" viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></symbol>
+    <symbol id="ic-more" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+    <symbol id="ic-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+    <symbol id="ic-checklist" viewBox="0 0 24 24"><path d="M22 7h-9v2h9V7zm0 8h-9v2h9v-2zM5.54 11L2 7.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41L5.54 11zm0 8L2 15.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41L5.54 19z"/></symbol>
+    <symbol id="ic-qr" viewBox="0 0 24 24"><path d="M9.5 6.5v3h-3v-3h3M11 5H5v6h6V5zm-1.5 9.5v3h-3v-3h3M11 13H5v6h6v-6zm6.5-6.5v3h-3v-3h3M19 5h-6v6h6V5zm-6 8h1.5v1.5H13V13zm1.5 1.5H16V16h-1.5v-1.5zM16 13h1.5v1.5H16V13zm-3 3h1.5v1.5H13V16zm1.5 1.5H16V19h-1.5v-1.5zM16 16h1.5v1.5H16V16zm1.5-1.5H19V16h-1.5v-1.5zm0 3H19V19h-1.5v-1.5zM22 7h-2V4h-3V2h5v5zm0 15v-5h-2v3h-3v2h5zM2 22h5v-2H4v-3H2v5zM2 2v5h2V4h3V2H2z"/></symbol>
+    <symbol id="ic-done" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></symbol>
+    <symbol id="ic-cc" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></symbol>
+    <symbol id="ic-dd" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></symbol>
+    <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+    <symbol id="ic-inv" viewBox="0 0 24 24"><path d="M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4l16-.02V7z"/></symbol>
+    <symbol id="ic-wifi" viewBox="0 0 24 24"><path d="M12.01 21.49L23.64 7c-.45-.34-4.93-4-11.64-4C5.28 3 .81 6.66.36 7l11.63 14.49.01.01.01-.01z"/></symbol>
+    <symbol id="ic-sig" viewBox="0 0 24 24"><path d="M2 22h20V2z"/></symbol>
+    <symbol id="ic-bat" viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></symbol>
+    <symbol id="th-puz" viewBox="0 0 56 56" preserveAspectRatio="xMidYMid slice"><rect width="56" height="56" fill="#d8ecf3"/><circle cx="41" cy="15" r="6" fill="#f3c34a"/><path d="M0 42l13-13 10 9 13-15 20 20v13H0z" fill="#3f8a5c"/><path d="M0 50l18-9 14 5 24-8v18H0z" fill="#2c6b45"/></symbol>
+    <symbol id="th-sli" viewBox="0 0 56 56" preserveAspectRatio="xMidYMid slice"><rect width="56" height="56" fill="#f4e3c3"/><rect x="9" y="6" width="38" height="44" rx="3" fill="#c0563b"/><circle cx="22" cy="22" r="4" fill="#7a4a22"/><circle cx="34" cy="22" r="4" fill="#7a4a22"/><circle cx="28" cy="31" r="10" fill="#8a5a2b"/><circle cx="28" cy="34" r="3" fill="#f4e3c3"/></symbol>
+    <symbol id="th-spo" viewBox="0 0 56 56" preserveAspectRatio="xMidYMid slice"><rect width="56" height="56" fill="#2f6fb3"/><g fill="#fff"><rect x="8" y="8" width="11" height="11" rx="2"/><rect x="22.5" y="8" width="11" height="11" rx="2"/><rect x="37" y="8" width="11" height="11" rx="2"/><rect x="8" y="22.5" width="11" height="11" rx="2"/><rect x="37" y="22.5" width="11" height="11" rx="2"/><rect x="8" y="37" width="11" height="11" rx="2"/><rect x="22.5" y="37" width="11" height="11" rx="2"/><rect x="37" y="37" width="11" height="11" rx="2"/></g><rect x="22.5" y="22.5" width="11" height="11" rx="2" fill="#f3c34a"/></symbol>
+    <symbol id="th-pob" viewBox="0 0 56 56" preserveAspectRatio="xMidYMid slice"><rect width="56" height="56" fill="#fde9f1"/><circle cx="19" cy="19" r="9" fill="#e5568a"/><circle cx="37" cy="30" r="10" fill="#4aa3df"/><circle cx="21" cy="41" r="8" fill="#f3c34a"/></symbol>
+  </defs></svg>
+
+  <div class="telefoni">
+    <!-- 1. Domov: DashboardScreen.kt (zgornja vrstica, zavihki), DashboardComponents.kt (DocumentCard) -->
+    <figure class="telefon">
+      <div class="okvir"><div class="ekran"><div class="ds" aria-hidden="true">
+        <div class="sb"><span>8:15</span><span class="sp"></span><svg class="i"><use href="#ic-wifi"/></svg><svg class="i"><use href="#ic-sig"/></svg><svg class="i"><use href="#ic-bat"/></svg></div>
+        <div class="tb">
+          <div class="zg"><svg class="i"><use href="#ic-search"/></svg>Iskanje</div>
+          <div class="zg"><svg class="i"><use href="#ic-swap"/></svg>Premiki</div>
+          <div class="zg"><svg class="i"><use href="#ic-logout"/></svg>Odjava</div>
+          <div class="zg"><svg class="i"><use href="#ic-more"/></svg>Več</div>
+        </div>
+        <div class="tabs">
+          <div class="tab iz">Dobavnica<span class="stv m">4</span></div>
+          <div class="tab">Interna<span class="stv m">2</span></div>
+          <div class="tab">Prevzem<span class="stv m">3</span></div>
+          <div class="tab">Povratnica<span class="stv m">1</span></div>
+          <div class="tab">Filter</div>
+        </div>
+        <div class="sez">
+          <div class="kt" style="--tip:#5B5FC7">
+            <div class="r1"><div class="nsv"><span class="t">Dobavnica</span> <span class="n m">05218</span></div><div class="pl"><span class="pil p-ok">Tvoj</span><span class="pil p-in">V DELU</span></div></div>
+            <div class="ime">Knjigarna Center</div>
+            <div class="mer"><div><div class="o">Postavke</div><div class="v m">5 / 13</div></div><div><div class="o">Količina</div><div class="v m">41 / 96<small> kos</small></div></div></div>
+            <div class="np"><div class="bar"><i style="width:38%"></i></div><div class="pct m">38%</div></div>
+          </div>
+          <div class="kt" style="--tip:#5B5FC7">
+            <div class="r1"><div class="nsv"><span class="t">Dobavnica</span> <span class="n m">05221</span></div><div class="pl"><span class="pil p-wa">NOVO</span></div></div>
+            <div class="ime">Papirnica Sonček</div>
+            <div class="chips"><span class="chip" style="background:#005F94;color:#fff">Palete</span></div>
+            <div class="mer"><div><div class="o">Postavke</div><div class="v m">0 / 8</div></div><div><div class="o">Količina</div><div class="v m">0 / 64<small> kos</small></div></div></div>
+            <div class="np"><div class="bar"><i style="width:0"></i></div><div class="pct m">0%</div></div>
+          </div>
+          <div class="kt" style="--tip:#5B5FC7;opacity:.78">
+            <div class="r1"><div class="nsv"><span class="t">Dobavnica</span> <span class="n m">05224</span></div><div class="pl"><span class="pil p-er"><svg class="i"><use href="#ic-lock"/></svg>Ana</span><span class="pil p-in">V DELU</span></div></div>
+            <div class="ime">Igrače Mavrica</div>
+            <div class="chips"><span class="chip" style="background:#FFF3E0;color:#BF360C">Pick+Bulk</span></div>
+            <div class="mer"><div><div class="o">Postavke</div><div class="v m">7 / 21</div></div><div><div class="o">Količina</div><div class="v m">70 / 210<small> kos</small></div></div></div>
+            <div class="np"><div class="bar"><i style="width:33%"></i></div><div class="pct m">33%</div></div>
+            <div class="zak"><svg class="i"><use href="#ic-lock"/></svg>Nalog je trenutno zaklenjen — ne morete urejati</div>
+          </div>
+        </div>
+        <div class="gb"></div>
+      </div></div></div>
+      <figcaption class="cap"><span data-sl>Domov: odprti nalogi po vrstah, s stanjem in napredkom vsakega.</span><span data-en>Home: open orders by type, with the status and progress of each.</span></figcaption>
+    </figure>
+
+    <!-- 2. Nabiranje (animirano): DocumentScreenTopBar.kt, DocumentLineSheet.kt + ConfirmPanel.kt, BarcodeScanner.kt,
+         DrziGumb.kt, PickFeedbackOverlay.kt; zaporedje po DocumentViewModel.confirmLine (samodejno naslednja vrstica). -->
+    <figure class="telefon" id="tel-nab">
+      <div class="okvir"><div class="ekran"><div class="ds" id="ds-nab" aria-hidden="true">
+        <div class="sb"><span>8:16</span><span class="sp"></span><svg class="i"><use href="#ic-wifi"/></svg><svg class="i"><use href="#ic-sig"/></svg><svg class="i"><use href="#ic-bat"/></svg></div>
+        <div class="tb tbd" style="--tip:#5B5FC7">
+          <div class="zt nz"><svg class="i"><use href="#ic-back"/></svg><span>Nazaj</span></div>
+          <div class="nsl"><div class="t">Dobavnica</div><div class="n m">05218</div></div>
+          <div class="zt"><svg class="i"><use href="#ic-checklist"/></svg><span>Zaključene</span><div class="zn m" id="a-zn">5</div></div>
+          <div class="zt"><div class="skb"><svg class="i"><use href="#ic-qr"/></svg></div><span>Skeniraj</span></div>
+          <div class="zt"><svg class="i" style="color:var(--p)"><use href="#ic-done"/></svg><span>Zaključi</span></div>
+        </div>
+        <div class="ban"><div>Knjigarna Center</div><span>Ljubljana</span></div>
+        <div class="dnp"><div class="r"><span class="l" id="a-npl">5 / 13 vrstic</span><span class="pc m" id="a-npp">38%</span></div><div class="bar"><i id="a-npb" style="width:38%"></i></div></div>
+        <div class="fb" id="a-fb"><div class="fbr"><svg class="i fbi"><use href="#ic-cc"/></svg><div class="fbt"><div class="fn" id="a-fn">Sestavljanka 500 kosov</div><div class="fe m" id="a-fe">EAN 3830000004127</div><div class="fq m" id="a-fq">12 kos → B20302</div><div class="fz">✓ Vrstica zaključena</div></div></div><i class="ftr"><i></i></i></div>
+        <div class="scrim"></div>
+        <div class="sh">
+          <div class="rh"></div>
+          <div class="vs" id="a-vs">
+            <div class="gl"><div class="sl" id="a-th"><svg><use href="#th-puz"/></svg></div><div class="lt" style="margin-left:0">
+              <div class="na" id="a-na">Sestavljanka 500 kosov</div><div class="n1" id="a-n1">Sestavljanka</div>
+              <div class="ean"><span class="e m" id="a-ean">3830000004127</span><span class="kp"><svg class="i"><use href="#ic-copy"/></svg></span></div>
+            </div></div>
+            <div class="nb"><div class="a"><div class="o">NABRATI</div><div class="v m" id="a-nab">12</div></div><div class="b"><div class="o">POLJE</div><div class="v m" id="a-pol">B20302</div></div></div>
+            <div class="znp">Zaloga na polju: <span id="a-zal">148</span> kos</div>
+            <div class="vn">
+              <div class="of k"><span class="lab">Naročeno <span id="a-nar">12</span></span><span class="val m" id="a-qty">12</span></div>
+              <div class="of p"><span class="lab">Polje</span><span class="val m" id="a-pv">B20302</span><svg class="i ok" id="a-ok"><use href="#ic-cc"/></svg><span class="sk" id="a-sk"><svg class="i"><use href="#ic-qr"/></svg></span><svg class="i dd"><use href="#ic-dd"/></svg></div>
+            </div>
+            <div class="po"><div class="c"><div class="o">Potrjeno</div><div class="v m">0</div></div><div class="c"><div class="o">Ostalo</div><div class="v m" id="a-ost">12</div></div></div>
+          </div>
+          <div class="gm"><div class="pr">Prekliči</div><div class="pt" id="a-gb"><i class="fill" id="a-fill"></i><span class="tx">✓ Potrdi</span><span class="flash" id="a-flash"><svg class="i"><use href="#ic-done"/></svg></span></div></div>
+        </div>
+        <div class="scan" id="a-scan">
+          <div class="sb"><span>8:16</span><span class="sp"></span><svg class="i"><use href="#ic-wifi"/></svg><svg class="i"><use href="#ic-sig"/></svg><svg class="i"><use href="#ic-bat"/></svg></div>
+          <div class="stb"><span class="bk"><svg class="i"><use href="#ic-back"/></svg></span>Skeniraj polje</div>
+          <div class="kam"><div class="nal"><div class="crt"></div><div class="m" id="a-sc">B20302</div></div><div class="okv"><i></i></div><div class="nav">Usmerite kamero na črtno kodo</div><div class="blsk" id="a-blsk"></div></div>
+        </div>
+        <div class="gb"></div>
+      </div></div></div>
+      <figcaption class="cap"><span data-sl>Nabiranje: koliko vzeti in s katerega polja, polje se skenira, potrdi se z držanjem gumba.</span><span data-en>Picking: how many to take and from which bin; the bin is scanned and confirmed by holding the button.</span></figcaption>
+      <p class="cap korak"><span data-sl id="k-sl"></span><span data-en id="k-en"></span></p>
+      <button type="button" class="naprej" id="k-naprej" hidden><span data-sl>Naslednji korak</span><span data-en>Next step</span></button>
+    </figure>
+
+    <!-- 3. Prevzem: DocumentScreenBody.kt (napredek), LineCard.kt (veja PREVZEM: Za prevzeti / Prevzeto / Pick polje ali NOVO POLJE) -->
+    <figure class="telefon">
+      <div class="okvir"><div class="ekran"><div class="ds" aria-hidden="true">
+        <div class="sb"><span>8:21</span><span class="sp"></span><svg class="i"><use href="#ic-wifi"/></svg><svg class="i"><use href="#ic-sig"/></svg><svg class="i"><use href="#ic-bat"/></svg></div>
+        <div class="tb tbd" style="--tip:#0077B8">
+          <div class="zt nz"><svg class="i"><use href="#ic-back"/></svg><span>Nazaj</span></div>
+          <div class="nsl"><div class="t">Prevzem</div><div class="n m">01287</div></div>
+          <div class="zt"><svg class="i"><use href="#ic-checklist"/></svg><span>Zaključene</span><div class="zn m">2</div></div>
+          <div class="zt"><div class="skb"><svg class="i"><use href="#ic-qr"/></svg></div><span>Skeniraj</span></div>
+          <div class="zt"><svg class="i" style="color:var(--p)"><use href="#ic-done"/></svg><span>Zaključi</span></div>
+        </div>
+        <div class="dnp"><div class="r"><span class="l">2 / 9 vrstic</span><span class="pc m">22%</span></div><div class="bar"><i style="width:22%"></i></div></div>
+        <div class="sezd">
+          <div class="kt lk" style="--tip:#0077B8">
+            <div class="lr"><div class="sl"><svg><use href="#th-pob"/></svg></div><div class="lt"><div class="na">Pobarvanka z nalepkami</div><div class="n1">Pobarvanka</div><div class="ean"><span class="e m">3830000020493</span><span class="kp"><svg class="i"><use href="#ic-copy"/></svg></span></div></div><span class="ed"><svg class="i"><use href="#ic-edit"/></svg></span></div>
+            <div class="lv"><div class="c"><span class="o">Za prevzeti</span><span class="v m">60</span></div><div class="c"><span class="o">Prevzeto</span><span class="v m">36</span></div><div class="c pp"><span class="o">Pick polje</span><span class="v m">A20101</span></div></div>
+          </div>
+          <div class="kt lk sel" style="--tip:#0077B8">
+            <div class="lr"><div class="sl"><svg class="i"><use href="#ic-inv"/></svg></div><div class="lt"><div class="na">Kartonka Moj prvi dan</div><div class="n1">Kartonka</div><div class="ean"><span class="e m">3830000015581</span><span class="kp"><svg class="i"><use href="#ic-copy"/></svg></span></div></div></div>
+            <div class="lv"><div class="c"><span class="o">Za prevzeti</span><span class="v m">48</span></div><div class="c"><span class="o">Prevzeto</span><span class="v m">0</span></div><div class="c pp nov"><span class="o">Pick polje</span><span class="v m">NOVO POLJE</span></div></div>
+          </div>
+          <div class="kt lk" style="--tip:#0077B8">
+            <div class="lr"><div class="sl"><svg><use href="#th-spo"/></svg></div><div class="lt"><div class="na">Družabna igra Spomin</div><div class="n1">Družabna igra</div><div class="ean"><span class="e m">3830000007319</span><span class="kp"><svg class="i"><use href="#ic-copy"/></svg></span></div></div></div>
+            <div class="lv"><div class="c"><span class="o">Za prevzeti</span><span class="v m">24</span></div><div class="c"><span class="o">Prevzeto</span><span class="v m">0</span></div><div class="c pp"><span class="o">Pick polje</span><span class="v m">C10203</span></div></div>
+          </div>
+          <div class="kt lk" style="--tip:#0077B8">
+            <div class="lr"><div class="sl"><svg><use href="#th-sli"/></svg></div><div class="lt"><div class="na">Slikanica Gozdne živali</div><div class="n1">Slikanica</div><div class="ean"><span class="e m">3830000011835</span><span class="kp"><svg class="i"><use href="#ic-copy"/></svg></span></div></div></div>
+          </div>
+        </div>
+        <div class="gb"></div>
+      </div></div></div>
+      <figcaption class="cap"><span data-sl>Prevzem: vrstice naloga s ciljnim poljem; artikel brez polja dobi oznako »novo polje«.</span><span data-en>Receiving: order lines with the target bin; an item without a bin is marked “new bin”.</span></figcaption>
+    </figure>
+  </div>
+  <div class="okno d3">
+    <div class="vrh"><i></i><i></i><i></i><span data-sl>3D načrt skladišča · zasedenost</span><span data-en>3D warehouse plan · occupancy</span></div>
+    <div class="fig"><svg id="d3" aria-label="3D načrt skladišča"></svg></div>
+    <div class="leg"><span><i style="background:#c79f63"></i><span data-sl>zasedeno</span><span data-en>occupied</span></span><span><i style="background:#2a9d6a"></i><span data-sl>prosto</span><span data-en>free</span></span><span><i style="background:#a4123f"></i><span data-sl>brez gibanja več kot 180 dni</span><span data-en>no movement for 180+ days</span></span><span><i style="background:#f5c518"></i><span data-sl>pot naloga</span><span data-en>order route</span></span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2><span data-sl>Tehnično</span><span data-en>Under the hood</span></h2>
+  <p class="lead"><span data-sl>Sistem teče pri vas, podatki ostanejo v vaši hiši.</span><span data-en>It runs on your premises; your data stays in-house.</span></p>
+  <div class="teh" id="teh"></div>
+</div></section>
+
+<section class="band kon" id="kontakt"><div class="wrap">
+  <div>
+    <h2><span data-sl>Pokažemo vam na vaših podatkih</span><span data-en>We'll show you on your own data</span></h2>
+    <p><span data-sl>Pišite nam, dogovorimo se za predstavitev in pregled vašega skladišča. Cena je po dogovoru, glede na obseg in povezave.</span><span data-en>Write to us to arrange a demo and a look at your warehouse. Pricing is by agreement, depending on scope and integrations.</span></p>
+  </div>
+  <form class="kart obr" id="obr" novalidate>
+    <input type="checkbox" name="botcheck" class="past" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label><span data-sl>Ime in priimek</span><span data-en>Name</span><input name="ime" required autocomplete="name"></label>
+    <label><span data-sl>Podjetje</span><span data-en>Company</span><input name="podjetje" autocomplete="organization"></label>
+    <label><span data-sl>E-pošta</span><span data-en>Email</span><input name="email" type="email" required autocomplete="email"></label>
+    <label><span data-sl>Telefon (neobvezno)</span><span data-en>Phone (optional)</span><input name="telefon" type="tel" autocomplete="tel"></label>
+    <label class="cela"><span data-sl>Sporočilo</span><span data-en>Message</span><textarea name="sporocilo" rows="4" required></textarea></label>
+    <button type="submit" class="cta"><span data-sl>Pošlji povpraševanje</span><span data-en>Send enquiry</span></button>
+    <p class="stanje" id="obr-st" role="status"></p>
+    <p class="tel-k"><span data-sl>Ali pokličite:</span><span data-en>Or call:</span> <a href="tel:+38640988800">040 988 800</a></p>
+  </form>
+</div></section>
+<footer>DreamShift WMS · <span data-sl>slike zaslonov so ilustracije s testnimi podatki</span><span data-en>screens are illustrations with sample data</span></footer>
+
+<script>
+{
+const FUN=[
+ ['Prevzem','Receiving','Prevzem s skenerjem po dobavnici ali naročilu, predlog prostega paletnega mesta glede na višino palete, nalepke in paletni listi.','Scan-based receiving against delivery notes or orders, a suggested free pallet slot based on pallet height, labels and pallet sheets.'],
+ ['Zaloga po lokacijah','Stock by location','Vsak kos na polju, nivoju in paleti; FIFO po datumu prevzema, karantena, zgodovina gibanja vsakega artikla.','Every item on its bin, level and pallet; FIFO by receipt date, quarantine, full movement history per item.'],
+ ['Nabiranje s skenerjem','Scanner picking','Android aplikacija vodi delavca po najkrajši poti med regali, potrdi vsako polje in količino, prijava s PIN kodo.','An Android app guides the picker along the shortest route, confirms every bin and quantity, PIN sign-in.'],
+ ['Inventura','Stocktaking','Popis po poljih ali artiklih s skenerjem, razlike takoj vidne, popravek zaloge z zapisom kdo in kdaj.','Count by bin or item with the scanner, differences shown at once, stock corrections logged with who and when.'],
+ ['Več skladišč','Multiple warehouses','Zaloga oddaljenih skladišč, transferji med njimi in predlogi, kaj prenesti, preden zmanjka.','Stock in remote warehouses, transfers between them and suggestions on what to move before it runs out.'],
+ ['3D načrt skladišča','3D warehouse plan','Regali v 3D: zasedenost, prosta mesta, obiskanost polj, mirujoča zaloga, predvajanje poti naloga in sprehod med regali.','Racks in 3D: occupancy, free slots, bin visits, idle stock, order route replay and a walk-through between racks.'],
+ ['Poročila','Reports','ABC analiza, starost zaloge, predlog minimumov iz dejanske izdaje, učinek delavcev in prehojeni metri.','ABC analysis, stock age, minimum-stock suggestions from real outflow, picker performance and distance walked.'],
+ ['Povezava z ERP','ERP integration','Prevzemi in dobavnice se izmenjujejo z ERP prek XML; status dokumentov je viden v obeh sistemih.','Receipts and delivery notes are exchanged with your ERP via XML; document status is visible in both systems.'],
+];
+const TEH=[
+ ['Na vašem strežniku','On your server','Docker namestitev, šifrirana povezava (TLS), dostop samo iz vašega omrežja.','Docker deployment, encrypted connection (TLS), reachable only from your network.'],
+ ['Vloge in varnost','Roles and security','Administrator in skladiščnik, zaklep po neuspelih prijavah, dnevnik sprememb.','Administrator and warehouse roles, lockout after failed sign-ins, audit log.'],
+ ['Varnostne kopije','Backups','Samodejna nočna varnostna kopija baze in redna vaja obnove.','Automatic nightly database backup and regular restore drills.'],
+ ['Nadzor','Monitoring','Metrike in opozorila po e-pošti, ko kaj ne teče, kot bi moralo.','Metrics and email alerts when something isn’t running as it should.'],
+];
+const ART=[['3830000004127','Sestavljanka 500 kosov','Jigsaw puzzle 500 pcs','B20302',148,1],['3830000011835','Slikanica Gozdne živali','Picture book Forest animals','C10100',62,1],['3830000020493','Pobarvanka z nalepkami','Sticker colouring book','A40201',8,0],['3830000007319','Družabna igra Spomin','Memory board game','D20503',240,1],['3830000015581','Kartonka Moj prvi dan','Board book My first day','F10001',31,1]];
+const L=()=>document.documentElement.lang==='en'?1:0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function risi(){
+ const e=L();
+ document.getElementById('fun').innerHTML=FUN.map(f=>`<div><h3>${esc(f[e])}</h3><p>${esc(f[2+e])}</p></div>`).join('');
+ document.getElementById('teh').innerHTML=TEH.map(f=>`<div><h3>${esc(f[e])}</h3><p>${esc(f[2+e])}</p></div>`).join('');
+ document.getElementById('tab').innerHTML=ART.map(a=>`<tr><td><code>${a[0]}</code></td><td>${esc(a[1+e])}</td><td class="hide-s">${a[3]}</td><td class="n">${a[4].toLocaleString(e?'en':'sl-SI')}</td><td>${a[5]?`<span class="tag t-ok">${e?'OK':'v redu'}</span>`:`<span class="tag t-n">${e?'Low':'nizka'}</span>`}</td></tr>`).join('');
+}
+function jezik(j){
+ document.documentElement.lang=j;
+ document.getElementById('b-sl').setAttribute('aria-pressed',j==='sl');
+ document.getElementById('b-en').setAttribute('aria-pressed',j==='en');
+ try{localStorage.setItem('ds-jezik',j)}catch(_){}
+ risi();
+}
+document.getElementById('b-sl').addEventListener('click',()=>jezik('sl'));
+document.getElementById('b-en').addEventListener('click',()=>jezik('en'));
+let zac='sl';try{zac=localStorage.getItem('ds-jezik')||((navigator.language||'sl').startsWith('sl')?'sl':'en')}catch(_){}
+jezik(zac==='en'?'en':'sl');
+
+// 3D načrt: izometrične vrste polj, barve po zasedenosti; pot naloga
+const s=document.getElementById('d3');
+const BARVE=['#c79f63','#c79f63','#c79f63','#2a9d6a','#c79f63','#a4123f','#c79f63'];
+function d3(){
+ const W=s.clientWidth,H=s.clientHeight; if(!W||!H) return;
+ const k=Math.min(W/900,H/330)*1.0, ox=W/2, oy=H*0.18;
+ const iso=(x,y,z)=>[ox+(x-y)*0.866*k, oy+(x+y)*0.5*k - z*k];
+ let out='';
+ const poly=(pts,f,o)=>`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}z" style="fill:${f}"${o?` opacity="${o}"`:''}/>`;
+ out+=poly([iso(-40,-40,0),iso(560,-40,0),iso(560,420,0),iso(-40,420,0)],'var(--tla)');
+ let i=0;
+ for(let r=0;r<5;r++){
+  const y=r*80;
+  for(let c=0;c<10;c++){
+   const x=c*50;
+   for(let n=0;n<3;n++){
+    const z=n*34, h=26, w=44, d=30;
+    const b=BARVE[(i++*7+r*3+n)%BARVE.length];
+    out+=poly([iso(x,y,z+h),iso(x+w,y,z+h),iso(x+w,y+d,z+h),iso(x,y+d,z+h)],b);
+    out+=poly([iso(x,y+d,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x,y+d,z+h)],b,.82);
+    out+=poly([iso(x+w,y,z),iso(x+w,y+d,z),iso(x+w,y+d,z+h),iso(x+w,y,z+h)],b,.66);
+   }
+  }
+ }
+ const pot=[[520,400],[520,55],[260,55],[260,135],[90,135],[90,215],[350,215]].map(([x,y])=>iso(x,y,2));
+ out+=`<path class="pot" d="M${pot.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#f5c518" stroke-width="${Math.max(2,3*k)}" stroke-linejoin="round"/>`;
+ const kon=pot[pot.length-1];
+ out+=`<circle cx="${kon[0].toFixed(1)}" cy="${kon[1].toFixed(1)}" r="${Math.max(4,6*k)}" fill="#f5c518" stroke="#16202b" stroke-width="1.5"/>`;
+ s.innerHTML=out;
+}
+const ro=new ResizeObserver(d3);ro.observe(s);d3();
+}
+</script>
+<script>
+// Animirano nabiranje (telefon 2): koraki kot v aplikaciji (ConfirmPanel + DocumentViewModel.confirmLine):
+// odprta vrstica -> skener »Skeniraj polje« -> kljukica ob polju -> držanje »Potrdi« -> obvestilo o potrditvi
+// in samodejno naslednja vrstica. Testni podatki. Ustavi se zunaj vidnega polja in na skritem zavihku.
+{
+const ds=document.getElementById('ds-nab');
+if(ds){
+const $=id=>document.getElementById(id);
+const A=[
+ {na:'Sestavljanka 500 kosov',n1:'Sestavljanka',ean:'3830000004127',nab:12,pol:'B20302',zal:148,th:'th-puz'},
+ {na:'Slikanica Gozdne živali',n1:'Slikanica',ean:'3830000011835',nab:6,pol:'B20405',zal:62,th:'th-sli'},
+ {na:'Družabna igra Spomin',n1:'Družabna igra',ean:'3830000007319',nab:4,pol:'B30112',zal:240,th:'th-spo'}];
+const VSEH=13,ZAC=5;
+const KOR=[
+ ['Odprta vrstica: koliko nabrati in s katerega polja','Line opened: how many to pick and from which bin'],
+ ['Skeniranje polja: »Usmerite kamero na črtno kodo«','Scanning the bin label with the camera'],
+ ['Polje potrjeno: zelena kljukica ob polju','Bin confirmed: green tick next to the bin'],
+ ['Drži »Potrdi«, dokler se gumb ne napolni','Hold “Confirm” until the button fills'],
+ ['Potrjeno, odpre se naslednja vrstica','Confirmed; the next line opens']];
+const DUR=[2000,2000,1500,1900,2600];
+const fill=$('a-fill'),flash=$('a-flash'),gb=$('a-gb'),sk=$('a-sk'),ok=$('a-ok'),vs=$('a-vs'),scan=$('a-scan'),fb=$('a-fb'),blsk=$('a-blsk'),btn=$('k-naprej');
+const rm=matchMedia('(prefers-reduced-motion: reduce)');
+let i=0,k=0,tim=[],tece=false,vidno=false;
+const poz=(f,ms)=>tim.push(setTimeout(f,ms));
+const pocisti=()=>{tim.forEach(clearTimeout);tim=[]};
+function artikel(a){
+ $('a-th').innerHTML='<svg><use href="#'+a.th+'"/></svg>';
+ $('a-na').textContent=a.na;$('a-n1').textContent=a.n1;$('a-ean').textContent=a.ean;
+ $('a-nab').textContent=a.nab;$('a-pol').textContent=a.pol;$('a-zal').textContent=a.zal;
+ $('a-nar').textContent=a.nab;$('a-qty').textContent=a.nab;$('a-pv').textContent=a.pol;$('a-ost').textContent=a.nab;$('a-sc').textContent=a.pol;
+}
+function napredek(d){
+ const p=Math.floor(d*100/VSEH);
+ $('a-zn').textContent=d;$('a-npl').textContent=d+' / '+VSEH+' vrstic';$('a-npp').textContent=p+'%';$('a-npb').style.width=p+'%';
+}
+function korak(anim){
+ pocisti();
+ scan.classList.remove('on');fb.classList.remove('on');ok.classList.remove('skr');sk.classList.remove('dol');gb.classList.remove('dol');
+ fill.classList.remove('go','pol');flash.classList.remove('on');blsk.classList.remove('on');vs.classList.remove('fade');
+ $('k-sl').textContent='Korak '+(k+1)+'/5: '+KOR[k][0];$('k-en').textContent='Step '+(k+1)+'/5: '+KOR[k][1];
+ const a=A[i],nasl=A[(i+1)%A.length];
+ artikel(a);napredek(ZAC+i);
+ if(k===1){
+  if(anim){sk.classList.add('dol');poz(()=>{sk.classList.remove('dol');scan.classList.add('on')},300);poz(()=>blsk.classList.add('on'),1350)}
+  else scan.classList.add('on');
+ }else if(k===2){
+  if(anim){ok.classList.add('skr');poz(()=>ok.classList.remove('skr'),300)}
+ }else if(k===3){
+  if(anim){gb.classList.add('dol');poz(()=>fill.classList.add('go'),150);poz(()=>{gb.classList.remove('dol');flash.classList.add('on')},760);poz(()=>fill.classList.remove('go'),1250)}
+  else fill.classList.add('pol');
+ }else if(k===4){
+  napredek(ZAC+i+1);
+  $('a-fn').textContent=a.na;$('a-fe').textContent='EAN '+a.ean;$('a-fq').textContent=a.nab+' kos → '+a.pol;
+  fb.classList.add('on');
+  if(anim){vs.classList.add('fade');poz(()=>{artikel(nasl);vs.classList.remove('fade')},220);poz(()=>fb.classList.remove('on'),DUR[4]-350)}
+  else artikel(nasl);
+ }
+ if(anim) poz(naprej,DUR[k]);
+}
+function naprej(){
+ if(k===4){k=0;i=(i+1)%A.length}else k++;
+ korak(tece);
+}
+function posodobi(){
+ const naj=vidno&&!document.hidden&&!rm.matches;
+ if(naj&&!tece){tece=true;korak(true)}
+ else if(!naj&&tece){tece=false;pocisti()}
+}
+function nacin(){
+ ds.classList.toggle('brez',rm.matches);
+ btn.hidden=!rm.matches;
+ if(rm.matches){tece=false;korak(false)}else posodobi();
+}
+btn.addEventListener('click',naprej);
+if(rm.addEventListener)rm.addEventListener('change',nacin);
+document.addEventListener('visibilitychange',posodobi);
+if('IntersectionObserver' in window){
+ new IntersectionObserver(e=>{vidno=e[e.length-1].isIntersecting;posodobi()},{threshold:.3}).observe($('tel-nab'));
+}else{vidno=true}
+korak(false);nacin();
+}
+}
+</script>
+<script>
+{
+// Web3Forms: ključ je javen po zasnovi (prejemnikov e-naslov ostane skrit pri Web3Forms).
+const KLJUC='';
+const f=document.getElementById('obr'), st=document.getElementById('obr-st');
+const en=()=>document.documentElement.lang==='en';
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!f.reportValidity()) return;
+  if(f.botcheck.checked) return;
+  if(!KLJUC){ st.textContent=en()?'The form is not active yet. Please call 040 988 800.':'Obrazec še ni aktiven. Pokličite 040 988 800.'; return; }
+  const gumb=f.querySelector('button'); gumb.disabled=true;
+  st.textContent=en()?'Sending…':'Pošiljam …';
+  const p=Object.fromEntries(new FormData(f));
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:KLJUC,subject:'DreamShift povpraševanje: '+(p.podjetje||p.ime),from_name:'DreamShift stran',
+        replyto:p.email,ime:p.ime,podjetje:p.podjetje,email:p.email,telefon:p.telefon,sporocilo:p.sporocilo,botcheck:false})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.success){ f.reset(); st.textContent=en()?'Thank you, we will get back to you shortly.':'Hvala, odgovorimo vam v kratkem.'; }
+    else st.textContent=en()?'Sending failed. Please call 040 988 800.':'Pošiljanje ni uspelo. Pokličite 040 988 800.';
+  }catch(_){ st.textContent=en()?'Sending failed. Please call 040 988 800.':'Pošiljanje ni uspelo. Pokličite 040 988 800.'; }
+  finally{ gumb.disabled=false; }
+});
+}
+</script>
+</body>
+</html>
