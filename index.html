@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DreamShift WMS</title>
-<meta name="description" content="DreamShift: sistem za upravljanje skladišča z Android skenerjem, 3D načrtom skladišča in povezavo z ERP.">
+<title>DreamShift · WMS, DreamFlow, DreamLogi</title>
+<meta name="description" content="DreamShift: trije povezani sistemi. WMS za skladišče z Android skenerjem in 3D načrtom, DreamFlow za pisarno in roboti za ERP, DreamLogi za prevoze.">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -419,6 +419,47 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
 @media (max-width:760px){.mock{grid-template-columns:minmax(0,1fr)}.mside{display:none}.mtop .msearch{display:none}}
 @media (max-width:600px){.fun,.teh,.obr{grid-template-columns:minmax(0,1fr)}.hide-s{display:none}.top .btn.primary{display:none}.kpi .spark{display:none}.canvas{gap:56px}}
 @media (max-width:380px){.kpis{grid-template-columns:minmax(0,1fr)}}
+/* ── trije izdelki (WMS, DreamFlow, DreamLogi) ── */
+.izd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.izd .card{display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:border-color .12s,background .12s}
+.izd .card:hover{border-color:var(--accent-line);background:var(--surface)}
+.izd .vrh{display:flex;align-items:center;gap:12px}
+.izd h3{font-size:17px;font-weight:600;letter-spacing:-0.02em;line-height:1.2}
+.izd h3 small{display:block;font:500 10px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.izd p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.55;flex:1}
+.izd .vec{font:500 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+/* živčevje: kartica s shemo povezav (vedno temen »zaslon« kot film) in gumb na 3D stran */
+.ziv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center}
+.ziv .tocke{margin:14px 0 18px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ziv .tocke li{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--ink-2)}
+.ziv .tocke li::before{content:"›";font-family:var(--font-mono);color:var(--accent-ink);font-weight:600}
+.shema{position:relative;display:block;border:1px solid var(--line);border-radius:var(--radius);background:oklch(0.16 0.015 250);overflow:hidden;text-decoration:none}
+.shema::before,.shema::after{content:"";position:absolute;width:8px;height:8px;border-color:var(--accent);pointer-events:none;opacity:.7;z-index:1}
+.shema::before{top:-1px;left:-1px;border-top:1px solid;border-left:1px solid}
+.shema::after{bottom:-1px;right:-1px;border-bottom:1px solid;border-right:1px solid}
+.shema svg{display:block;width:100%;height:auto}
+.shema .ln{fill:none;stroke-width:1.4;stroke-linecap:round;opacity:.75}
+.shema .nd{stroke-width:1.5}
+.shema text{font:500 11px "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;fill:#dfe7f5;text-anchor:middle}
+.shema text.s{font-size:9px;fill:#8592ab;letter-spacing:.08em}
+.shema .oz{position:absolute;left:12px;bottom:10px;font:500 10px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:#8592ab}
+@media (prefers-reduced-motion:no-preference){.shema .ln.t{stroke-dasharray:5 7;animation:tece 1.6s linear infinite}}
+/* DreamFlow / DreamLogi: funkcije v treh stolpcih + maketa zaslona */
+.fun.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mkl{width:28px;height:28px;border-radius:var(--radius);flex:none;display:grid;place-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-ink);font:600 11px var(--font-mono);letter-spacing:0}
+.mnav .si[data-active=true]{background:var(--ink);color:var(--bg)}
+:root[data-theme=dark] .mnav .si[data-active=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mnav .si[data-active=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}}
+.mkpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mkpi div{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.mkpi span{font:500 9.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.mkpi b{font:500 20px/1.1 var(--font-mono);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.obr select{font:400 15px var(--font-sans);color:var(--ink);padding:9px 11px;min-height:40px;border-radius:4px;border:1px solid var(--line);background:var(--surface);width:100%}
+.obr select:focus{outline:none;border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+@media (max-width:1100px){.fun.f3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.ziv{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.izd{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.fun.f3{grid-template-columns:minmax(0,1fr)}.mkpi b{font-size:16px}.mkpi div{padding:8px}}
 </style>
 </head>
 <body>
@@ -450,21 +491,29 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   <symbol id="u-server" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="4.5" rx="1"/><rect x="2" y="9" width="12" height="4.5" rx="1"/><path d="M4.5 4.75h.01M4.5 11.25h.01"/></symbol>
   <symbol id="u-shield" viewBox="0 0 16 16"><path d="M8 1.5l5 2v4c0 3.2-2.2 5.6-5 6.5-2.8-.9-5-3.3-5-6.5v-4z"/><path d="M5.8 8l1.6 1.6L10.4 6.5"/></symbol>
   <symbol id="u-db" viewBox="0 0 16 16"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2"/></symbol>
+  <symbol id="u-truck" viewBox="0 0 16 16"><path d="M1.5 4h8.5v7.5H1.5z"/><path d="M10 6.5h2.8l1.7 2.3v2.7H10"/><circle cx="4.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/></symbol>
+  <symbol id="u-bot" viewBox="0 0 16 16"><rect x="3" y="5" width="10" height="8" rx="2"/><path d="M8 2.5V5M6 9h.01M10 9h.01M1.5 8.5v2M14.5 8.5v2"/></symbol>
+  <symbol id="u-sign" viewBox="0 0 16 16"><path d="M2 12.5c2-3 3.5-6 4.5-6s-1 5 .5 5 2-3 3-3 .5 2 1.5 2 1.5-1 2.5-1"/><path d="M2 14.5h12"/></symbol>
   <symbol id="u-mail" viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="M2 4l6 5 6-5"/></symbol>
 </defs></svg>
 
 <div class="app">
 <aside class="side" aria-label="Meni">
-  <a class="brand" href="#pregled"><img class="logo" src="logo.png" alt="" width="36" height="36"><span class="ime">DreamShift<small>Warehouse</small></span></a>
+  <a class="brand" href="#pregled"><img class="logo" src="logo.png" alt="" width="36" height="36"><span class="ime">DreamShift<small>WMS · Flow · Logi</small></span></a>
   <nav class="snav" id="snav">
-    <div class="sgl"><span data-sl>Sistem</span><span data-en>Product</span></div>
+    <div class="sgl"><span data-sl>Izdelki</span><span data-en>Products</span></div>
     <a class="si" href="#pregled" data-s="pregled"><svg class="ico"><use href="#u-grid"/></svg><span data-sl>Pregled</span><span data-en>Overview</span></a>
+    <a class="si" href="#zivcevje" data-s="zivcevje"><svg class="ico"><use href="#u-pulse"/></svg><span data-sl>Živčevje</span><span data-en>Nervous system</span></a>
+    <div class="sgl">DreamShift WMS</div>
+    <a class="si" href="#wms" data-s="wms"><svg class="ico"><use href="#u-wh"/></svg><span data-sl>Skladišče</span><span data-en>Warehouse</span></a>
     <a class="si" href="#pot" data-s="pot"><svg class="ico"><use href="#u-route"/></svg><span data-sl>Pot blaga</span><span data-en>How goods move</span></a>
     <a class="si" href="#funkcije" data-s="funkcije"><svg class="ico"><use href="#u-box"/></svg><span data-sl>Funkcije</span><span data-en>Features</span></a>
-    <div class="sgl"><span data-sl>Zasloni</span><span data-en>Screens</span></div>
     <a class="si" href="#admin" data-s="admin"><svg class="ico"><use href="#u-file"/></svg><span data-sl>Spletni admin</span><span data-en>Web admin</span></a>
     <a class="si" href="#android" data-s="android"><svg class="ico"><use href="#u-phone"/></svg><span data-sl>Android skener</span><span data-en>Android scanner</span></a>
     <a class="si" href="#nacrt" data-s="nacrt"><svg class="ico"><use href="#u-plan"/></svg><span data-sl>3D načrt</span><span data-en>3D plan</span></a>
+    <div class="sgl"><span data-sl>Pisarna in prevozi</span><span data-en>Office &amp; transport</span></div>
+    <a class="si" href="#flow" data-s="flow"><svg class="ico"><use href="#u-swap"/></svg>DreamFlow</a>
+    <a class="si" href="#logi" data-s="logi"><svg class="ico"><use href="#u-truck"/></svg>DreamLogi</a>
     <div class="sgl"><span data-sl>Več</span><span data-en>More</span></div>
     <a class="si" href="#tehnika" data-s="tehnika"><svg class="ico"><use href="#u-settings"/></svg><span data-sl>Tehnično</span><span data-en>Under the hood</span></a>
     <a class="si" href="#kontakt" data-s="kontakt"><svg class="ico"><use href="#u-mail"/></svg><span data-sl>Povpraševanje</span><span data-en>Enquiry</span></a>
@@ -484,13 +533,81 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
 
 <main class="canvas">
   <section class="hero" id="pregled">
-    <span class="pill"><span class="dot"></span><span data-sl>WMS · Android skener · 3D načrt</span><span data-en>WMS · Android scanner · 3D plan</span></span>
-    <h1><span data-sl>Skladišče, ki ve, kje je vsak kos.</span><span data-en>A warehouse that knows where every item is.</span></h1>
-    <p class="uvod"><span data-sl>DreamShift je sistem za upravljanje skladišča: prevzem, zaloga po lokacijah, nabiranje z Android skenerjem, inventura in poročila. Povezan z vašim ERP in nameščen na vašem strežniku.</span><span data-en>DreamShift is a warehouse management system: receiving, stock by location, picking with an Android scanner, stocktaking and reports. Connected to your ERP and installed on your own server.</span></p>
+    <span class="pill"><span class="dot"></span>WMS · DreamFlow · DreamLogi</span>
+    <h1><span data-sl>Skladišče, pisarna in prevozi v enem toku.</span><span data-en>Warehouse, office and transport in one flow.</span></h1>
+    <p class="uvod"><span data-sl>Trije povezani sistemi: DreamShift WMS vodi skladišče, DreamFlow pisarno in vnos v ERP, DreamLogi prevoze. Delijo artikle in dokumente, zato se podatek vnese enkrat. Vse teče na vašem strežniku.</span><span data-en>Three connected systems: DreamShift WMS runs the warehouse, DreamFlow the office and ERP entry, DreamLogi the transport. They share items and documents, so data is entered once. Everything runs on your own server.</span></p>
     <div class="akc">
       <a class="btn primary vel" href="#kontakt"><span data-sl>Dogovorite se za predstavitev</span><span data-en>Book a demo</span></a>
-      <a class="btn vel" href="#admin"><span data-sl>Poglejte zaslone</span><span data-en>See the screens</span></a>
+      <a class="btn vel" href="#zivcevje"><span data-sl>Kako so povezani</span><span data-en>How they connect</span></a>
     </div>
+    <div class="izd">
+      <a class="card" href="#wms"><div class="vrh"><span class="sicon"><svg class="ico"><use href="#u-wh"/></svg></span><h3>DreamShift WMS<small><span data-sl>Skladišče</span><span data-en>Warehouse</span></small></h3></div>
+        <p><span data-sl>Prevzem, zaloga po poljih, nabiranje z Android skenerjem, inventura in 3D načrt skladišča.</span><span data-en>Receiving, stock by bin, picking with an Android scanner, stocktaking and a 3D warehouse plan.</span></p>
+        <span class="vec"><span data-sl>Več o WMS</span><span data-en>More on WMS</span> →</span></a>
+      <a class="card" href="#flow"><div class="vrh"><span class="sicon"><svg class="ico"><use href="#u-bot"/></svg></span><h3>DreamFlow<small><span data-sl>Pisarna in ERP</span><span data-en>Office &amp; ERP</span></small></h3></div>
+        <p><span data-sl>Vračila, naročila in razdelilniki, mere in palete, ure ekipe ter roboti, ki namesto človeka vnašajo dokumente v ERP.</span><span data-en>Returns, orders and allocation lists, dimensions and pallets, team hours, and robots that enter documents into your ERP for you.</span></p>
+        <span class="vec"><span data-sl>Več o DreamFlow</span><span data-en>More on DreamFlow</span> →</span></a>
+      <a class="card" href="#logi"><div class="vrh"><span class="sicon"><svg class="ico"><use href="#u-truck"/></svg></span><h3>DreamLogi<small><span data-sl>Logistika</span><span data-en>Logistics</span></small></h3></div>
+        <p><span data-sl>Prevozni nalogi in pošiljke, CMR za tisk, podpis voznika na telefonu in sledenje s povezavo za deljenje.</span><span data-en>Transport orders and shipments, print-ready CMR, driver signature on the phone and tracking with a share link.</span></p>
+        <span class="vec"><span data-sl>Več o DreamLogi</span><span data-en>More on DreamLogi</span> →</span></a>
+    </div>
+  </section>
+
+  <section class="sec" id="zivcevje">
+    <div class="ziv">
+      <div class="glava"><span class="kicker">01</span><h2><span data-sl>Živčevje</span><span data-en>Nervous system</span></h2>
+        <p><span data-sl>Trije sistemi niso trije otoki. Skladišče, pisarna in prevozi si podajajo artikle, zalogo, palete in dokumente, roboti pa jih vnašajo v ERP. Poglejte celotno mrežo v 3D.</span><span data-en>Three systems, not three islands. Warehouse, office and transport pass items, stock, pallets and documents to each other, and robots enter them into the ERP. See the whole network in 3D.</span></p>
+        <ul class="tocke">
+          <li><span data-sl>WMS ↔ DreamFlow: zaloga, kontrola zaloge, mere in teže artiklov</span><span data-en>WMS ↔ DreamFlow: stock, stock checks, item dimensions and weights</span></li>
+          <li><span data-sl>DreamLogi bere palete in teže iz WMS</span><span data-en>DreamLogi reads pallets and weights from the WMS</span></li>
+          <li><span data-sl>DreamFlow ↔ ERP: roboti vnašajo dobavnice, račune in odjave</span><span data-en>DreamFlow ↔ ERP: robots enter delivery notes, invoices and sales reports</span></li>
+        </ul>
+        <div class="akc"><a class="btn primary" href="zivcevje.html"><svg class="ico"><use href="#u-pulse"/></svg><span data-sl>Odpri živčevje v 3D</span><span data-en>Open the 3D view</span> →</a></div>
+      </div>
+      <a class="shema" href="zivcevje.html" aria-label="Živčevje sistemov v 3D">
+        <svg viewBox="0 0 520 330" role="img" aria-hidden="true">
+          <g class="ln">
+            <path class="ln t" d="M120 120 Q190 60 260 80" stroke="#5ee0c8"/>
+            <path class="ln t" d="M260 80 Q330 60 400 120" stroke="#5ee0c8"/>
+            <path class="ln" d="M120 120 Q260 175 400 120" stroke="#5ee0c8" stroke-dasharray="2 5"/>
+            <path class="ln t" d="M260 80 L260 160" stroke="#b18cff"/>
+            <path class="ln t" d="M260 160 L260 250" stroke="#ffb347"/>
+            <path class="ln" d="M120 120 Q150 230 260 250" stroke="#ffb347" stroke-dasharray="2 5"/>
+            <path class="ln" d="M120 120 L60 210" stroke="#9aa7bf"/>
+            <path class="ln" d="M400 120 L460 210" stroke="#9aa7bf"/>
+            <path class="ln" d="M260 80 L400 40" stroke="#ffd166" stroke-dasharray="2 5"/>
+            <path class="ln" d="M190 175 L260 160 L330 175" stroke="#b18cff"/>
+          </g>
+          <g class="nd">
+            <circle cx="120" cy="120" r="22" fill="#5ee0c81f" stroke="#5ee0c8"/>
+            <circle cx="260" cy="80" r="24" fill="#5ee0c81f" stroke="#5ee0c8"/>
+            <circle cx="400" cy="120" r="20" fill="#5ee0c81f" stroke="#5ee0c8"/>
+            <circle cx="260" cy="250" r="24" fill="#ffb3471f" stroke="#ffb347"/>
+            <circle cx="260" cy="160" r="9" fill="#b18cff33" stroke="#b18cff"/>
+            <circle cx="190" cy="175" r="6" fill="#b18cff33" stroke="#b18cff"/>
+            <circle cx="330" cy="175" r="6" fill="#b18cff33" stroke="#b18cff"/>
+            <circle cx="60" cy="210" r="8" fill="#9aa7bf22" stroke="#9aa7bf"/>
+            <circle cx="460" cy="210" r="8" fill="#9aa7bf22" stroke="#9aa7bf"/>
+            <circle cx="400" cy="40" r="7" fill="#ffd16622" stroke="#ffd166"/>
+          </g>
+          <text x="120" y="160">WMS</text>
+          <text x="260" y="40">DREAMFLOW</text>
+          <text x="400" y="158">DREAMLOGI</text>
+          <text x="260" y="292">ERP</text>
+          <text x="260" y="139" class="s" data-sl>ROBOTI</text><text x="260" y="139" class="s" data-en>ROBOTS</text>
+          <text x="60" y="234" class="s" data-sl>SKENERJI</text><text x="60" y="234" class="s" data-en>SCANNERS</text>
+          <text x="460" y="234" class="s">CMR</text>
+          <text x="440" y="28" class="s" data-sl>E-POŠTA</text><text x="440" y="28" class="s" data-en>EMAIL</text>
+        </svg>
+        <span class="oz"><span data-sl>Shema · klik odpre 3D pogled</span><span data-en>Diagram · click for the 3D view</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" id="wms">
+    <div class="glava"><span class="kicker">02 · DreamShift WMS</span><h2><span data-sl>Skladišče, ki ve, kje je vsak kos</span><span data-en>A warehouse that knows where every item is</span></h2>
+      <p><span data-sl>DreamShift WMS je sistem za upravljanje skladišča: prevzem, zaloga po lokacijah, nabiranje z Android skenerjem, inventura in poročila. Povezan z vašim ERP in nameščen na vašem strežniku.</span><span data-en>DreamShift WMS is a warehouse management system: receiving, stock by location, picking with an Android scanner, stocktaking and reports. Connected to your ERP and installed on your own server.</span></p>
+      <div class="akc" style="margin-top:8px"><a class="btn" href="#admin"><span data-sl>Poglejte zaslone</span><span data-en>See the screens</span></a></div></div>
     <figure class="film">
       <div class="okno">
         <video id="film" muted loop playsinline controls preload="none" poster="film/dreamshift-sl.jpg" aria-label="Predstavitveni film DreamShift">
@@ -501,7 +618,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
           <button type="button" id="f-zvok"><svg class="ico"><use href="#u-mute"/></svg><span class="t" aria-hidden="true"></span></button>
         </div>
       </div>
-      <figcaption><span data-sl>Predstavitveni film · 40 s · testni podatki</span><span data-en>Product film · 40 s · sample data</span></figcaption>
+      <figcaption><span data-sl>Predstavitveni film DreamShift WMS · 40 s · testni podatki</span><span data-en>DreamShift WMS product film · 40 s · sample data</span></figcaption>
     </figure>
     <div class="kpis" aria-label="Nadzorna plošča, testni podatki">
       <div class="kpi"><div class="lab"><svg class="ico"><use href="#u-clip"/></svg><span data-sl>Odprta dela</span><span data-en>Open work</span></div>
@@ -515,11 +632,11 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
       <div class="kpi"><div class="lab"><svg class="ico"><use href="#u-route"/></svg><span data-sl>Prehojeno</span><span data-en>Distance walked</span></div>
         <div class="val" id="kpi-pot">6,4<sub>km</sub></div><div class="del"><span data-sl>danes, po hodnikih</span><span data-en>today, along the aisles</span></div></div>
     </div>
-    <p class="opomba"><span data-sl>Nadzorna plošča · testni podatki</span><span data-en>Dashboard · sample data</span></p>
+    <p class="opomba"><span data-sl>Nadzorna plošča WMS · testni podatki</span><span data-en>WMS dashboard · sample data</span></p>
   </section>
 
   <section class="sec" id="pot">
-    <div class="glava"><span class="kicker">01</span><h2><span data-sl>Pot blaga</span><span data-en>How goods move</span></h2>
+    <div class="glava"><span class="kicker">03 · DreamShift WMS</span><h2><span data-sl>Pot blaga</span><span data-en>How goods move</span></h2>
       <p><span data-sl>Od tovornjaka do palete za kupca: vsak korak je skeniran, zato sistem vedno ve, kje je kos. Podrsajte in sledite enemu artiklu.</span><span data-en>From the truck to the customer's pallet: every step is scanned, so the system always knows where an item is. Scroll and follow one item.</span></p></div>
     <div class="potg">
       <div class="koraki">
@@ -559,13 +676,13 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="funkcije">
-    <div class="glava"><span class="kicker">02</span><h2><span data-sl>Funkcije</span><span data-en>Features</span></h2>
+    <div class="glava"><span class="kicker">04 · DreamShift WMS</span><h2><span data-sl>Funkcije</span><span data-en>Features</span></h2>
       <p><span data-sl>Vse skladiščne poti na enem mestu. Narejeno v resnem skladišču s tisoči artiklov, regali na več nivojih in vsakodnevnimi odpremami v trgovske verige.</span><span data-en>Every warehouse flow in one place. Built in a busy warehouse with thousands of items, multi-level racking and daily shipments to retail chains.</span></p></div>
     <div class="fun" id="fun"></div>
   </section>
 
   <section class="sec" id="admin">
-    <div class="glava"><span class="kicker">03</span><h2><span data-sl>Spletni admin</span><span data-en>Web admin</span></h2>
+    <div class="glava"><span class="kicker">05 · DreamShift WMS</span><h2><span data-sl>Spletni admin</span><span data-en>Web admin</span></h2>
       <p><span data-sl>Pisarna dela v brskalniku: dokumenti, zaloga po poljih, lokacije in poročila. V meniju kliknite Dokumenti ali Zaloga.</span><span data-en>The office works in the browser: documents, stock by bin, locations and reports. Click Documents or Stock in the menu.</span></p></div>
     <div class="okno">
       <div class="mock">
@@ -600,7 +717,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="android">
-    <div class="glava"><span class="kicker">04</span><h2><span data-sl>Android skener</span><span data-en>Android scanner</span></h2>
+    <div class="glava"><span class="kicker">06 · DreamShift WMS</span><h2><span data-sl>Android skener</span><span data-en>Android scanner</span></h2>
       <p><span data-sl>Skladiščnik dela s skenerjem: odprti nalogi, nabiranje po poljih in prevzem. Zasloni so narisani po aplikaciji, srednji prikazuje potek nabiranja.</span><span data-en>Warehouse staff work with a handheld scanner: open orders, picking by bin and receiving. The screens follow the app; the middle one plays through a pick.</span></p></div>
     <div class="card tel-k">
   <!-- Android skener: tri zaslone nariše koda aplikacije (svetla tema, testni podatki). -->
@@ -757,7 +874,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="nacrt">
-    <div class="glava"><span class="kicker">05</span><h2><span data-sl>3D načrt skladišča</span><span data-en>3D warehouse plan</span></h2>
+    <div class="glava"><span class="kicker">07 · DreamShift WMS</span><h2><span data-sl>3D načrt skladišča</span><span data-en>3D warehouse plan</span></h2>
       <p><span data-sl>Regali v 3D z istimi načini kot v sistemu. Preklopite način in poglejte, kaj pokaže.</span><span data-en>Racks in 3D with the same views as in the system. Switch the view to see what it shows.</span></p></div>
     <div class="card d3k">
       <div class="chead"><h3><span data-sl>Hala · regali A–E</span><span data-en>Hall · racks A–E</span></h3><span class="sub" id="d3-sub"></span>
@@ -767,17 +884,138 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
     </div>
   </section>
 
+  <section class="sec" id="flow">
+    <div class="glava"><span class="kicker">08 · DreamFlow</span><h2><span data-sl>Pisarna, ki dela sama</span><span data-en>An office that runs itself</span></h2>
+      <p><span data-sl>DreamFlow je pisarna in povezava z ERP. Vračila, naročila, mere artiklov in ure ekipe so na enem mestu, ponavljajoče vnose v ERP pa namesto človeka opravijo roboti.</span><span data-en>DreamFlow is the office and the link to your ERP. Returns, orders, item dimensions and team hours live in one place, and robots do the repetitive ERP entry instead of people.</span></p></div>
+    <div class="fun f3">
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-inbox"/></svg></span><h3><span data-sl>Vračila</span><span data-en>Returns</span></h3>
+        <p><span data-sl>Deklaracije in skeniranje vrnjenega blaga, pregled po kupcih in povratnica v ERP z enim klikom.</span><span data-en>Return declarations and scanning of returned goods, an overview by customer and a return note in the ERP in one click.</span></p></div>
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-file"/></svg></span><h3><span data-sl>Naročila in razdelilniki</span><span data-en>Orders and allocation lists</span></h3>
+        <p><span data-sl>Naročilo v PDF ali Excelu postane pripravljen razdelilnik za trgovske verige, po poslovalnicah in brez prepisovanja.</span><span data-en>An order in PDF or Excel becomes a ready allocation list for retail chains, split by store and without retyping.</span></p></div>
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-swap"/></svg></span><h3><span data-sl>Kontrola zaloge</span><span data-en>Stock check</span></h3>
+        <p><span data-sl>Zaloga v ERP primerjana z zalogo v WMS: razlike so takoj vidne, skupaj z dokumenti, ki so jih povzročili.</span><span data-en>ERP stock compared with WMS stock: differences show at once, together with the documents that caused them.</span></p></div>
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-box"/></svg></span><h3><span data-sl>Mere, teže in palete</span><span data-en>Dimensions, weights, pallets</span></h3>
+        <p><span data-sl>Mere in teže artiklov ter kartonov, iz njih predlog zlaganja na palete, prikazan v 3D.</span><span data-en>Item and carton dimensions and weights, and from them a pallet-stacking proposal shown in 3D.</span></p></div>
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-users"/></svg></span><h3><span data-sl>Ure, dopusti, koledar</span><span data-en>Hours, leave, calendar</span></h3>
+        <p><span data-sl>Evidenca ur, zahtevki za dopust in skupni koledar ekipe; mesečni izpis ur v PDF.</span><span data-en>Time records, leave requests and a shared team calendar; monthly hours report as PDF.</span></p></div>
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-bot"/></svg></span><h3><span data-sl>Roboti za ERP</span><span data-en>ERP robots</span></h3>
+        <p><span data-sl>Roboti v ERP vnašajo dobavnice, fakturirajo, pošiljajo e-račune in odjave. Vsako jutro pride poročilo po e-pošti, nadzorna plošča kaže živo stanje.</span><span data-en>Robots enter delivery notes into the ERP, invoice, send e-invoices and sales reports. A report arrives by email every morning; a dashboard shows live status.</span></p></div>
+    </div>
+    <div class="okno" aria-label="Maketa zaslona DreamFlow, testni podatki">
+      <div class="mock">
+        <div class="mside">
+          <div class="brand"><span class="mkl">DF</span><span class="ime">DreamFlow<small>Office</small></span></div>
+          <div class="mnav">
+            <div class="sgl"><span data-sl>Pisarna</span><span data-en>Office</span></div>
+            <div class="si"><svg class="ico"><use href="#u-file"/></svg><span data-sl>Naročila</span><span data-en>Orders</span></div>
+            <div class="si"><svg class="ico"><use href="#u-inbox"/></svg><span data-sl>Vračila</span><span data-en>Returns</span></div>
+            <div class="si"><svg class="ico"><use href="#u-swap"/></svg><span data-sl>Kontrola zaloge</span><span data-en>Stock check</span></div>
+            <div class="sgl"><span data-sl>Artikli</span><span data-en>Items</span></div>
+            <div class="si"><svg class="ico"><use href="#u-box"/></svg><span data-sl>Mere in palete</span><span data-en>Dimensions &amp; pallets</span></div>
+            <div class="sgl"><span data-sl>Ekipa</span><span data-en>Team</span></div>
+            <div class="si"><svg class="ico"><use href="#u-users"/></svg><span data-sl>Ure in dopusti</span><span data-en>Hours &amp; leave</span></div>
+            <div class="sgl"><span data-sl>Avtomatika</span><span data-en>Automation</span></div>
+            <div class="si" data-active="true"><svg class="ico"><use href="#u-bot"/></svg><span data-sl>Roboti</span><span data-en>Robots</span></div>
+          </div>
+        </div>
+        <div class="mmain">
+          <div class="mtop"><div class="crumb" style="display:block"><span data-sl>Avtomatika</span><span data-en>Automation</span><i>/</i><b><span data-sl>Roboti</span><span data-en>Robots</span></b></div>
+            <div class="msearch"><svg class="ico"><use href="#u-search"/></svg><span data-sl>Išči dokument, kupca …</span><span data-en>Search document, customer …</span><kbd>Ctrl K</kbd></div></div>
+          <div class="mbody">
+            <div class="mhead"><div><h4><span data-sl>Roboti</span><span data-en>Robots</span></h4><p><span data-sl>6 robotov · 1 teče · poročilo poslano ob 7:30</span><span data-en>6 robots · 1 running · report sent at 7:30</span></p></div></div>
+            <div class="mkpi">
+              <div><span data-sl>Danes v ERP</span><span data-en>Into ERP today</span><b>126</b></div>
+              <div><span data-sl>Prihranjen čas</span><span data-en>Time saved</span><b>3,8 h</b></div>
+              <div><span data-sl>Za pregled</span><span data-en>To review</span><b style="color:var(--warn-ink)">1</b></div>
+            </div>
+            <div class="tw"><table class="tbl">
+              <thead><tr><th>Robot</th><th class="hide-s"><span data-sl>Zadnji tek</span><span data-en>Last run</span></th><th style="text-align:right"><span data-sl>Dok.</span><span data-en>Docs</span></th><th>Status</th><th class="hide-s"><span data-sl>Napredek</span><span data-en>Progress</span></th></tr></thead>
+              <tbody>
+                <tr data-status="0"><td><span data-sl>Dobavnice iz naročil</span><span data-en>Delivery notes from orders</span><small>EDI</small></td><td class="m hide-s">14:32</td><td class="n">38</td><td><span class="status move"><span data-sl>Teče</span><span data-en>Running</span></span></td><td class="hide-s"><div class="prog" data-tone="acc"><span class="tr"><i style="width:62%"></i></span><span>24/38</span></div></td></tr>
+                <tr><td><span data-sl>Fakturiranje</span><span data-en>Invoicing</span><small><span data-sl>urnik 16:30</span><span data-en>daily at 16:30</span></small></td><td class="m hide-s"><span data-sl>včeraj</span><span data-en>yesterday</span></td><td class="n">52</td><td><span class="status ok"><span data-sl>Zaključeno</span><span data-en>Completed</span></span></td><td class="hide-s"><div class="prog" data-tone="ok"><span class="tr"><i style="width:100%"></i></span><span>52/52</span></div></td></tr>
+                <tr><td><span data-sl>E-računi</span><span data-en>E-invoices</span><small><span data-sl>urnik 15:00</span><span data-en>daily at 15:00</span></small></td><td class="m hide-s">15:00</td><td class="n">21</td><td><span class="status ok"><span data-sl>Zaključeno</span><span data-en>Completed</span></span></td><td class="hide-s"><div class="prog" data-tone="ok"><span class="tr"><i style="width:100%"></i></span><span>21/21</span></div></td></tr>
+                <tr><td><span data-sl>Razdelilniki</span><span data-en>Allocation lists</span><small>Excel</small></td><td class="m hide-s">11:08</td><td class="n">6</td><td><span class="status ok"><span data-sl>Zaključeno</span><span data-en>Completed</span></span></td><td class="hide-s"><div class="prog" data-tone="ok"><span class="tr"><i style="width:100%"></i></span><span>6/6</span></div></td></tr>
+                <tr data-status="1"><td><span data-sl>Povratnice</span><span data-en>Return notes</span><small><span data-sl>iz vračil</span><span data-en>from returns</span></small></td><td class="m hide-s">10:15</td><td class="n">9</td><td><span class="status warn"><span data-sl>1 za pregled</span><span data-en>1 to review</span></span></td><td class="hide-s"><div class="prog"><span class="tr"><i style="width:89%"></i></span><span>8/9</span></div></td></tr>
+                <tr data-status="3"><td><span data-sl>Odjave prodaje</span><span data-en>Sales reports</span><small>PDF</small></td><td class="m hide-s">—</td><td class="n dim">—</td><td><span class="status pend"><span data-sl>Čaka</span><span data-en>Waiting</span></span></td><td class="hide-s"><div class="prog" data-tone="pend"><span class="tr"><i style="width:0%"></i></span><span>0/0</span></div></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="cap"><span data-sl>Roboti: vsak tek je zapisan, dokumenti za pregled izstopajo, vsako jutro pride povzetek po e-pošti.</span><span data-en>Robots: every run is logged, documents to review stand out, and a summary arrives by email every morning.</span></p>
+  </section>
+
+  <section class="sec" id="logi">
+    <div class="glava"><span class="kicker">09 · DreamLogi</span><h2><span data-sl>Prevozi brez papirjev in klicev</span><span data-en>Transport without paperwork or phone calls</span></h2>
+      <p><span data-sl>DreamLogi vodi prevoze od naloga do podpisa. Palete in teže pridejo iz WMS, dokumenti so pripravljeni za tisk, stranka pa vidi, kje je pošiljka.</span><span data-en>DreamLogi runs transport from order to signature. Pallets and weights come from the WMS, documents are ready to print, and the customer sees where the shipment is.</span></p></div>
+    <div class="fun f3">
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-route"/></svg></span><h3><span data-sl>Prevozni nalogi in pošiljke</span><span data-en>Transport orders and shipments</span></h3>
+        <p><span data-sl>Nalogi s prevozniki, relacijami in termini; pošiljke iz več dokumentov v enem prevozu.</span><span data-en>Orders with carriers, routes and slots; shipments from several documents in one transport.</span></p></div>
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-file"/></svg></span><h3><span data-sl>CMR in prevzemni dokumenti</span><span data-en>CMR and delivery documents</span></h3>
+        <p><span data-sl>CMR in prevzemnica sta izpolnjena sama, z bruto težo in paletami, pripravljena za tisk.</span><span data-en>CMR and delivery receipt fill themselves in, with gross weight and pallets, ready to print.</span></p></div>
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-sign"/></svg></span><h3><span data-sl>Podpis voznika na telefonu</span><span data-en>Driver signs on the phone</span></h3>
+        <p><span data-sl>Voznik podpiše prevzem na telefonu, podpis je takoj na dokumentu v pisarni.</span><span data-en>The driver signs for pick-up on the phone; the signature is on the document in the office at once.</span></p></div>
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-pin"/></svg></span><h3><span data-sl>Sledenje in obvestila</span><span data-en>Tracking and notifications</span></h3>
+        <p><span data-sl>Stanje prevoza v živo in povezava za deljenje, ki jo pošljete stranki; obvestila ob spremembah.</span><span data-en>Live transport status and a share link to send to the customer; notifications when something changes.</span></p></div>
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-stack"/></svg></span><h3><span data-sl>Palete in teže iz WMS</span><span data-en>Pallets and weights from the WMS</span></h3>
+        <p><span data-sl>Število palet in teža se preneseta iz skladišča, zato ju nihče ne prepisuje.</span><span data-en>Pallet count and weight come straight from the warehouse, so nobody retypes them.</span></p></div>
+      <div class="card"><span class="sicon"><svg class="ico"><use href="#u-chart"/></svg></span><h3><span data-sl>Statistika stroškov</span><span data-en>Cost statistics</span></h3>
+        <p><span data-sl>Stroški prevozov po prevoznikih, relacijah in mesecih, v evrih in na paleto.</span><span data-en>Transport costs by carrier, route and month, in euros and per pallet.</span></p></div>
+    </div>
+    <div class="okno" aria-label="Maketa zaslona DreamLogi, testni podatki">
+      <div class="mock">
+        <div class="mside">
+          <div class="brand"><span class="mkl">DL</span><span class="ime">DreamLogi<small>Logistics</small></span></div>
+          <div class="mnav">
+            <div class="sgl"><span data-sl>Prevozi</span><span data-en>Transport</span></div>
+            <div class="si" data-active="true"><svg class="ico"><use href="#u-truck"/></svg><span data-sl>Prevozni nalogi</span><span data-en>Transport orders</span></div>
+            <div class="si"><svg class="ico"><use href="#u-box"/></svg><span data-sl>Pošiljke</span><span data-en>Shipments</span></div>
+            <div class="si"><svg class="ico"><use href="#u-pin"/></svg><span data-sl>Sledenje</span><span data-en>Tracking</span></div>
+            <div class="sgl"><span data-sl>Dokumenti</span><span data-en>Documents</span></div>
+            <div class="si"><svg class="ico"><use href="#u-file"/></svg><span data-sl>CMR in prevzemnice</span><span data-en>CMR &amp; receipts</span></div>
+            <div class="sgl"><span data-sl>Pregled</span><span data-en>Insights</span></div>
+            <div class="si"><svg class="ico"><use href="#u-chart"/></svg><span data-sl>Statistika</span><span data-en>Statistics</span></div>
+            <div class="si"><svg class="ico"><use href="#u-mail"/></svg><span data-sl>Obvestila</span><span data-en>Notifications</span></div>
+          </div>
+        </div>
+        <div class="mmain">
+          <div class="mtop"><div class="crumb" style="display:block"><span data-sl>Prevozi</span><span data-en>Transport</span><i>/</i><b><span data-sl>Prevozni nalogi</span><span data-en>Transport orders</span></b></div>
+            <div class="msearch"><svg class="ico"><use href="#u-search"/></svg><span data-sl>Išči nalog, relacijo …</span><span data-en>Search order, route …</span><kbd>Ctrl K</kbd></div></div>
+          <div class="mbody">
+            <div class="mhead"><div><h4><span data-sl>Prevozni nalogi</span><span data-en>Transport orders</span></h4><p><span data-sl>Ta teden · 14 nalogov · 3 na poti</span><span data-en>This week · 14 orders · 3 on the road</span></p></div></div>
+            <div class="mkpi">
+              <div><span data-sl>Palet ta teden</span><span data-en>Pallets this week</span><b>86</b></div>
+              <div><span data-sl>Bruto teža</span><span data-en>Gross weight</span><b>31,4 t</b></div>
+              <div><span data-sl>Strošek / paleto</span><span data-en>Cost / pallet</span><b>18,60 €</b></div>
+            </div>
+            <div class="tw"><table class="tbl">
+              <thead><tr><th><span data-sl>Nalog</span><span data-en>Order</span></th><th><span data-sl>Relacija</span><span data-en>Route</span></th><th style="text-align:right" class="hide-s"><span data-sl>Palete</span><span data-en>Pallets</span></th><th style="text-align:right" class="hide-s"><span data-sl>Teža</span><span data-en>Weight</span></th><th>Status</th></tr></thead>
+              <tbody>
+                <tr data-status="0"><td class="m">PN-0418</td><td><span data-sl>Skladišče → Maribor</span><span data-en>Warehouse → Maribor</span><small><span data-sl>povezava deljena</span><span data-en>link shared</span></small></td><td class="n hide-s">12</td><td class="n hide-s">4 380 kg</td><td><span class="status move"><span data-sl>Na poti</span><span data-en>On the road</span></span></td></tr>
+                <tr data-status="0"><td class="m">PN-0417</td><td><span data-sl>Skladišče → Zagreb</span><span data-en>Warehouse → Zagreb</span><small>CMR</small></td><td class="n hide-s">18</td><td class="n hide-s">6 910 kg</td><td><span class="status move"><span data-sl>Na poti</span><span data-en>On the road</span></span></td></tr>
+                <tr data-status="1"><td class="m">PN-0419</td><td><span data-sl>Skladišče → Koper</span><span data-en>Warehouse → Koper</span><small><span data-sl>nalaganje 13:30</span><span data-en>loading 13:30</span></small></td><td class="n hide-s">8</td><td class="n hide-s">2 760 kg</td><td><span class="status warn"><span data-sl>Nalaganje</span><span data-en>Loading</span></span></td></tr>
+                <tr><td class="m">PN-0415</td><td><span data-sl>Skladišče → Celje</span><span data-en>Warehouse → Celje</span><small><span data-sl>podpisal voznik</span><span data-en>signed by driver</span></small></td><td class="n hide-s">6</td><td class="n hide-s">1 940 kg</td><td><span class="status ok"><span data-sl>Dostavljeno</span><span data-en>Delivered</span></span></td></tr>
+                <tr data-status="3"><td class="m">PN-0420</td><td><span data-sl>Skladišče → Graz</span><span data-en>Warehouse → Graz</span><small><span data-sl>čaka prevoznika</span><span data-en>awaiting carrier</span></small></td><td class="n hide-s">10</td><td class="n hide-s">3 520 kg</td><td><span class="status pend"><span data-sl>Odprto</span><span data-en>Open</span></span></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="cap"><span data-sl>Prevozni nalogi: palete in teže iz skladišča, stanje prevoza v živo; dostavljeni ostanejo brez barve.</span><span data-en>Transport orders: pallets and weights from the warehouse, live transport status; delivered ones stay plain.</span></p>
+  </section>
+
   <section class="sec" id="tehnika">
-    <div class="glava"><span class="kicker">06</span><h2><span data-sl>Tehnično</span><span data-en>Under the hood</span></h2>
-      <p><span data-sl>Sistem teče pri vas, podatki ostanejo v vaši hiši.</span><span data-en>It runs on your premises; your data stays in-house.</span></p></div>
+    <div class="glava"><span class="kicker">10</span><h2><span data-sl>Tehnično</span><span data-en>Under the hood</span></h2>
+      <p><span data-sl>Vsi trije sistemi tečejo pri vas, podatki ostanejo v vaši hiši.</span><span data-en>All three systems run on your premises; your data stays in-house.</span></p></div>
     <div class="teh" id="teh"></div>
-    <p style="margin-top:20px"><a class="btn" href="zivcevje.html"><span data-sl>Živčevje sistemov v 3D: kako se WMS, pisarna, logistika, ERP in roboti pogovarjajo</span><span data-en>3D nervous system: how WMS, office, logistics, ERP and robots talk to each other</span> →</a></p>
   </section>
 
   <section class="sec" id="kontakt">
     <div class="kon">
-      <div class="glava"><span class="kicker">07</span><h2><span data-sl>Povpraševanje</span><span data-en>Enquiry</span></h2>
-        <p><span data-sl>Pišite nam, dogovorimo se za predstavitev in pregled vašega skladišča. Pokažemo vam na vaših podatkih.</span><span data-en>Write to us to arrange a demo and a look at your warehouse. We'll show you on your own data.</span></p>
+      <div class="glava"><span class="kicker">11</span><h2><span data-sl>Povpraševanje</span><span data-en>Enquiry</span></h2>
+        <p><span data-sl>Pišite nam, dogovorimo se za predstavitev in pregled vašega skladišča, pisarne ali prevozov. Pokažemo vam na vaših podatkih.</span><span data-en>Write to us to arrange a demo and a look at your warehouse, office or transport. We'll show you on your own data.</span></p>
         <ul class="dejstva">
           <li><span data-sl>Namestitev na vašem strežniku</span><span data-en>Installed on your own server</span></li>
           <li><span data-sl>Povezava z vašim ERP</span><span data-en>Connected to your ERP</span></li>
@@ -789,6 +1027,8 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
         <label><span data-sl>Podjetje</span><span data-en>Company</span><input name="podjetje" autocomplete="organization"></label>
         <label><span data-sl>E-pošta</span><span data-en>Email</span><input name="email" type="email" required autocomplete="email"></label>
         <label><span data-sl>Telefon (neobvezno)</span><span data-en>Phone (optional)</span><input name="telefon" type="tel" autocomplete="tel"></label>
+        <label class="cela"><span data-sl>Zanima me</span><span data-en>I'm interested in</span><select name="izdelek" id="obr-izd">
+          <option value="vsi trije" id="obr-vsi">Vsi trije</option><option value="DreamShift WMS">DreamShift WMS</option><option value="DreamFlow">DreamFlow</option><option value="DreamLogi">DreamLogi</option></select></label>
         <label class="cela"><span data-sl>Sporočilo</span><span data-en>Message</span><textarea name="sporocilo" rows="5" required></textarea></label>
         <div class="vrsta"><button type="submit" class="btn primary vel"><span data-sl>Pošlji povpraševanje</span><span data-en>Send enquiry</span></button>
           <p class="stanje" id="obr-st" role="status"></p></div>
@@ -796,7 +1036,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
     </div>
   </section>
 </main>
-<footer>DreamShift WMS · <span data-sl>zasloni so ilustracije s testnimi podatki</span><span data-en>screens are illustrations with sample data</span></footer>
+<footer>DreamShift WMS · DreamFlow · DreamLogi · <span data-sl>zasloni so ilustracije s testnimi podatki</span><span data-en>screens are illustrations with sample data</span></footer>
 </div>
 </div>
 
@@ -829,7 +1069,7 @@ const DOK=[
 ];
 const ST={0:['move','Novo','New'],1:['warn','V delu','In progress'],2:['ok','Zaključeno','Completed'],3:['pend','Čaka zaključek','Awaiting close']};
 const ART=[['3830000004127','Sestavljanka 500 kosov','Jigsaw puzzle 500 pcs','B20302',148,40],['3830000011835','Slikanica Gozdne živali','Picture book Forest animals','C10100',62,30],['3830000020493','Pobarvanka z nalepkami','Sticker colouring book','A40201',8,24],['3830000007319','Družabna igra Spomin','Memory board game','D20503',240,60],['3830000015581','Kartonka Moj prvi dan','Board book My first day','F10001',31,12],['3830000009221','Kocke z abecedo','Alphabet blocks','B30112',17,20]];
-const SEK={pregled:['Pregled','Overview'],pot:['Pot blaga','How goods move'],funkcije:['Funkcije','Features'],admin:['Spletni admin','Web admin'],android:['Android skener','Android scanner'],nacrt:['3D načrt','3D plan'],tehnika:['Tehnično','Under the hood'],kontakt:['Povpraševanje','Enquiry']};
+const SEK={pregled:['Pregled','Overview'],zivcevje:['Živčevje','Nervous system'],wms:['DreamShift WMS','DreamShift WMS'],pot:['Pot blaga','How goods move'],funkcije:['Funkcije','Features'],admin:['Spletni admin','Web admin'],android:['Android skener','Android scanner'],nacrt:['3D načrt','3D plan'],flow:['DreamFlow','DreamFlow'],logi:['DreamLogi','DreamLogi'],tehnika:['Tehnično','Under the hood'],kontakt:['Povpraševanje','Enquiry']};
 const L=()=>document.documentElement.lang==='en'?1:0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=n=>n.toLocaleString(L()?'en':'sl-SI').replace(/ /g,' ');
@@ -872,6 +1112,7 @@ function risi(){
  document.getElementById('kpi-zal').textContent=st(186420);
  document.getElementById('kpi-pot').innerHTML=(e?'6.4':'6,4')+'<sub>km</sub>';
  document.getElementById('crumb').textContent=SEK[aktivna][e];
+ document.getElementById('obr-vsi').textContent=e?'All three':'Vsi trije';
  mock();
  if(window.risi3d) window.risi3d();
 }
@@ -1086,8 +1327,8 @@ f.addEventListener('submit',async e=>{
   const napaka=en()?'Sending failed. Please try again later.':'Pošiljanje ni uspelo. Poskusite znova kasneje.';
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:KLJUC,subject:'DreamShift povpraševanje: '+(p.podjetje||p.ime),from_name:'DreamShift stran',
-        replyto:p.email,ime:p.ime,podjetje:p.podjetje,email:p.email,telefon:p.telefon,sporocilo:p.sporocilo,botcheck:false})});
+      body:JSON.stringify({access_key:KLJUC,subject:'DreamShift povpraševanje ('+(p.izdelek||'vsi trije')+'): '+(p.podjetje||p.ime),from_name:'DreamShift stran',
+        replyto:p.email,ime:p.ime,podjetje:p.podjetje,email:p.email,telefon:p.telefon,izdelek:p.izdelek,sporocilo:p.sporocilo,botcheck:false})});
     const j=await r.json().catch(()=>({}));
     if(r.ok&&j.success){ f.reset(); st.textContent=en()?'Thank you, we will get back to you shortly.':'Hvala, odgovorimo vam v kratkem.'; }
     else st.textContent=napaka;
