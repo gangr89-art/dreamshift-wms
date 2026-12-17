@@ -1,40 +1,59 @@
+<!doctype html>
+<html lang="sl">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Živčevje DreamOps · DreamShift</title>
 <style>
 :root{--bg:#05070d;--fg:#dfe7f5;--mut:#8592ab;--panel:rgba(12,17,30,.86);--line:#1d2740;--acc:#5ee0c8;color-scheme:dark}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
 #scena{position:fixed;inset:0}
-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;padding:14px 16px;pointer-events:none;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{margin:0;font:600 18px/1.2 "IBM Plex Sans",system-ui;letter-spacing:.02em}
+#scena canvas{display:block;touch-action:none;outline:none}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;padding:16px;pointer-events:none;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font:600 18px/1.2 "IBM Plex Sans",system-ui,sans-serif}
 h1 small{display:block;font-weight:400;font-size:12px;color:var(--mut);margin-top:3px}
-.legenda{display:flex;gap:10px;flex-wrap:wrap;pointer-events:auto;font-size:12px;color:var(--mut);align-items:center}
-.legenda button{all:unset;cursor:pointer;display:flex;gap:6px;align-items:center;padding:4px 8px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
+h1 a{pointer-events:auto;color:var(--acc);text-decoration:none;font-size:12px;font-weight:500;display:inline-block;margin-bottom:4px}
+h1 a:focus-visible,.legenda button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:99px}
+.legenda{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto;align-items:center}
+.legenda button{display:flex;gap:6px;align-items:center;padding:4px 8px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--mut);font:inherit;font-size:12px;cursor:pointer}
 .legenda button[aria-pressed=false]{opacity:.35}
 .legenda i{width:9px;height:9px;border-radius:50%;display:inline-block}
-#info{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 32px));max-height:55vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;backdrop-filter:blur(6px)}
-#info h2{margin:0 0 2px;font-size:16px}
+#info{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:360px;max-width:calc(100vw - 32px);box-sizing:border-box;max-height:55%;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#info h2{margin:0;font-size:16px;font-weight:600}
 #info .tip{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-#info p{margin:8px 0;color:#c4cee0}
+#info p{margin:8px 0;color:#c4cee0;font-size:14px}
+#info .del{margin-top:10px}
 #info ul{margin:6px 0 0;padding-left:16px;font-size:13px;color:#b5c0d6}
-#info li{margin:3px 0}
 #info li b{color:var(--fg);font-weight:500}
-.namig{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--mut);max-width:46ch}
-#oznake{position:fixed;inset:0;pointer-events:none}
+.namig{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--mut);max-width:46ch;margin:0}
+#oznake{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .oz{position:absolute;transform:translate(-50%,-140%);font-size:11px;white-space:nowrap;color:#c9d4ea;text-shadow:0 0 4px #000,0 0 8px #000}
-.oz.hub{font-size:13px;font-weight:600;color:#fff}
-@media (max-width:640px){#info{max-height:40vh}.namig{display:none}}
+.oz.glavno{font-size:13px;font-weight:600;color:#fff}
+.brez-webgl{position:fixed;inset:0;display:grid;place-items:center;color:var(--mut);padding:24px;text-align:center}
+@media (max-width:600px){
+  header{padding:8px}
+  #info{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;max-height:40%}
+  .namig{display:none}
+}
 </style>
 <div id="scena"></div>
 <div id="oznake"></div>
 <header>
-  <h1><a href="./" style="pointer-events:auto;color:var(--acc);text-decoration:none;font-size:12px;font-weight:500;display:block;margin-bottom:4px">← DreamShift</a>Živčevje DreamOps<small>Kako se DreamShift, DreamFlow, DreamLogi, ERP in roboti pogovarjajo med sabo · primer resnične postavitve</small></h1>
-  <div class="legenda" id="legenda"></div>
+  <h1><a href="./">← DreamShift</a><br>Živčevje DreamOps<small>Kako se DreamShift, DreamFlow, DreamLogi, ERP in roboti pogovarjajo med sabo · primer resnične postavitve</small></h1>
+  <div class="legenda" id="legenda" role="group" aria-label="Vrste tokov"></div>
 </header>
-<div id="info"><div class="tip">Pregled</div><h2>Klikni vozlišče</h2><p>Večje krogle so sistemi, manjše roboti in opravila. Impulzi po živcih kažejo smer toka: podatki, ukazi robotom, e-pošta in nadzor.</p></div>
-<div class="namig">Vleci za vrtenje · kolešček za približanje · klik na vozlišče pokaže, s kom govori.</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script>
+<p class="namig">Vleci za vrtenje · kolešček za približanje · klik na vozlišče pokaže, s kom govori · dvojni klik v prazno ali Esc vrne pregled.</p>
+<div id="info" aria-live="polite"></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
 const SK={
   sistem:{c:0x5ee0c8,n:'Sistem'},
   erpsk:{c:0xffb347,n:'ERP'},
@@ -170,71 +189,410 @@ const E=[
  ["tail","logi","nadzor","certifikat"],
  ["logi","smtp","posta","poročila"]
 ];
-const el=document.getElementById('scena');
-const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(R.domElement);
-const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x05070d,0.0095);
-const K=new THREE.PerspectiveCamera(55,1,0.1,500);K.position.set(0,14,78);
-const C=new THREE.OrbitControls(K,R.domElement);C.enableDamping=true;C.autoRotate=true;C.autoRotateSpeed=0.35;C.minDistance=20;C.maxDistance=160;
-// zvezde
-{const g=new THREE.BufferGeometry(),p=[];for(let i=0;i<900;i++){const r=140+Math.random()*120,t=Math.random()*6.28,f=Math.acos(2*Math.random()-1);p.push(r*Math.sin(f)*Math.cos(t),r*Math.cos(f),r*Math.sin(f)*Math.sin(t));}
-g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x34405a,size:.7})));}
-function sij(barva){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);
-const col=new THREE.Color(barva);g.addColorStop(0,`rgba(${col.r*255|0},${col.g*255|0},${col.b*255|0},.9)`);g.addColorStop(.35,`rgba(${col.r*255|0},${col.g*255|0},${col.b*255|0},.25)`);g.addColorStop(1,'rgba(0,0,0,0)');
-x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
-const teks={};Object.keys(SK).forEach(k=>teks[k]=sij(SK[k].c));const teksTok={};Object.keys(TOK).forEach(k=>teksTok[k]=sij(TOK[k].c));
-const vozl={},klik=[],oz=document.getElementById('oznake');
-V.forEach(([id,ime,sk,r,x,y,z,opis])=>{
-  const m=new THREE.Mesh(new THREE.SphereGeometry(r*.55,24,16),new THREE.MeshBasicMaterial({color:SK[sk].c}));m.position.set(x,y,z);
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:teks[sk],depthWrite:false,blending:THREE.AdditiveBlending}));s.scale.setScalar(r*4);m.add(s);
-  m.userData={id,ime,sk,opis,r};S.add(m);klik.push(m);
-  const d=document.createElement('div');d.className='oz'+(sk==='sistem'||sk==='erpsk'?' hub':'');d.textContent=ime;oz.appendChild(d);
-  vozl[id]={m,d,sk,faza:Math.random()*6.28};
+
+const POZADJE = 0x05070d;
+const DOMA_KAMERA = new THREE.Vector3(0, 14, 78);
+const GLAVNE = new Set(['sistem', 'erpsk']);
+const hex = n => '#' + n.toString(16).padStart(6, '0');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const imeVozlisca = id => (V.find(v => v[0] === id) || [id, id])[1];
+const jeSosed = (id, izbran) => !izbran || id === izbran || E.some(e => (e[0] === izbran && e[1] === id) || (e[1] === izbran && e[0] === id));
+
+// ---------- plošča s podrobnostmi ----------
+const info = document.getElementById('info');
+function izrisiPlosco(id) {
+  const v = id && V.find(x => x[0] === id);
+  if (!v) {
+    info.innerHTML = '<div class="tip">Pregled</div><h2>Klikni vozlišče</h2><p>Večje krogle so sistemi, manjše roboti in opravila. Impulzi po živcih kažejo smer toka: podatki, ukazi robotom, e-pošta in nadzor.</p>';
+    return;
+  }
+  const seznam = (naslov, vrstice) => vrstice.length
+    ? `<div class="del"><div class="tip">${naslov}</div><ul>${vrstice.map(([ime, opis]) => `<li><b>${esc(ime)}</b> — ${esc(opis)}</li>`).join('')}</ul></div>`
+    : '';
+  const prejema = E.filter(e => e[1] === id).map(e => [imeVozlisca(e[0]), e[3]]);
+  const poslje = E.filter(e => e[0] === id).map(e => [imeVozlisca(e[1]), e[3]]);
+  info.innerHTML = `<div class="tip">${esc(SK[v[2]].n)}</div><h2>${esc(v[1])}</h2><p>${esc(v[7])}</p>` + seznam('Prejema', prejema) + seznam('Pošilja', poslje);
+  info.scrollTop = 0;
+}
+izrisiPlosco(null);
+
+// ---------- legenda ----------
+const vidni = Object.fromEntries(Object.keys(TOK).map(k => [k, true]));
+const leg = document.getElementById('legenda');
+for (const [k, t] of Object.entries(TOK)) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-pressed', 'true');
+  b.innerHTML = `<i style="background:${hex(t.c)};box-shadow:0 0 8px ${hex(t.c)}"></i>${esc(t.n)}`;
+  b.addEventListener('click', () => { vidni[k] = !vidni[k]; b.setAttribute('aria-pressed', String(vidni[k])); });
+  leg.appendChild(b);
+}
+
+// ---------- scena ----------
+function sij(barva) {
+  const platno = document.createElement('canvas');
+  platno.width = platno.height = 64;
+  const x = platno.getContext('2d');
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  const c = new THREE.Color(barva);
+  const rgb = `${(c.r * 255) | 0},${(c.g * 255) | 0},${(c.b * 255) | 0}`;
+  g.addColorStop(0, `rgba(${rgb},.9)`);
+  g.addColorStop(0.35, `rgba(${rgb},.25)`);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g;
+  x.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(platno);
+}
+
+const LUPINA_VERT = `
+varying vec3 vNormala;
+varying vec3 vPogled;
+void main() {
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vNormala = normalize(normalMatrix * normal);
+  vPogled = normalize(-mv.xyz);
+  gl_Position = projectionMatrix * mv;
+}`;
+// Atmosferski sij: rob krogle sveti, sredina je prosojna (fresnel).
+const LUPINA_FRAG = `
+uniform vec3 uBarva;
+uniform float uJakost;
+varying vec3 vNormala;
+varying vec3 vPogled;
+void main() {
+  float f = pow(1.0 - abs(dot(normalize(vNormala), normalize(vPogled))), 2.4);
+  gl_FragColor = vec4(uBarva * f * uJakost, f * uJakost);
+}`;
+
+const gladko = k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+
+const okvir = document.getElementById('scena');
+const oznake = document.getElementById('oznake');
+const mirno = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nizka = mirno || innerWidth < 600; // telefon ali »zmanjšaj gibanje«: brez bloom, manj delcev in repov
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: !nizka });
+} catch (napaka) {
+  okvir.innerHTML = '<div class="brez-webgl">Brskalnik ne podpira WebGL, zato 3D prikaza ni mogoče izrisati.</div>';
+  throw napaka;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(POZADJE);
+renderer.domElement.tabIndex = 0;
+renderer.domElement.setAttribute('aria-label', '3D prikaz živčevja; puščice premikajo pogled');
+okvir.appendChild(renderer.domElement);
+
+const scena = new THREE.Scene();
+scena.background = new THREE.Color(POZADJE);
+scena.fog = new THREE.FogExp2(POZADJE, 0.0095);
+const kamera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 500);
+kamera.position.copy(DOMA_KAMERA);
+const kontrole = new OrbitControls(kamera, renderer.domElement);
+kontrole.enableDamping = true;
+kontrole.autoRotate = !mirno;
+kontrole.autoRotateSpeed = 0.35;
+kontrole.minDistance = 20;
+kontrole.maxDistance = 160;
+kontrole.listenToKeyEvents(renderer.domElement);
+
+let composer = null;
+if (!nizka) {
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scena, kamera));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.8, 0.5, 0.35));
+  composer.addPass(new OutputPass());
+  composer.setSize(innerWidth, innerHeight);
+}
+
+// Ozadje: zvezdni prah v treh plasteh (različna oddaljenost in hitrost = paralaksa) + meglice.
+const plastiOzadja = [];
+const tekPika = sij(0xffffff);
+const paleta = [0x9fb4ff, 0xc7b5ff, 0xffffff, 0x7fd8ff].map(b => new THREE.Color(b));
+const steviloZvezd = nizka ? [250, 200, 150] : [520, 380, 260];
+[[110, 160, 0.9, 0.55, 0.006], [160, 230, 1.5, 0.7, 0.012], [230, 320, 2.6, 0.85, 0.02]].forEach(([rMin, rMax, velikost, prosojnost, hitrost], i) => {
+  const tocke = [], barve = [];
+  for (let k = 0; k < steviloZvezd[i]; k++) {
+    const r = rMin + Math.random() * (rMax - rMin), t = Math.random() * 6.283, f = Math.acos(2 * Math.random() - 1);
+    tocke.push(r * Math.sin(f) * Math.cos(t), r * Math.cos(f), r * Math.sin(f) * Math.sin(t));
+    const c = paleta[Math.floor(Math.random() * paleta.length)], m = 0.35 + Math.random() * 0.5;
+    barve.push(c.r * m, c.g * m, c.b * m);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(tocke, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(barve, 3));
+  const skupina = new THREE.Group();
+  skupina.add(new THREE.Points(geo, new THREE.PointsMaterial({
+    size: velikost, map: tekPika, vertexColors: true, transparent: true, opacity: prosojnost,
+    depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+  })));
+  scena.add(skupina);
+  plastiOzadja.push({ skupina, hitrost });
 });
-const zivci=[];
-E.forEach(([a,b,t,o])=>{
-  const A=vozl[a].m.position,B=vozl[b].m.position;const sred=A.clone().add(B).multiplyScalar(.5);
-  const n=new THREE.Vector3().subVectors(B,A).cross(new THREE.Vector3(0,1,0)).normalize().multiplyScalar(A.distanceTo(B)*.12);
-  sred.add(n).add(new THREE.Vector3(0,A.distanceTo(B)*.06,0));
-  const kr=new THREE.QuadraticBezierCurve3(A.clone(),sred,B.clone());
-  const geo=new THREE.BufferGeometry().setFromPoints(kr.getPoints(40));
-  const mat=new THREE.LineBasicMaterial({color:TOK[t].c,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false});
-  const l=new THREE.Line(geo,mat);S.add(l);
-  const imp=[];const st=t==='nadzor'?1:2;
-  for(let i=0;i<st;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:teksTok[t],depthWrite:false,blending:THREE.AdditiveBlending}));s.scale.setScalar(1.6);S.add(s);imp.push({s,u:Math.random()});}
-  zivci.push({a,b,t,o,kr,l,mat,imp,hitrost:(t==='posta'?.10:t==='nadzor'?.07:.16)*(0.7+Math.random()*.6)});
+const meglice = new THREE.Group();
+const teksMeglic = [0x2a3f8f, 0x4a2a8f, 0x1f6a8f].map(sij);
+for (let i = 0; i < (nizka ? 6 : 12); i++) {
+  const m = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: teksMeglic[i % teksMeglic.length], opacity: 0.1 + Math.random() * 0.08,
+    depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+  }));
+  const r = 70 + Math.random() * 60, t = Math.random() * 6.283;
+  m.position.set(r * Math.cos(t), (Math.random() - 0.5) * 60, r * Math.sin(t));
+  m.scale.setScalar(70 + Math.random() * 50);
+  meglice.add(m);
+}
+scena.add(meglice);
+
+const teksSkupine = Object.fromEntries(Object.entries(SK).map(([k, v]) => [k, sij(v.c)]));
+const teksTok = Object.fromEntries(Object.entries(TOK).map(([k, v]) => [k, sij(v.c)]));
+
+// ---------- vozlišča ----------
+const vozlisca = new Map();
+const tarce = [];
+for (const [id, ime, skupina, r, x, y, z] of V) {
+  const barva = new THREE.Color(SK[skupina].c);
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  scena.add(g);
+
+  const jedro = new THREE.Mesh(new THREE.SphereGeometry(r * 0.55, 24, 16), new THREE.MeshBasicMaterial({ color: barva.clone(), transparent: true }));
+  jedro.userData = { id };
+  g.add(jedro);
+  tarce.push(jedro);
+
+  const lupina = new THREE.Mesh(
+    new THREE.SphereGeometry(r * 0.55 * 1.38, 24, 16),
+    new THREE.ShaderMaterial({
+      uniforms: { uBarva: { value: barva.clone() }, uJakost: { value: 1 } },
+      vertexShader: LUPINA_VERT, fragmentShader: LUPINA_FRAG,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    }),
+  );
+  g.add(lupina);
+
+  const sijalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: teksSkupine[skupina], depthWrite: false, blending: THREE.AdditiveBlending }));
+  sijalo.scale.setScalar(r * 4);
+  g.add(sijalo);
+
+  // Sistemi in ERP: obroč z dvema kroglicama, ki se počasi vrti.
+  const glavno = GLAVNE.has(skupina);
+  let obroc = null, obrocMat = null;
+  if (glavno) {
+    const R = r * 0.95;
+    obrocMat = new THREE.MeshBasicMaterial({ color: barva.clone().multiplyScalar(1.4), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false });
+    const nagib = new THREE.Group();
+    nagib.rotation.x = 1.1;
+    nagib.rotation.y = (id.length % 5) * 0.35;
+    obroc = new THREE.Group();
+    obroc.add(new THREE.Mesh(new THREE.TorusGeometry(R, r * 0.022, 8, 72), obrocMat));
+    for (const kot of [0, Math.PI]) {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(r * 0.07, 10, 8), obrocMat);
+      b.position.set(R * Math.cos(kot), R * Math.sin(kot), 0);
+      obroc.add(b);
+    }
+    nagib.add(obroc);
+    g.add(nagib);
+  }
+
+  const oznaka = document.createElement('div');
+  oznaka.className = 'oz' + (glavno ? ' glavno' : '');
+  oznaka.textContent = ime;
+  oznake.appendChild(oznaka);
+  vozlisca.set(id, { id, g, jedro, lupina, sij: sijalo, obroc, obrocMat, oznaka, jeGlavno: glavno, faza: Math.random() * 6.28, skupina, barva, sinapsa: 0 });
+}
+
+// ---------- živci in impulzi (glava + rep) ----------
+const repDolzina = nizka ? 1 : 3;
+const matGlava = {}, matRep = {};
+for (const vrsta of Object.keys(TOK)) {
+  matGlava[vrsta] = new THREE.SpriteMaterial({ map: teksTok[vrsta], depthWrite: false, blending: THREE.AdditiveBlending });
+  matRep[vrsta] = Array.from({ length: repDolzina }, (_, k) =>
+    new THREE.SpriteMaterial({ map: teksTok[vrsta], depthWrite: false, blending: THREE.AdditiveBlending, transparent: true, opacity: 0.6 - k * 0.17 }));
+}
+const zivci = [];
+for (const [od, do_, tok] of E) {
+  const vOd = vozlisca.get(od), vDo = vozlisca.get(do_);
+  if (!vOd || !vDo) continue;
+  const A = vOd.g.position, B = vDo.g.position;
+  const sred = A.clone().add(B).multiplyScalar(0.5);
+  const n = new THREE.Vector3().subVectors(B, A).cross(new THREE.Vector3(0, 1, 0)).normalize().multiplyScalar(A.distanceTo(B) * 0.12);
+  sred.add(n).add(new THREE.Vector3(0, A.distanceTo(B) * 0.06, 0));
+  const krivulja = new THREE.QuadraticBezierCurve3(A.clone(), sred, B.clone());
+
+  // Gradient po povezavi: barva toka -> barva ciljne skupine.
+  const tocke = krivulja.getPoints(40);
+  const geo = new THREE.BufferGeometry().setFromPoints(tocke);
+  const c0 = new THREE.Color(TOK[tok].c), c1 = new THREE.Color(SK[vDo.skupina].c);
+  const barveCrt = [];
+  tocke.forEach((_, i) => { const c = c0.clone().lerp(c1, i / (tocke.length - 1)); barveCrt.push(c.r, c.g, c.b); });
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(barveCrt, 3));
+  const material = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false });
+  scena.add(new THREE.Line(geo, material));
+
+  const stevilo = tok === 'nadzor' ? 1 : nizka ? 1 : 2;
+  const impulzi = [];
+  for (let i = 0; i < stevilo; i++) {
+    const glava = new THREE.Sprite(matGlava[tok]);
+    glava.scale.setScalar(1.6);
+    scena.add(glava);
+    const rep = matRep[tok].map((m, k) => {
+      const s = new THREE.Sprite(m);
+      s.scale.setScalar(1.6 * (1 - 0.2 * (k + 1)));
+      s.visible = false;
+      scena.add(s);
+      return s;
+    });
+    impulzi.push({ glava, rep, u: i / stevilo + Math.random() * 0.3 });
+  }
+  const osnova = tok === 'posta' ? 0.1 : tok === 'nadzor' ? 0.07 : 0.16;
+  zivci.push({ od, do: do_, tok, krivulja, material, impulzi, cilj: vDo, hitrost: osnova * (0.7 + Math.random() * 0.6), faza: Math.random() * 6.28 });
+}
+
+// ---------- izbira in prelet kamere ----------
+let izbran = null, hover = null, preleta = null;
+const poletiNa = (cilj, razdalja) => {
+  const smer = kamera.position.clone().sub(kontrole.target);
+  if (smer.lengthSq() < 1e-6) smer.set(0, 0.2, 1);
+  smer.normalize();
+  preleta = { t: 0, trajanje: 1.1, odT: kontrole.target.clone(), doT: cilj.clone(), odP: kamera.position.clone(), doP: cilj.clone().addScaledVector(smer, razdalja) };
+};
+const poletiDomov = () => {
+  preleta = { t: 0, trajanje: 1.3, odT: kontrole.target.clone(), doT: new THREE.Vector3(0, 0, 0), odP: kamera.position.clone(), doP: DOMA_KAMERA.clone() };
+};
+kontrole.addEventListener('start', () => { preleta = null; }); // uporabnik prime kamero: prelet se prekine
+
+function izberi(id) {
+  izbran = id && vozlisca.has(id) ? id : null;
+  if (izbran) {
+    kontrole.autoRotate = false;
+    poletiNa(vozlisca.get(izbran).g.position, 30);
+  }
+  izrisiPlosco(izbran);
+}
+
+const ray = new THREE.Raycaster(), mis = new THREE.Vector2();
+const najdi = e => {
+  const r = renderer.domElement.getBoundingClientRect();
+  mis.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mis, kamera);
+  const z = ray.intersectObjects(tarce, false);
+  return z.length ? z[0].object.userData.id : null;
+};
+let dol = null, zadnjaPrazen = 0;
+renderer.domElement.addEventListener('pointerdown', e => { dol = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!dol || Math.hypot(e.clientX - dol[0], e.clientY - dol[1]) > 6) return;
+  const id = najdi(e);
+  if (!id) {
+    const zdaj = performance.now();
+    if (zdaj - zadnjaPrazen < 350) { poletiDomov(); zadnjaPrazen = 0; } else zadnjaPrazen = zdaj;
+  }
+  izberi(id);
 });
-// legenda
-const vid=Object.fromEntries(Object.keys(TOK).map(k=>[k,true]));
-const leg=document.getElementById('legenda');
-Object.entries(TOK).forEach(([k,v])=>{const b=document.createElement('button');b.setAttribute('aria-pressed','true');
- b.innerHTML=`<i style="background:#${v.c.toString(16).padStart(6,'0')};box-shadow:0 0 8px #${v.c.toString(16).padStart(6,'0')}"></i>${v.n}`;
- b.onclick=()=>{vid[k]=!vid[k];b.setAttribute('aria-pressed',vid[k]);};leg.appendChild(b);});
-// izbira
-let izbran=null;const info=document.getElementById('info');
-function izberi(id){izbran=id;
- if(!id){info.innerHTML='<div class="tip">Pregled</div><h2>Klikni vozlišče</h2><p>Večje krogle so sistemi, manjše roboti in opravila. Impulzi po živcih kažejo smer toka.</p>';return;}
- const v=V.find(x=>x[0]===id);const izh=E.filter(e=>e[0]===id),vh=E.filter(e=>e[1]===id);const ime=x=>V.find(y=>y[0]===x)[1];
- info.innerHTML=`<div class="tip">${SK[v[2]].n}</div><h2>${v[1]}</h2><p>${v[7]}</p>`+
- (vh.length?`<div class="tip" style="margin-top:10px">Prejema</div><ul>${vh.map(e=>`<li><b>${ime(e[0])}</b> — ${e[3]}</li>`).join('')}</ul>`:'')+
- (izh.length?`<div class="tip" style="margin-top:10px">Pošilja</div><ul>${izh.map(e=>`<li><b>${ime(e[1])}</b> — ${e[3]}</li>`).join('')}</ul>`:'');
- C.autoRotate=false;}
-const ray=new THREE.Raycaster(),mis=new THREE.Vector2();let dol=null;
-R.domElement.addEventListener('pointerdown',e=>dol=[e.clientX,e.clientY]);
-R.domElement.addEventListener('pointerup',e=>{if(!dol||Math.hypot(e.clientX-dol[0],e.clientY-dol[1])>6)return;
- const r=R.domElement.getBoundingClientRect();mis.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mis,K);
- const h=ray.intersectObjects(klik,false);izberi(h.length?h[0].object.userData.id:null);});
-function velikost(){const w=innerWidth,h=innerHeight;R.setSize(w,h);K.aspect=w/h;K.updateProjectionMatrix();}addEventListener('resize',velikost);velikost();
-const ura=new THREE.Clock(),tmp=new THREE.Vector3();
-function zanka(){requestAnimationFrame(zanka);const dt=Math.min(ura.getDelta(),.05),t=ura.elapsedTime;C.update();
- zivci.forEach(z=>{const pov=izbran&&(z.a===izbran||z.b===izbran);const on=vid[z.t];const tem=izbran&&!pov;
-  z.mat.opacity=!on?0:tem?.04:pov?.75:.22;
-  z.imp.forEach(p=>{p.u=(p.u+dt*z.hitrost*(pov?1.6:1))%1;z.kr.getPoint(p.u,p.s.position);p.s.visible=on&&!tem;p.s.scale.setScalar(pov?2.4:1.6);});});
- const W=innerWidth,H=innerHeight;
- Object.entries(vozl).forEach(([id,v])=>{const sos=!izbran||id===izbran||E.some(e=>(e[0]===izbran&&e[1]===id)||(e[1]===izbran&&e[0]===id));
-  const s=1+Math.sin(t*2+v.faza)*.06;v.m.scale.setScalar(s*(id===izbran?1.35:1));v.m.material.opacity=sos?1:.25;v.m.material.transparent=true;
-  v.m.children[0].material.opacity=sos?1:.15;
-  tmp.copy(v.m.position).project(K);const vidno=tmp.z<1;v.d.style.display=vidno?'':'none';
-  v.d.style.left=((tmp.x+1)/2*W)+'px';v.d.style.top=((1-tmp.y)/2*H)+'px';v.d.style.opacity=sos?(v.sk==='sistem'||v.sk==='erpsk'?1:.8):.15;});
- R.render(S,K);}
+renderer.domElement.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' || e.buttons) return;
+  hover = najdi(e);
+  renderer.domElement.style.cursor = hover ? 'pointer' : '';
+});
+renderer.domElement.addEventListener('pointerleave', () => { hover = null; renderer.domElement.style.cursor = ''; });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { izberi(null); poletiDomov(); }
+});
+
+// ?v=<id> v naslovu: odpri s tem vozliščem
+const zahtevan = new URLSearchParams(location.search).get('v');
+if (zahtevan && vozlisca.has(zahtevan)) izberi(zahtevan);
+
+function velikost() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h);
+  composer?.setSize(w, h);
+  kamera.aspect = w / h;
+  kamera.updateProjectionMatrix();
+}
+addEventListener('resize', velikost);
+
+// ---------- zanka ----------
+const ura = new THREE.Clock(), tmp = new THREE.Vector3();
+let okvirAnimacije = 0, cas = 0;
+function zanka() {
+  okvirAnimacije = requestAnimationFrame(zanka);
+  const dt = Math.min(ura.getDelta(), 0.05);
+  cas += dt;
+  const t = cas;
+
+  if (preleta) {
+    preleta.t += dt;
+    const k = gladko(Math.min(1, preleta.t / preleta.trajanje));
+    kontrole.target.lerpVectors(preleta.odT, preleta.doT, k);
+    kamera.position.lerpVectors(preleta.odP, preleta.doP, k);
+    if (preleta.t >= preleta.trajanje) preleta = null;
+  }
+  kontrole.update();
+  for (const p of plastiOzadja) p.skupina.rotation.y += dt * p.hitrost * (mirno ? 0 : 1);
+  meglice.rotation.y += dt * 0.004 * (mirno ? 0 : 1);
+
+  for (const z of zivci) {
+    const pov = izbran !== null && (z.od === izbran || z.do === izbran);
+    const on = vidni[z.tok];
+    const temno = izbran !== null && !pov;
+    const utripa = 0.5 + 0.5 * Math.sin(t * 0.9 + z.faza);
+    z.material.opacity = !on ? 0 : temno ? 0.03 : pov ? 0.7 : 0.12 + 0.08 * utripa;
+    const pospesek = pov ? 1.6 : 1;
+    for (const p of z.impulzi) {
+      const vidno = on && !temno;
+      p.glava.visible = vidno;
+      for (const r of p.rep) r.visible = vidno;
+      const prej = p.u;
+      p.u = (p.u + dt * z.hitrost * pospesek) % 1;
+      // Prihod impulza: ciljno vozlišče kratko zažari (sinapsa).
+      if (p.u < prej && vidno) z.cilj.sinapsa = Math.min(1, z.cilj.sinapsa + 0.55);
+      z.krivulja.getPoint(p.u, p.glava.position);
+      p.glava.scale.setScalar(pov ? 2.4 : 1.6);
+      p.rep.forEach((r, k) => {
+        const u = p.u - (k + 1) * 0.028;
+        if (u < 0) { r.visible = false; return; }
+        z.krivulja.getPoint(u, r.position);
+        r.scale.setScalar((pov ? 2.4 : 1.6) * (1 - 0.2 * (k + 1)));
+      });
+    }
+  }
+
+  const W = innerWidth, H = innerHeight;
+  for (const [id, v] of vozlisca) {
+    const sos = jeSosed(id, izbran);
+    const dih = 1 + Math.sin(t * 1.2 + v.faza) * 0.05;
+    v.sinapsa = Math.max(0, v.sinapsa - dt * 1.6);
+    v.g.scale.setScalar(dih * (id === izbran ? 1.3 : 1) * (id === hover ? 1.12 : 1) * (1 + v.sinapsa * 0.3));
+    v.jedro.material.color.copy(v.barva).multiplyScalar(1 + v.sinapsa * 1.2);
+    v.jedro.material.opacity = sos ? 1 : 0.25;
+    v.lupina.material.uniforms.uJakost.value = sos ? 0.9 + 0.3 * Math.sin(t * 1.5 + v.faza) + v.sinapsa * 1.5 : 0.1;
+    v.sij.material.opacity = sos ? Math.min(1, 0.75 + v.sinapsa * 0.5) : 0.12;
+    if (v.obroc) {
+      v.obroc.rotation.z += dt * 0.35 * (mirno ? 0 : 1);
+      v.obrocMat.opacity = sos ? 0.55 : 0.08;
+    }
+    tmp.copy(v.g.position).project(kamera);
+    const poudarjeno = id === hover || id === izbran;
+    v.oznaka.style.display = tmp.z >= 1 ? 'none' : '';
+    v.oznaka.style.left = `${((tmp.x + 1) / 2) * W}px`;
+    v.oznaka.style.top = `${((1 - tmp.y) / 2) * H}px`;
+    v.oznaka.style.opacity = sos ? (v.jeGlavno || poudarjeno ? '1' : '0.8') : '0.15';
+    v.oznaka.style.color = poudarjeno || v.jeGlavno ? '#fff' : '#c9d4ea';
+    v.oznaka.style.fontWeight = poudarjeno || v.jeGlavno ? '600' : '400';
+    v.oznaka.style.zIndex = poudarjeno ? '2' : '';
+  }
+  if (composer) composer.render(dt);
+  else renderer.render(scena, kamera);
+}
 zanka();
+
+// Skrit zavihek: animacija stoji (ne je CPU/GPU).
+document.addEventListener('visibilitychange', () => {
+  cancelAnimationFrame(okvirAnimacije);
+  if (!document.hidden) { ura.getDelta(); zanka(); }
+});
 </script>
+</html>
