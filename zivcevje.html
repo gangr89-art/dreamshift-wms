@@ -1,0 +1,240 @@
+<meta charset="utf-8">
+<title>Živčevje DreamOps · DreamShift</title>
+<style>
+:root{--bg:#05070d;--fg:#dfe7f5;--mut:#8592ab;--panel:rgba(12,17,30,.86);--line:#1d2740;--acc:#5ee0c8;color-scheme:dark}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+#scena{position:fixed;inset:0}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;padding:14px 16px;pointer-events:none;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font:600 18px/1.2 "IBM Plex Sans",system-ui;letter-spacing:.02em}
+h1 small{display:block;font-weight:400;font-size:12px;color:var(--mut);margin-top:3px}
+.legenda{display:flex;gap:10px;flex-wrap:wrap;pointer-events:auto;font-size:12px;color:var(--mut);align-items:center}
+.legenda button{all:unset;cursor:pointer;display:flex;gap:6px;align-items:center;padding:4px 8px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
+.legenda button[aria-pressed=false]{opacity:.35}
+.legenda i{width:9px;height:9px;border-radius:50%;display:inline-block}
+#info{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 32px));max-height:55vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;backdrop-filter:blur(6px)}
+#info h2{margin:0 0 2px;font-size:16px}
+#info .tip{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+#info p{margin:8px 0;color:#c4cee0}
+#info ul{margin:6px 0 0;padding-left:16px;font-size:13px;color:#b5c0d6}
+#info li{margin:3px 0}
+#info li b{color:var(--fg);font-weight:500}
+.namig{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--mut);max-width:46ch}
+#oznake{position:fixed;inset:0;pointer-events:none}
+.oz{position:absolute;transform:translate(-50%,-140%);font-size:11px;white-space:nowrap;color:#c9d4ea;text-shadow:0 0 4px #000,0 0 8px #000}
+.oz.hub{font-size:13px;font-weight:600;color:#fff}
+@media (max-width:640px){#info{max-height:40vh}.namig{display:none}}
+</style>
+<div id="scena"></div>
+<div id="oznake"></div>
+<header>
+  <h1><a href="./" style="pointer-events:auto;color:var(--acc);text-decoration:none;font-size:12px;font-weight:500;display:block;margin-bottom:4px">← DreamShift</a>Živčevje DreamOps<small>Kako se DreamShift, DreamFlow, DreamLogi, ERP in roboti pogovarjajo med sabo · primer resnične postavitve</small></h1>
+  <div class="legenda" id="legenda"></div>
+</header>
+<div id="info"><div class="tip">Pregled</div><h2>Klikni vozlišče</h2><p>Večje krogle so sistemi, manjše roboti in opravila. Impulzi po živcih kažejo smer toka: podatki, ukazi robotom, e-pošta in nadzor.</p></div>
+<div class="namig">Vleci za vrtenje · kolešček za približanje · klik na vozlišče pokaže, s kom govori.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const SK={
+  sistem:{c:0x5ee0c8,n:'Sistem'},
+  erpsk:{c:0xffb347,n:'ERP'},
+  robot:{c:0xb18cff,n:'Robot'},
+  opravilo:{c:0x6fa8ff,n:'Opravilo na urnik'},
+  zunanje:{c:0xff6b8a,n:'Zunanji partner'},
+  infra:{c:0x9aa7bf,n:'Infrastruktura'}
+};
+const TOK={podatki:{c:0x5ee0c8,n:'Podatki'},ukaz:{c:0xb18cff,n:'Ukaz / zahteva'},posta:{c:0xffd166,n:'E-pošta'},nadzor:{c:0x6fa8ff,n:'Nadzor / varnost'}};
+// [id, ime, skupina, polmer, x,y,z, opis]
+const V=[
+ ["wms","DreamShift WMS","sistem",3.2,-26,4,0,"Skladišče: zaloga, prevzemi, nabiranje, palete in terenski skenerji."],
+ ["flow","DreamFlow","sistem",3.4,0,8,0,"Pisarna: naročila, vračila, razdelilniki, odjave, ure. Od tu se oddajo zahteve robotom."],
+ ["logi","DreamLogi","sistem",3,26,4,0,"Logistika: prevozi, pošiljke, sledenje, CMR."],
+ ["avto","Avtomatsko skladišče","sistem",2.6,-16,-10,14,"Avtomatizirano skladišče: dispozicije, pozicije, potrditve."],
+ ["erp","ERP","erpsk",3.6,0,-12,-4,"Poslovni sistem: dobavnice, računi, partnerji, artikli. Robot vnaša prek zaslona ERP-ja, bere iz kopije baze."],
+ ["pog","Poganjalnik robotov","infra",2.2,6,-2,12,"Pobira zahteve iz DreamFlowa in robote poganja enega za drugim pod ključavnico ERP-ja; piše stanje in zgodovino."],
+ ["ops","Nadzornik opravil","infra",2,-6,18,-14,"Nadzira opravila, zagon sistemov po restartu, stran stanja."],
+ ["docker","Vsebniki","infra",2.2,-14,16,-10,"Vsebniki WMS, DreamFlow in DreamLogi; spletni strežnik, baze, metrike."],
+ ["backup","Varnostne kopije","infra",1.6,-22,18,-18,"Dnevne kopije vseh baz in redna vaja obnove."],
+ ["ci","CI","infra",1.6,12,20,-16,"Testi in varnostna vrata pred vsako namestitvijo."],
+ ["tail","Varen oddaljen dostop","infra",1.4,24,18,-12,"Šifriran dostop od zunaj in certifikati."],
+ ["smtp","E-pošta","infra",1.8,18,-4,18,"Opomniki, dnevno poročilo robotov, potrditve."],
+ ["tisk","Tiskalniki","infra",1.4,-30,-6,10,"Paletni listi in CMR."],
+ ["android","Android skenerji","infra",1.6,-36,10,8,"Aplikacija WMS na terenskih skenerjih."],
+ ["veriga","Trgovska veriga (EDI)","zunanje",2,-8,-26,8,"Naročila in potrditve prek EDI, dobavnice, prevzemnice, vračila."],
+ ["trznica","Spletna tržnica (API)","zunanje",1.6,14,-26,-12,"Spletna naročila prek API-ja tržnice."],
+ ["edob","Prejemnik e-dobavnic","zunanje",1.5,22,-20,10,"Elektronske dobavnice."],
+ ["mk","Komisijski partnerji","zunanje",1.5,-22,-24,-6,"Mesečne in četrtletne odjave prodaje v komisiji (Excel, PDF)."],
+ ["knj","Knjižnice","zunanje",1.4,30,-16,-6,"Excel naročil → dobavnice za knjižnice."],
+ ["intl","Mednarodni kupec","zunanje",1.4,34,-8,6,"Prijave novih izdelkov in izvozne dobavnice."],
+ ["r_veriga","Robot: naročila verige","robot",1.1,0,-4,24,"Potrdi naročila, pošlje EDI odgovor, naredi dobavnice in naloge za avtomatsko skladišče."],
+ ["r_trznica","Robot: spletna naročila","robot",1,10,-12,20,"Iz naročil tržnice naredi dobavnice in naloge."],
+ ["r_mk","Robot: odjave po poslovalnicah","robot",1,-6,-10,24,"Iz odjave po poslovalnicah naredi dobavnice."],
+ ["r_fakt","Robot: fakturiranje","robot",1.1,14,-6,22,"Fakturira dobavnice po pravilih kupcev."],
+ ["r_edob","Robot: e-dobavnice","robot",1,18,-14,16,"Pošlje zaključene dobavnice kot e-dobavnice."],
+ ["r_edi","Robot: EDI dobavnice","robot",1,-2,-16,22,"Pošlje EDI dobavnice za odpremljeno blago."],
+ ["r_razd","Robot: razdelilnik","robot",1,-12,-2,22,"Razdelilnik → dobavnice po prejemnikih."],
+ ["r_vrac","Robot: vračila","robot",1,-14,-12,20,"Izbrana vračila → povratnice v ERP-ju."],
+ ["r_odj","Robot: odjave","robot",1,-10,-18,18,"Iz poročila partnerja naredi dobavnico s cenami iz poročila."],
+ ["r_knj","Robot: knjižnice","robot",0.9,22,-10,14,"Določi kupca, naredi dobavnico in pošlje potrditev."],
+ ["r_menp","Pošiljanje v skladišče","robot",0.9,-8,-6,16,"Dobavnica gre kot nalog za izdajo v avtomatsko skladišče."],
+ ["o_edob","E-dobavnice 15:45","opravilo",0.8,26,-2,16,"Delovni dnevi: zahteva poganjalniku."],
+ ["o_edi","EDI dobavnice 15:45","opravilo",0.8,8,4,22,"Delovni dnevi: zahteva poganjalniku."],
+ ["o_17","Fakturiranje 17:00","opravilo",0.8,20,2,20,"Delovni dnevi: zahteva poganjalniku."],
+ ["o_dnevno","Dnevno poročilo 8:00","opravilo",0.8,10,14,8,"Pregled samodejnih tekov za prejšnji delovni dan."],
+ ["o_uvoz","Uvoz skladišča (4)","opravilo",0.9,-24,-4,22,"Uvoz, potrditve, zapiranje dispozicij in pozicij."],
+ ["o_varuh","Varuh dispozicij","opravilo",0.8,-20,2,20,"Pazi na zataknjene dispozicije."],
+ ["o_vizvoz","Izvoz ERP → WMS","opravilo",0.9,-16,-14,-12,"Prenese podatke ERP-ja v WMS."],
+ ["o_razlike","Razlike zalog (tedensko)","opravilo",0.8,-22,-8,-16,"Primerja zalogo WMS in ERP-ja."],
+ ["o_mail","Kontrola dobavnic","opravilo",0.8,8,-10,-16,"Neposlane dobavnice → opomnik."],
+ ["o_prevz","Kontrola prevzemov","opravilo",0.8,-32,2,-8,"Prevzemi brez zaključka."],
+ ["o_mdog","Uskladitev s skladiščem","opravilo",0.9,-30,-2,16,"Dnevna uskladitev WMS ↔ avtomatsko skladišče."]
+];
+// [od, do, tok, opis]
+const E=[
+ ["flow","pog","ukaz","zahteve robotom (zahteve/*.json)"],
+ ["pog","flow","podatki","stanje.json, zgodovina.jsonl"],
+ ["pog","r_veriga","ukaz","zažene"],
+ ["pog","r_trznica","ukaz","zažene"],
+ ["pog","r_mk","ukaz","zažene"],
+ ["pog","r_fakt","ukaz","zažene"],
+ ["pog","r_edob","ukaz","zažene"],
+ ["pog","r_edi","ukaz","zažene"],
+ ["pog","r_razd","ukaz","zažene"],
+ ["pog","r_vrac","ukaz","zažene"],
+ ["pog","r_odj","ukaz","zažene"],
+ ["o_edob","pog","ukaz","zahteva"],
+ ["o_edi","pog","ukaz","zahteva"],
+ ["o_17","pog","ukaz","zahteva"],
+ ["r_veriga","erp","podatki","dobavnice, EDI potrditve"],
+ ["r_trznica","erp","podatki","dobavnice"],
+ ["r_mk","erp","podatki","dobavnice"],
+ ["r_fakt","erp","podatki","računi"],
+ ["r_edob","erp","podatki","bere dobavnice"],
+ ["r_edi","erp","podatki","bere dobavnice"],
+ ["r_razd","erp","podatki","dobavnice"],
+ ["r_vrac","erp","podatki","povratnice"],
+ ["r_odj","erp","podatki","dobavnice odjav"],
+ ["r_knj","erp","podatki","dobavnice"],
+ ["r_veriga","r_menp","ukaz","+ skladišče"],
+ ["r_trznica","r_menp","ukaz","nalog"],
+ ["r_menp","avto","podatki","nalog za izdajo"],
+ ["veriga","r_veriga","podatki","EDI naročila"],
+ ["r_veriga","veriga","podatki","EDI odgovori"],
+ ["r_edi","veriga","podatki","EDI dobavnice"],
+ ["trznica","r_trznica","podatki","naročila"],
+ ["r_edob","edob","podatki","e-dobavnice"],
+ ["avto","r_edob","podatki","zaključene"],
+ ["avto","r_edi","podatki","status 2"],
+ ["mk","flow","podatki","odjave"],
+ ["mk","smtp","posta","četrtletna odjava"],
+ ["knj","r_knj","podatki","Excel Eldob"],
+ ["flow","intl","podatki","prijava izdelkov"],
+ ["r_fakt","smtp","posta","obvestila kupcem"],
+ ["r_knj","smtp","posta","potrditev"],
+ ["flow","smtp","posta","opomniki, PDF ur"],
+ ["o_dnevno","smtp","posta","poročilo robotov 8:00"],
+ ["flow","o_dnevno","podatki","zgodovina tekov"],
+ ["o_mail","smtp","posta","opomnik neposlanih"],
+ ["erp","o_mail","podatki","posnetek dobavnic"],
+ ["o_mail","flow","podatki","uvoz"],
+ ["erp","o_vizvoz","podatki","izvoz"],
+ ["o_vizvoz","wms","podatki","artikli, dokumenti"],
+ ["wms","o_razlike","podatki","zaloga"],
+ ["erp","o_razlike","podatki","zaloga"],
+ ["wms","o_prevz","nadzor","prevzemi"],
+ ["wms","o_mdog","podatki","dogodki"],
+ ["o_mdog","avto","podatki","uskladitev"],
+ ["o_uvoz","avto","podatki","XML, potrditve"],
+ ["o_varuh","avto","nadzor","dispozicije"],
+ ["flow","wms","podatki","kontrola zaloge, razvrščanje"],
+ ["wms","flow","podatki","zaloga"],
+ ["flow","logi","podatki","pošiljke, palete"],
+ ["logi","flow","podatki","prevozi"],
+ ["wms","android","podatki","naloge nabiranja"],
+ ["android","wms","podatki","skeni"],
+ ["wms","tisk","ukaz","paletni listi"],
+ ["logi","tisk","ukaz","CMR"],
+ ["ops","docker","nadzor","zagon, zdravje"],
+ ["ops","pog","nadzor","opravila"],
+ ["docker","wms","nadzor","vsebniki"],
+ ["docker","flow","nadzor","vsebniki"],
+ ["docker","logi","nadzor","vsebniki"],
+ ["backup","wms","nadzor","dnevna kopija"],
+ ["backup","flow","nadzor","dnevna kopija"],
+ ["backup","logi","nadzor","dnevna kopija"],
+ ["ci","wms","nadzor","testi → deploy"],
+ ["ci","flow","nadzor","testi → deploy"],
+ ["ci","logi","nadzor","testi → deploy"],
+ ["tail","wms","nadzor","certifikat"],
+ ["tail","flow","nadzor","certifikat"],
+ ["tail","logi","nadzor","certifikat"],
+ ["logi","smtp","posta","poročila"]
+];
+const el=document.getElementById('scena');
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(R.domElement);
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x05070d,0.0095);
+const K=new THREE.PerspectiveCamera(55,1,0.1,500);K.position.set(0,14,78);
+const C=new THREE.OrbitControls(K,R.domElement);C.enableDamping=true;C.autoRotate=true;C.autoRotateSpeed=0.35;C.minDistance=20;C.maxDistance=160;
+// zvezde
+{const g=new THREE.BufferGeometry(),p=[];for(let i=0;i<900;i++){const r=140+Math.random()*120,t=Math.random()*6.28,f=Math.acos(2*Math.random()-1);p.push(r*Math.sin(f)*Math.cos(t),r*Math.cos(f),r*Math.sin(f)*Math.sin(t));}
+g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x34405a,size:.7})));}
+function sij(barva){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);
+const col=new THREE.Color(barva);g.addColorStop(0,`rgba(${col.r*255|0},${col.g*255|0},${col.b*255|0},.9)`);g.addColorStop(.35,`rgba(${col.r*255|0},${col.g*255|0},${col.b*255|0},.25)`);g.addColorStop(1,'rgba(0,0,0,0)');
+x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
+const teks={};Object.keys(SK).forEach(k=>teks[k]=sij(SK[k].c));const teksTok={};Object.keys(TOK).forEach(k=>teksTok[k]=sij(TOK[k].c));
+const vozl={},klik=[],oz=document.getElementById('oznake');
+V.forEach(([id,ime,sk,r,x,y,z,opis])=>{
+  const m=new THREE.Mesh(new THREE.SphereGeometry(r*.55,24,16),new THREE.MeshBasicMaterial({color:SK[sk].c}));m.position.set(x,y,z);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:teks[sk],depthWrite:false,blending:THREE.AdditiveBlending}));s.scale.setScalar(r*4);m.add(s);
+  m.userData={id,ime,sk,opis,r};S.add(m);klik.push(m);
+  const d=document.createElement('div');d.className='oz'+(sk==='sistem'||sk==='erpsk'?' hub':'');d.textContent=ime;oz.appendChild(d);
+  vozl[id]={m,d,sk,faza:Math.random()*6.28};
+});
+const zivci=[];
+E.forEach(([a,b,t,o])=>{
+  const A=vozl[a].m.position,B=vozl[b].m.position;const sred=A.clone().add(B).multiplyScalar(.5);
+  const n=new THREE.Vector3().subVectors(B,A).cross(new THREE.Vector3(0,1,0)).normalize().multiplyScalar(A.distanceTo(B)*.12);
+  sred.add(n).add(new THREE.Vector3(0,A.distanceTo(B)*.06,0));
+  const kr=new THREE.QuadraticBezierCurve3(A.clone(),sred,B.clone());
+  const geo=new THREE.BufferGeometry().setFromPoints(kr.getPoints(40));
+  const mat=new THREE.LineBasicMaterial({color:TOK[t].c,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false});
+  const l=new THREE.Line(geo,mat);S.add(l);
+  const imp=[];const st=t==='nadzor'?1:2;
+  for(let i=0;i<st;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:teksTok[t],depthWrite:false,blending:THREE.AdditiveBlending}));s.scale.setScalar(1.6);S.add(s);imp.push({s,u:Math.random()});}
+  zivci.push({a,b,t,o,kr,l,mat,imp,hitrost:(t==='posta'?.10:t==='nadzor'?.07:.16)*(0.7+Math.random()*.6)});
+});
+// legenda
+const vid=Object.fromEntries(Object.keys(TOK).map(k=>[k,true]));
+const leg=document.getElementById('legenda');
+Object.entries(TOK).forEach(([k,v])=>{const b=document.createElement('button');b.setAttribute('aria-pressed','true');
+ b.innerHTML=`<i style="background:#${v.c.toString(16).padStart(6,'0')};box-shadow:0 0 8px #${v.c.toString(16).padStart(6,'0')}"></i>${v.n}`;
+ b.onclick=()=>{vid[k]=!vid[k];b.setAttribute('aria-pressed',vid[k]);};leg.appendChild(b);});
+// izbira
+let izbran=null;const info=document.getElementById('info');
+function izberi(id){izbran=id;
+ if(!id){info.innerHTML='<div class="tip">Pregled</div><h2>Klikni vozlišče</h2><p>Večje krogle so sistemi, manjše roboti in opravila. Impulzi po živcih kažejo smer toka.</p>';return;}
+ const v=V.find(x=>x[0]===id);const izh=E.filter(e=>e[0]===id),vh=E.filter(e=>e[1]===id);const ime=x=>V.find(y=>y[0]===x)[1];
+ info.innerHTML=`<div class="tip">${SK[v[2]].n}</div><h2>${v[1]}</h2><p>${v[7]}</p>`+
+ (vh.length?`<div class="tip" style="margin-top:10px">Prejema</div><ul>${vh.map(e=>`<li><b>${ime(e[0])}</b> — ${e[3]}</li>`).join('')}</ul>`:'')+
+ (izh.length?`<div class="tip" style="margin-top:10px">Pošilja</div><ul>${izh.map(e=>`<li><b>${ime(e[1])}</b> — ${e[3]}</li>`).join('')}</ul>`:'');
+ C.autoRotate=false;}
+const ray=new THREE.Raycaster(),mis=new THREE.Vector2();let dol=null;
+R.domElement.addEventListener('pointerdown',e=>dol=[e.clientX,e.clientY]);
+R.domElement.addEventListener('pointerup',e=>{if(!dol||Math.hypot(e.clientX-dol[0],e.clientY-dol[1])>6)return;
+ const r=R.domElement.getBoundingClientRect();mis.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mis,K);
+ const h=ray.intersectObjects(klik,false);izberi(h.length?h[0].object.userData.id:null);});
+function velikost(){const w=innerWidth,h=innerHeight;R.setSize(w,h);K.aspect=w/h;K.updateProjectionMatrix();}addEventListener('resize',velikost);velikost();
+const ura=new THREE.Clock(),tmp=new THREE.Vector3();
+function zanka(){requestAnimationFrame(zanka);const dt=Math.min(ura.getDelta(),.05),t=ura.elapsedTime;C.update();
+ zivci.forEach(z=>{const pov=izbran&&(z.a===izbran||z.b===izbran);const on=vid[z.t];const tem=izbran&&!pov;
+  z.mat.opacity=!on?0:tem?.04:pov?.75:.22;
+  z.imp.forEach(p=>{p.u=(p.u+dt*z.hitrost*(pov?1.6:1))%1;z.kr.getPoint(p.u,p.s.position);p.s.visible=on&&!tem;p.s.scale.setScalar(pov?2.4:1.6);});});
+ const W=innerWidth,H=innerHeight;
+ Object.entries(vozl).forEach(([id,v])=>{const sos=!izbran||id===izbran||E.some(e=>(e[0]===izbran&&e[1]===id)||(e[1]===izbran&&e[0]===id));
+  const s=1+Math.sin(t*2+v.faza)*.06;v.m.scale.setScalar(s*(id===izbran?1.35:1));v.m.material.opacity=sos?1:.25;v.m.material.transparent=true;
+  v.m.children[0].material.opacity=sos?1:.15;
+  tmp.copy(v.m.position).project(K);const vidno=tmp.z<1;v.d.style.display=vidno?'':'none';
+  v.d.style.left=((tmp.x+1)/2*W)+'px';v.d.style.top=((1-tmp.y)/2*H)+'px';v.d.style.opacity=sos?(v.sk==='sistem'||v.sk==='erpsk'?1:.8):.15;});
+ R.render(S,K);}
+zanka();
+</script>
