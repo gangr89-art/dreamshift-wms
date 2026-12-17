@@ -377,6 +377,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .dejstva li::before{content:"›";font-family:var(--font-mono);color:var(--accent-ink);font-weight:600}
 footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px solid var(--line);font:400 10.5px/1.6 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 
+/* ── pot blaga: zgodba ob drsenju (koraki levo, načrt desno se drži zaslona) ── */
+.potg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
+.koraki{display:flex;flex-direction:column}
+.pkorak{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 0 24px 22px;border-left:1px solid var(--line);position:relative;opacity:.38;transition:opacity .35s ease}
+.pkorak::before{content:"";position:absolute;left:-1px;top:24px;bottom:24px;width:2px;background:var(--accent);box-shadow:var(--accent-glow);transform:scaleY(0);transform-origin:top;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.pkorak[data-on=true]{opacity:1}.pkorak[data-on=true]::before{transform:scaleY(1)}
+.pkorak .st{font:500 10.5px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.pkorak h3{font-size:clamp(20px,2vw,24px);font-weight:600;letter-spacing:-0.025em;line-height:1.2}
+.pkorak p{margin:0;max-width:46ch;color:var(--ink-2);font-size:15px}
+.nacrtp{position:sticky;top:88px;display:flex;flex-direction:column;gap:10px}
+.nacrtp .okno{position:relative;background:var(--surface);box-shadow:none}
+.nacrtp svg.plan{display:block;width:100%;height:auto}
+.plan .tl{fill:var(--tla)}
+.plan .rg{fill:var(--bg-soft);stroke:var(--line)}
+.plan .rg.cilj{fill:var(--accent-soft);stroke:var(--accent-line)}
+.plan .cona{fill:none;stroke:var(--ink-4);stroke-dasharray:3 4}
+.plan .cona.on{stroke:var(--accent);stroke-dasharray:none}
+.plan text{font:500 9px var(--font-mono);letter-spacing:.08em;fill:var(--ink-3);text-transform:uppercase}
+.plan .potk{fill:none;stroke:var(--pot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .4s ease}
+.plan .potk.on{opacity:1}
+.plan .kos{fill:var(--accent);filter:drop-shadow(0 0 5px var(--accent))}
+.plan #pkos{transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.stanje{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.stanje div{padding:10px 12px;border-left:1px solid var(--line-2);display:flex;flex-direction:column;gap:4px}
+.stanje div:first-child{border-left:0}
+.stanje span{font:500 9.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4)}
+.stanje b{font:500 13px var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stanje b.ok{color:var(--ok-ink)}
+@media (prefers-reduced-motion:no-preference){.plan .potk.on{stroke-dasharray:8 10;animation:tece 1.4s linear infinite}}
+@media (prefers-reduced-motion:reduce){.pkorak,.pkorak::before,.plan #pkos,.plan .potk{transition:none}}
+@media (max-width:900px){.potg{grid-template-columns:minmax(0,1fr);gap:0}.nacrtp{order:-1;top:56px;z-index:3;background:var(--bg);padding:8px 0}
+ .pkorak{min-height:52vh}.nacrtp svg.plan{height:160px}.stanje div{padding:6px 10px}.stanje{grid-template-columns:repeat(2,minmax(0,1fr))}.stanje div:nth-child(3){border-left:0}.stanje div:nth-child(n+3){border-top:1px solid var(--line-2)}}
+/* naslov: besede se razkrijejo ena za drugo (samo ob nalaganju in menjavi jezika) */
+@media (prefers-reduced-motion:no-preference){
+ .hero h1.anim .w{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(.22em);animation:beseda .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 70ms)}
+ @keyframes beseda{to{opacity:1;filter:blur(0);transform:none}}}
 @media (max-width:1100px){.fun{grid-template-columns:repeat(2,minmax(0,1fr))}.teh{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.crumb{display:none}.tbrand{display:inline-flex}
  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kon{grid-template-columns:minmax(0,1fr)}}
@@ -423,6 +459,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   <nav class="snav" id="snav">
     <div class="sgl"><span data-sl>Sistem</span><span data-en>Product</span></div>
     <a class="si" href="#pregled" data-s="pregled"><svg class="ico"><use href="#u-grid"/></svg><span data-sl>Pregled</span><span data-en>Overview</span></a>
+    <a class="si" href="#pot" data-s="pot"><svg class="ico"><use href="#u-route"/></svg><span data-sl>Pot blaga</span><span data-en>How goods move</span></a>
     <a class="si" href="#funkcije" data-s="funkcije"><svg class="ico"><use href="#u-box"/></svg><span data-sl>Funkcije</span><span data-en>Features</span></a>
     <div class="sgl"><span data-sl>Zasloni</span><span data-en>Screens</span></div>
     <a class="si" href="#admin" data-s="admin"><svg class="ico"><use href="#u-file"/></svg><span data-sl>Spletni admin</span><span data-en>Web admin</span></a>
@@ -481,14 +518,54 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
     <p class="opomba"><span data-sl>Nadzorna plošča · testni podatki</span><span data-en>Dashboard · sample data</span></p>
   </section>
 
+  <section class="sec" id="pot">
+    <div class="glava"><span class="kicker">01</span><h2><span data-sl>Pot blaga</span><span data-en>How goods move</span></h2>
+      <p><span data-sl>Od tovornjaka do palete za kupca: vsak korak je skeniran, zato sistem vedno ve, kje je kos. Podrsajte in sledite enemu artiklu.</span><span data-en>From the truck to the customer's pallet: every step is scanned, so the system always knows where an item is. Scroll and follow one item.</span></p></div>
+    <div class="potg">
+      <div class="koraki">
+        <article class="pkorak" data-k="0" data-on="true"><span class="st">01 · <span data-sl>Prevzem</span><span data-en>Receiving</span></span>
+          <h3><span data-sl>Dobavnica pride iz ERP, količine se preverijo s skenom.</span><span data-en>The delivery note comes from your ERP; quantities are checked by scanning.</span></h3>
+          <p><span data-sl>Skladiščnik skenira EAN na kartonih. DreamShift primerja s prevzemnico in razliko pokaže takoj, še preden blago odide s klančine.</span><span data-en>The operator scans the EAN on each carton. DreamShift compares it with the receipt and shows any difference at once, before the goods leave the dock.</span></p></article>
+        <article class="pkorak" data-k="1"><span class="st">02 · <span data-sl>Skladiščenje</span><span data-en>Put-away</span></span>
+          <h3><span data-sl>Sistem predlaga polje, sken polja potrdi lokacijo.</span><span data-en>The system suggests a bin; scanning the bin confirms the location.</span></h3>
+          <p><span data-sl>Zaloga se vodi po poljih, ne samo kot skupna količina. Pick polje, rezerva in minimum so pri vsakem artiklu.</span><span data-en>Stock is kept per bin, not just as a total. Every item has its pick bin, reserve and minimum.</span></p></article>
+        <article class="pkorak" data-k="2"><span class="st">03 · <span data-sl>Nabiranje</span><span data-en>Picking</span></span>
+          <h3><span data-sl>Skener vodi po najkrajši poti skozi hodnike.</span><span data-en>The scanner leads along the shortest path through the aisles.</span></h3>
+          <p><span data-sl>Naročila so razdeljena po skenerjih. Vsaka vrstica se potrdi s skenom polja in artikla, napačen artikel skener zavrne.</span><span data-en>Orders are split across scanners. Each line is confirmed by scanning the bin and the item; a wrong item is rejected.</span></p></article>
+        <article class="pkorak" data-k="3"><span class="st">04 · <span data-sl>Odprema</span><span data-en>Shipping</span></span>
+          <h3><span data-sl>Palete, paletni list in dobavnica nazaj v ERP.</span><span data-en>Pallets, pallet sheet and the delivery note back to your ERP.</span></h3>
+          <p><span data-sl>Nabrano se zloži na palete in natisne se paletni list. Zaloga je zmanjšana v trenutku, ko je kos nabran.</span><span data-en>Picked goods are stacked on pallets and the pallet sheet is printed. Stock drops the moment an item is picked.</span></p></article>
+      </div>
+      <div class="nacrtp" aria-hidden="true">
+        <div class="okno">
+          <svg class="plan" viewBox="0 0 420 250">
+            <rect class="tl" x="0" y="0" width="420" height="250"/>
+            <rect class="cona" id="pc0" x="14" y="70" width="62" height="110" rx="3"/><text x="20" y="62">PREVZEM</text>
+            <rect class="cona" id="pc3" x="344" y="70" width="62" height="110" rx="3"/><text x="348" y="62">ODPREMA</text>
+            <g id="pregali"></g>
+            <text x="112" y="236">A</text><text x="182" y="236">B</text><text x="252" y="236">C</text>
+            <polyline class="potk" id="ppot" points="200,95 220,95 220,40 150,40 150,150 220,150 220,205 290,205 290,40 310,40 310,125 375,125"/>
+            <g id="pkos"><rect class="kos" x="-7" y="-7" width="14" height="14" rx="2"/></g>
+          </svg>
+        </div>
+        <div class="stanje">
+          <div><span data-sl>Dokument</span><span data-en>Document</span><b id="ps0">PRE-0142</b></div>
+          <div><span data-sl>Artikel</span><span data-en>Item</span><b>EAN …4471</b></div>
+          <div><span data-sl>Lokacija</span><span data-en>Location</span><b id="ps2"></b></div>
+          <div><span>Status</span><b id="ps3"></b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="funkcije">
-    <div class="glava"><span class="kicker">01</span><h2><span data-sl>Funkcije</span><span data-en>Features</span></h2>
+    <div class="glava"><span class="kicker">02</span><h2><span data-sl>Funkcije</span><span data-en>Features</span></h2>
       <p><span data-sl>Vse skladiščne poti na enem mestu. Narejeno v resnem skladišču s tisoči artiklov, regali na več nivojih in vsakodnevnimi odpremami v trgovske verige.</span><span data-en>Every warehouse flow in one place. Built in a busy warehouse with thousands of items, multi-level racking and daily shipments to retail chains.</span></p></div>
     <div class="fun" id="fun"></div>
   </section>
 
   <section class="sec" id="admin">
-    <div class="glava"><span class="kicker">02</span><h2><span data-sl>Spletni admin</span><span data-en>Web admin</span></h2>
+    <div class="glava"><span class="kicker">03</span><h2><span data-sl>Spletni admin</span><span data-en>Web admin</span></h2>
       <p><span data-sl>Pisarna dela v brskalniku: dokumenti, zaloga po poljih, lokacije in poročila. V meniju kliknite Dokumenti ali Zaloga.</span><span data-en>The office works in the browser: documents, stock by bin, locations and reports. Click Documents or Stock in the menu.</span></p></div>
     <div class="okno">
       <div class="mock">
@@ -523,7 +600,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="android">
-    <div class="glava"><span class="kicker">03</span><h2><span data-sl>Android skener</span><span data-en>Android scanner</span></h2>
+    <div class="glava"><span class="kicker">04</span><h2><span data-sl>Android skener</span><span data-en>Android scanner</span></h2>
       <p><span data-sl>Skladiščnik dela s skenerjem: odprti nalogi, nabiranje po poljih in prevzem. Zasloni so narisani po aplikaciji, srednji prikazuje potek nabiranja.</span><span data-en>Warehouse staff work with a handheld scanner: open orders, picking by bin and receiving. The screens follow the app; the middle one plays through a pick.</span></p></div>
     <div class="card tel-k">
   <!-- Android skener: tri zaslone nariše koda aplikacije (svetla tema, testni podatki). -->
@@ -680,7 +757,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="nacrt">
-    <div class="glava"><span class="kicker">04</span><h2><span data-sl>3D načrt skladišča</span><span data-en>3D warehouse plan</span></h2>
+    <div class="glava"><span class="kicker">05</span><h2><span data-sl>3D načrt skladišča</span><span data-en>3D warehouse plan</span></h2>
       <p><span data-sl>Regali v 3D z istimi načini kot v sistemu. Preklopite način in poglejte, kaj pokaže.</span><span data-en>Racks in 3D with the same views as in the system. Switch the view to see what it shows.</span></p></div>
     <div class="card d3k">
       <div class="chead"><h3><span data-sl>Hala · regali A–E</span><span data-en>Hall · racks A–E</span></h3><span class="sub" id="d3-sub"></span>
@@ -691,14 +768,14 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="tehnika">
-    <div class="glava"><span class="kicker">05</span><h2><span data-sl>Tehnično</span><span data-en>Under the hood</span></h2>
+    <div class="glava"><span class="kicker">06</span><h2><span data-sl>Tehnično</span><span data-en>Under the hood</span></h2>
       <p><span data-sl>Sistem teče pri vas, podatki ostanejo v vaši hiši.</span><span data-en>It runs on your premises; your data stays in-house.</span></p></div>
     <div class="teh" id="teh"></div>
   </section>
 
   <section class="sec" id="kontakt">
     <div class="kon">
-      <div class="glava"><span class="kicker">06</span><h2><span data-sl>Povpraševanje</span><span data-en>Enquiry</span></h2>
+      <div class="glava"><span class="kicker">07</span><h2><span data-sl>Povpraševanje</span><span data-en>Enquiry</span></h2>
         <p><span data-sl>Pišite nam, dogovorimo se za predstavitev in pregled vašega skladišča. Pokažemo vam na vaših podatkih.</span><span data-en>Write to us to arrange a demo and a look at your warehouse. We'll show you on your own data.</span></p>
         <ul class="dejstva">
           <li><span data-sl>Namestitev na vašem strežniku</span><span data-en>Installed on your own server</span></li>
@@ -751,7 +828,7 @@ const DOK=[
 ];
 const ST={0:['move','Novo','New'],1:['warn','V delu','In progress'],2:['ok','Zaključeno','Completed'],3:['pend','Čaka zaključek','Awaiting close']};
 const ART=[['3830000004127','Sestavljanka 500 kosov','Jigsaw puzzle 500 pcs','B20302',148,40],['3830000011835','Slikanica Gozdne živali','Picture book Forest animals','C10100',62,30],['3830000020493','Pobarvanka z nalepkami','Sticker colouring book','A40201',8,24],['3830000007319','Družabna igra Spomin','Memory board game','D20503',240,60],['3830000015581','Kartonka Moj prvi dan','Board book My first day','F10001',31,12],['3830000009221','Kocke z abecedo','Alphabet blocks','B30112',17,20]];
-const SEK={pregled:['Pregled','Overview'],funkcije:['Funkcije','Features'],admin:['Spletni admin','Web admin'],android:['Android skener','Android scanner'],nacrt:['3D načrt','3D plan'],tehnika:['Tehnično','Under the hood'],kontakt:['Povpraševanje','Enquiry']};
+const SEK={pregled:['Pregled','Overview'],pot:['Pot blaga','How goods move'],funkcije:['Funkcije','Features'],admin:['Spletni admin','Web admin'],android:['Android skener','Android scanner'],nacrt:['3D načrt','3D plan'],tehnika:['Tehnično','Under the hood'],kontakt:['Povpraševanje','Enquiry']};
 const L=()=>document.documentElement.lang==='en'?1:0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=n=>n.toLocaleString(L()?'en':'sl-SI').replace(/ /g,' ');
@@ -1017,6 +1094,52 @@ f.addEventListener('submit',async e=>{
   finally{ gumb.disabled=false; }
 });
 }
+</script>
+<script>
+// naslov: besede v <span class="w">, animacija ob nalaganju in ob menjavi jezika
+(function(){
+ const h=document.querySelector('.hero h1');
+ h.querySelectorAll('[data-sl],[data-en]').forEach(sp=>{
+  const b=sp.textContent.split(' ');
+  sp.innerHTML=b.map((w,i)=>'<span class="w" style="--i:'+i+'">'+w.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span>').join(' ');
+ });
+ const sprozi=()=>{h.classList.remove('anim');void h.offsetWidth;h.classList.add('anim')};
+ sprozi();
+ ['b-sl','b-en'].forEach(id=>document.getElementById(id).addEventListener('click',sprozi));
+})();
+// pot blaga: korak na sredini zaslona premakne kos po načrtu (testni podatki)
+(function(){
+ const g=document.getElementById('pregali');
+ let r='';
+ [[100,'A'],[170,'B'],[240,'C']].forEach(([x,v])=>{for(let i=0;i<6;i++){
+  const y=52+i*28,cilj=(v==='B'&&i===1)?' cilj':'';
+  r+='<rect class="rg'+cilj+'" x="'+x+'" y="'+y+'" width="40" height="22" rx="2"/>';}});
+ g.innerHTML=r;
+ const POS=[[45,125],[200,95],[290,205],[375,125]];
+ const LOK=['DOK-1','B-04-2','B-04-2 → ODP','ODP-2'];
+ const STA=[['Prevzeto 48/48','Received 48/48'],['Na zalogi','In stock'],['Nabrano 12','Picked 12'],['Odpremljeno','Shipped']];
+ const DOK=['PRE-0142','PRE-0142','NAB-0381','ODP-0207'];
+ const koraki=[...document.querySelectorAll('.pkorak')];
+ let zdaj=0;
+ function pokazi(k){
+  zdaj=k;
+  koraki.forEach(a=>a.dataset.on=String(+a.dataset.k===k));
+  document.getElementById('pkos').setAttribute('transform','translate('+POS[k][0]+' '+POS[k][1]+')');
+  document.getElementById('pkos').style.transform='translate('+POS[k][0]+'px,'+POS[k][1]+'px)';
+  document.getElementById('ppot').classList.toggle('on',k===2);
+  document.getElementById('pc0').classList.toggle('on',k===0);
+  document.getElementById('pc3').classList.toggle('on',k===3);
+  document.getElementById('ps0').textContent=DOK[k];
+  document.getElementById('ps2').textContent=LOK[k];
+  const b=document.getElementById('ps3');b.textContent=STA[k][document.documentElement.lang==='en'?1:0];b.classList.toggle('ok',k!==2);
+ }
+ pokazi(0);
+ ['b-sl','b-en'].forEach(id=>document.getElementById(id).addEventListener('click',()=>pokazi(zdaj)));
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting)pokazi(+x.target.dataset.k)})},{rootMargin:'-45% 0px -45% 0px'});
+  koraki.forEach(a=>io.observe(a));
+ }
+})();
 </script>
 </body>
 </html>
