@@ -65,20 +65,20 @@ const SK={
 const TOK={podatki:{c:0x5ee0c8,n:'Podatki'},ukaz:{c:0xb18cff,n:'Ukaz / zahteva'},posta:{c:0xffd166,n:'E-pošta'},nadzor:{c:0x6fa8ff,n:'Nadzor / varnost'}};
 // [id, ime, skupina, polmer, x,y,z, opis]
 const V=[
- ["wms","DreamShift WMS","sistem",3.2,-26,4,0,"Skladišče: zaloga, prevzemi, nabiranje, palete in terenski skenerji."],
+ ["wms","DreamShift","sistem",3.2,-26,4,0,"Skladišče: zaloga, prevzemi, nabiranje, palete in terenski skenerji."],
  ["flow","DreamFlow","sistem",3.4,0,8,0,"Pisarna: naročila, vračila, razdelilniki, odjave, ure. Od tu se oddajo zahteve robotom."],
  ["logi","DreamLogi","sistem",3,26,4,0,"Logistika: prevozi, pošiljke, sledenje, CMR."],
  ["avto","Avtomatsko skladišče","sistem",2.6,-16,-10,14,"Avtomatizirano skladišče: dispozicije, pozicije, potrditve."],
  ["erp","ERP","erpsk",3.6,0,-12,-4,"Poslovni sistem: dobavnice, računi, partnerji, artikli. Robot vnaša prek zaslona ERP-ja, bere iz kopije baze."],
  ["pog","Poganjalnik robotov","infra",2.2,6,-2,12,"Pobira zahteve iz DreamFlowa in robote poganja enega za drugim pod ključavnico ERP-ja; piše stanje in zgodovino."],
  ["ops","Nadzornik opravil","infra",2,-6,18,-14,"Nadzira opravila, zagon sistemov po restartu, stran stanja."],
- ["docker","Vsebniki","infra",2.2,-14,16,-10,"Vsebniki WMS, DreamFlow in DreamLogi; spletni strežnik, baze, metrike."],
+ ["docker","Vsebniki","infra",2.2,-14,16,-10,"Vsebniki DreamShifta, DreamFlowa in DreamLogija; spletni strežnik, baze, metrike."],
  ["backup","Varnostne kopije","infra",1.6,-22,18,-18,"Dnevne kopije vseh baz in redna vaja obnove."],
  ["ci","CI","infra",1.6,12,20,-16,"Testi in varnostna vrata pred vsako namestitvijo."],
  ["tail","Varen oddaljen dostop","infra",1.4,24,18,-12,"Šifriran dostop od zunaj in certifikati."],
  ["smtp","E-pošta","infra",1.8,18,-4,18,"Opomniki, dnevno poročilo robotov, potrditve."],
  ["tisk","Tiskalniki","infra",1.4,-30,-6,10,"Paletni listi in CMR."],
- ["android","Android skenerji","infra",1.6,-36,10,8,"Aplikacija WMS na terenskih skenerjih."],
+ ["android","Android skenerji","infra",1.6,-36,10,8,"Aplikacija DreamShift na terenskih skenerjih."],
  ["veriga","Trgovska veriga (EDI)","zunanje",2,-8,-26,8,"Naročila in potrditve prek EDI, dobavnice, prevzemnice, vračila."],
  ["trznica","Spletna tržnica (API)","zunanje",1.6,14,-26,-12,"Spletna naročila prek API-ja tržnice."],
  ["edob","Prejemnik e-dobavnic","zunanje",1.5,22,-20,10,"Elektronske dobavnice."],
@@ -102,11 +102,11 @@ const V=[
  ["o_dnevno","Dnevno poročilo 8:00","opravilo",0.8,10,14,8,"Pregled samodejnih tekov za prejšnji delovni dan."],
  ["o_uvoz","Uvoz skladišča (4)","opravilo",0.9,-24,-4,22,"Uvoz, potrditve, zapiranje dispozicij in pozicij."],
  ["o_varuh","Varuh dispozicij","opravilo",0.8,-20,2,20,"Pazi na zataknjene dispozicije."],
- ["o_vizvoz","Izvoz ERP → WMS","opravilo",0.9,-16,-14,-12,"Prenese podatke ERP-ja v WMS."],
- ["o_razlike","Razlike zalog (tedensko)","opravilo",0.8,-22,-8,-16,"Primerja zalogo WMS in ERP-ja."],
+ ["o_vizvoz","Izvoz ERP → DreamShift","opravilo",0.9,-16,-14,-12,"Prenese podatke ERP-ja v DreamShift."],
+ ["o_razlike","Razlike zalog (tedensko)","opravilo",0.8,-22,-8,-16,"Primerja zalogo DreamShifta in ERP-ja."],
  ["o_mail","Kontrola dobavnic","opravilo",0.8,8,-10,-16,"Neposlane dobavnice → opomnik."],
  ["o_prevz","Kontrola prevzemov","opravilo",0.8,-32,2,-8,"Prevzemi brez zaključka."],
- ["o_mdog","Uskladitev s skladiščem","opravilo",0.9,-30,-2,16,"Dnevna uskladitev WMS ↔ avtomatsko skladišče."]
+ ["o_mdog","Uskladitev s skladiščem","opravilo",0.9,-30,-2,16,"Dnevna uskladitev DreamShift ↔ avtomatsko skladišče."]
 ];
 // [od, do, tok, opis]
 const E=[
