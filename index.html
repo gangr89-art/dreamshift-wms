@@ -428,7 +428,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
 .izd h3 small{display:block;font:500 10px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .izd p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.55;flex:1}
 .izd .vec{font:500 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
-/* živčevje: kartica s shemo povezav (vedno temen »zaslon« kot film) in gumb na 3D stran */
+/* zemljevid sistemov: kartica s shemo povezav (vedno temen »zaslon« kot film) in gumb na 3D stran */
 .ziv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center}
 .ziv .tocke{margin:14px 0 18px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .ziv .tocke li{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--ink-2)}
@@ -460,6 +460,52 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
 @media (max-width:900px){.ziv{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){.izd{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.fun.f3{grid-template-columns:minmax(0,1fr)}.mkpi b{font-size:16px}.mkpi div{padding:8px}}
+/* ── vrh s posnetkom, težave, izračun, začetek ── */
+.hvrh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+.hbes{display:flex;flex-direction:column;gap:18px;min-width:0}.hvrh .pill{align-self:flex-start}
+.hvrh h1{font-size:clamp(32px,3.7vw,46px)}
+.hero>.izd{margin-top:14px}
+.film figcaption:has(.ps-gumb){display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ps-gumb{flex:none;width:36px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink-2);cursor:pointer}.ps-gumb:hover{color:var(--accent-ink);border-color:var(--accent-line)}.ps-gumb svg{width:14px;height:14px}
+#zakaj .film{scroll-margin-top:76px}
+.zk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:start}
+.zks{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.zkg{position:relative;display:flex;align-items:center;gap:14px;text-align:left;padding:17px 10px 17px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink-2);font:500 16px/1.3 var(--font-sans);letter-spacing:-.01em;cursor:pointer}
+.zkg b{font:500 12px var(--font-mono);color:var(--ink-3);width:18px;flex:none}
+.zkg:hover{color:var(--ink)}.zkg[aria-pressed=true]{color:var(--ink);font-weight:600}.zkg[aria-pressed=true] b{color:var(--accent-ink)}
+.zkg i{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(var(--k,0));transform-origin:left}
+.zkg:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+.zkd{display:flex;flex-direction:column;gap:16px;min-width:0}.zkd .film{margin:0}
+.zkop{display:grid}.zko{grid-area:1/1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;visibility:hidden;opacity:0}
+.zko[data-on=true]{visibility:visible;opacity:1;transition:opacity .35s ease}
+.zko p{margin:4px 0 0;font-size:15px;line-height:1.55;color:var(--ink-2)}.zko .po p{color:var(--ink)}
+.zko a{display:inline-block;margin-top:8px;font-size:14px;font-weight:500;color:var(--accent-ink);text-decoration:none}.zko a:hover{text-decoration:underline}
+.zko .lab,.raci .lab{font:500 11px var(--font-mono);letter-spacing:.06em;color:var(--ink-3)}.zko .po .lab{color:var(--ok-ink)}
+.rac{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;margin-top:14px;padding:26px}
+.rac h3{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.3;margin-bottom:8px;text-wrap:balance}
+.racv{display:flex;flex-direction:column;gap:6px}
+.racv label{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:8px;font-size:14px;color:var(--ink-2)}
+.racv output{margin-left:auto;font:500 16px var(--font-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.racv input{width:100%;height:24px;margin:0;accent-color:var(--accent-ink);cursor:pointer}
+.raci{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-left:1px solid var(--line);padding-left:32px}
+.raci>b{font:500 clamp(54px,7vw,84px)/1 var(--font-mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--accent-ink)}
+.raci .enota{font-size:16px;font-weight:500}.raci p{margin:10px 0 14px;font-size:13.5px;line-height:1.55;color:var(--ink-3)}
+.kz{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.kz li{position:relative;padding-top:46px}
+.kz li::before{content:"";position:absolute;top:14px;left:0;right:-24px;height:2px;background:var(--line)}.kz li:last-child::before{right:0}
+.kz b{position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--font-mono);background:var(--accent);color:var(--on-accent)}
+.kz h3{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.3}.kz p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+@media (max-width:1100px){.hvrh{grid-template-columns:minmax(0,1fr)}.zk{grid-template-columns:minmax(0,1fr)}.zkd{order:-1}}
+@media (max-width:900px){.rac{grid-template-columns:minmax(0,1fr);gap:22px}.raci{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.kz{grid-template-columns:repeat(2,minmax(0,1fr))}.kz li:nth-child(2)::before{right:0}}
+@media (max-width:600px){.zko{grid-template-columns:minmax(0,1fr);gap:12px}.rac{padding:18px}.kz{grid-template-columns:minmax(0,1fr);gap:0}.kz li{padding:3px 0 24px 46px}
+ .kz li::before,.kz li:nth-child(2)::before{top:0;bottom:0;left:14px;right:auto;width:2px;height:auto}.kz li:last-child::before{display:none}}
+@media (prefers-reduced-motion:reduce){.pak{display:none}.zko[data-on=true]{transition:none}}
+/* gibanje ob drsenju: razred doda skripta samo elementom pod robom zaslona, zato je brez skripte vse vidno */
+@media (prefers-reduced-motion:no-preference){
+ .razk{opacity:0}.razk.vid{animation:razk .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--z,0) * 70ms)}
+ @keyframes razk{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+ @supports (animation-timeline:scroll()){.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;animation:branje linear both;animation-timeline:scroll(root)}
+  @keyframes branje{to{transform:scaleX(1)}}}}
 </style>
 </head>
 <body>
@@ -503,7 +549,8 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   <nav class="snav" id="snav">
     <div class="sgl"><span data-sl>Izdelki</span><span data-en>Products</span></div>
     <a class="si" href="#pregled" data-s="pregled"><svg class="ico"><use href="#u-grid"/></svg><span data-sl>Pregled</span><span data-en>Overview</span></a>
-    <a class="si" href="#zivcevje" data-s="zivcevje"><svg class="ico"><use href="#u-pulse"/></svg><span data-sl>Živčevje</span><span data-en>Nervous system</span></a>
+    <a class="si" href="#zakaj" data-s="zakaj"><svg class="ico"><use href="#u-check"/></svg><span data-sl>Zakaj</span><span data-en>Why</span></a>
+    <a class="si" href="#zivcevje" data-s="zivcevje"><svg class="ico"><use href="#u-pulse"/></svg><span data-sl>Zemljevid sistemov</span><span data-en>System map</span></a>
     <div class="sgl">DreamShift</div>
     <a class="si" href="#wms" data-s="wms"><svg class="ico"><use href="#u-wh"/></svg><span data-sl>Skladišče</span><span data-en>Warehouse</span></a>
     <a class="si" href="#pot" data-s="pot"><svg class="ico"><use href="#u-route"/></svg><span data-sl>Pot blaga</span><span data-en>How goods move</span></a>
@@ -516,6 +563,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
     <a class="si" href="#logi" data-s="logi"><svg class="ico"><use href="#u-truck"/></svg>DreamLogi</a>
     <div class="sgl"><span data-sl>Več</span><span data-en>More</span></div>
     <a class="si" href="#tehnika" data-s="tehnika"><svg class="ico"><use href="#u-settings"/></svg><span data-sl>Tehnično</span><span data-en>Under the hood</span></a>
+    <a class="si" href="#zacetek" data-s="zacetek"><svg class="ico"><use href="#u-route"/></svg><span data-sl>Kako začnemo</span><span data-en>How we start</span></a>
     <a class="si" href="#kontakt" data-s="kontakt"><svg class="ico"><use href="#u-mail"/></svg><span data-sl>Povpraševanje</span><span data-en>Enquiry</span></a>
   </nav>
   <div class="sfoot"><span data-sl>Zasloni na tej strani so ilustracije s testnimi podatki.</span><span data-en>Screens on this page are illustrations with sample data.</span></div>
@@ -533,12 +581,17 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
 
 <main class="canvas">
   <section class="hero" id="pregled">
+    <div class="hvrh"><div class="hbes">
     <span class="pill"><span class="dot"></span>DreamShift · DreamFlow · DreamLogi</span>
     <h1><span data-sl>Skladišče, pisarna in prevozi v enem toku.</span><span data-en>Warehouse, office and transport in one flow.</span></h1>
     <p class="uvod"><span data-sl>Trije povezani sistemi: DreamShift vodi skladišče, DreamFlow pisarno in vnos v ERP, DreamLogi prevoze. Delijo artikle in dokumente, zato se podatek vnese enkrat. Vse teče na vašem strežniku.</span><span data-en>Three connected systems: DreamShift runs the warehouse, DreamFlow the office and ERP entry, DreamLogi the transport. They share items and documents, so data is entered once. Everything runs on your own server.</span></p>
     <div class="akc">
       <a class="btn primary vel" href="#kontakt"><span data-sl>Dogovorite se za predstavitev</span><span data-en>Book a demo</span></a>
-      <a class="btn vel" href="#zivcevje"><span data-sl>Kako so povezani</span><span data-en>How they connect</span></a>
+      <a class="btn vel" href="#zakaj"><span data-sl>Zakaj to potrebujete</span><span data-en>Why you need it</span></a>
+    </div>
+    </div>
+    <figure class="film"><div class="okno"><video id="tok" muted loop playsinline preload="none" poster="film/tok-sl.jpg"></video></div>
+      <figcaption><span data-sl>Pot enega naročila · 20 s · testni podatki</span><span data-en>The journey of one order · 20 s · sample data</span><button type="button" class="ps-gumb" data-za="tok"><svg class="ico"><use href="#u-pause"/></svg></button></figcaption></figure>
     </div>
     <div class="izd">
       <a class="card" href="#wms"><div class="vrh"><span class="sicon"><svg class="ico"><use href="#u-wh"/></svg></span><h3>DreamShift<small><span data-sl>Skladišče</span><span data-en>Warehouse</span></small></h3></div>
@@ -553,18 +606,53 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
     </div>
   </section>
 
+  <section class="sec" id="zakaj">
+    <div class="glava"><span class="kicker">01</span><h2><span data-sl>Se vam to dogaja?</span><span data-en>Does this sound familiar?</span></h2>
+      <p><span data-sl>Pet pogostih težav v skladišču, pisarni in pri prevozih. Izberite svojo in poglejte, kako jo rešimo.</span><span data-en>Five common problems in the warehouse, office and transport. Pick yours and see how we solve it.</span></p></div>
+    <div class="zk">
+      <div class="zks" role="group" aria-label="Težave / Problems"><button type="button" class="zkg" data-i="0" aria-pressed="true"><b>1</b><span><span data-sl>Kupcu je šel napačen artikel</span><span data-en>The customer got the wrong item</span></span><i></i></button>
+<button type="button" class="zkg" data-i="1" aria-pressed="false"><b>2</b><span><span data-sl>Nihče ne ve, kje je blago</span><span data-en>Nobody knows where the goods are</span></span><i></i></button>
+<button type="button" class="zkg" data-i="2" aria-pressed="false"><b>3</b><span><span data-sl>Naročila se pretipkavajo v ERP</span><span data-en>Orders are retyped into the ERP</span></span><i></i></button>
+<button type="button" class="zkg" data-i="3" aria-pressed="false"><b>4</b><span><span data-sl>Vsaka paleta je zložena po svoje</span><span data-en>Every pallet is stacked differently</span></span><i></i></button>
+<button type="button" class="zkg" data-i="4" aria-pressed="false"><b>5</b><span><span data-sl>»Kje je tovornjak?«</span><span data-en>“Where is the truck?”</span></span><i></i></button>
+</div>
+      <div class="zkd">
+        <figure class="film"><div class="okno"><video id="zk-v" muted playsinline preload="none" poster="film/napaka-sl.jpg"></video></div>
+          <figcaption><span data-sl>Testni podatki</span><span data-en>Sample data</span><button type="button" class="ps-gumb" data-za="zk-v"><svg class="ico"><use href="#u-pause"/></svg></button></figcaption></figure>
+        <div class="zkop"><div class="zko" data-i="0" data-on="true"><div><span class="lab"><span data-sl>Danes</span><span data-en>Today</span></span><p><span data-sl>Napako odkrije šele kupec. Sledijo klic, vračilo, dobropis in nova pošiljka.</span><span data-en>The customer finds the mistake. A call, a return, a credit note and a new shipment follow.</span></p></div><div class="po"><span class="lab"><span data-sl>Z nami</span><span data-en>With us</span></span><p><span data-sl>Skener ob vsakem kosu preveri kodo. Napačen artikel zavrne, še preden zapusti regal.</span><span data-en>The scanner checks the code on every item and rejects a wrong one before it leaves the rack.</span></p><a href="#android"><span data-sl>Android skener</span><span data-en>Android scanner</span> →</a></div></div>
+<div class="zko" data-i="1" data-on="false"><div><span class="lab"><span data-sl>Danes</span><span data-en>Today</span></span><p><span data-sl>Zaloga je v tabeli, mesto pa v glavi enega človeka. Ko ga ni, se išče.</span><span data-en>Stock is in a spreadsheet, the location in one person’s head. When they are away, people search.</span></p></div><div class="po"><span class="lab"><span data-sl>Z nami</span><span data-en>With us</span></span><p><span data-sl>Vsak kos ima svoje polje. Vtipkate artikel in sistem pokaže, kje je, koliko ga je in kako do njega.</span><span data-en>Every item has its bin. Type the item and the system shows where it is, how many there are and how to get there.</span></p><a href="#nacrt"><span data-sl>3D načrt</span><span data-en>3D plan</span> →</a></div></div>
+<div class="zko" data-i="2" data-on="false"><div><span class="lab"><span data-sl>Danes</span><span data-en>Today</span></span><p><span data-sl>Nekdo vsak dan prepisuje iz pošte, PDF in Excela. Delo je dolgočasno in napake so neizogibne.</span><span data-en>Someone copies from email, PDF and Excel every day. It is dull work and mistakes are inevitable.</span></p></div><div class="po"><span class="lab"><span data-sl>Z nami</span><span data-en>With us</span></span><p><span data-sl>Robot dokumente vnese sam in se ustavi, ko nekaj ni jasno. Človek pogleda samo izjeme.</span><span data-en>A robot enters the documents and stops when something is unclear. People only check the exceptions.</span></p><a href="#flow">DreamFlow →</a></div></div>
+<div class="zko" data-i="3" data-on="false"><div><span class="lab"><span data-sl>Danes</span><span data-en>Today</span></span><p><span data-sl>Zlaganje je odvisno od izkušenj. Teža in višina sta znani šele, ko prevoznik vpraša.</span><span data-en>Stacking depends on experience. Weight and height are known only when the carrier asks.</span></p></div><div class="po"><span class="lab"><span data-sl>Z nami</span><span data-en>With us</span></span><p><span data-sl>Sistem iz mer in tež predlaga zlaganje, sešteje kilograme in natisne paletni list.</span><span data-en>From sizes and weights the system proposes the stacking, adds up the kilos and prints the pallet sheet.</span></p><a href="#flow">DreamFlow →</a></div></div>
+<div class="zko" data-i="4" data-on="false"><div><span class="lab"><span data-sl>Danes</span><span data-en>Today</span></span><p><span data-sl>Klici prevozniku, klici kupca, podpisan CMR pa pride po pošti čez teden dni.</span><span data-en>Calls to the carrier, calls from the customer, and the signed CMR arrives by post a week later.</span></p></div><div class="po"><span class="lab"><span data-sl>Z nami</span><span data-en>With us</span></span><p><span data-sl>Stanje prevoza vidijo vsi, voznik podpiše na telefonu, dokumenti ostanejo pri prevozu.</span><span data-en>Everyone sees the transport status, the driver signs on a phone and the documents stay with the job.</span></p><a href="#logi">DreamLogi →</a></div></div>
+</div>
+      </div>
+    </div>
+    <div class="card rac">
+      <div class="racv">
+        <h3><span data-sl>Koliko ur gre pri vas za prepisovanje in iskanje?</span><span data-en>How many hours do retyping and searching take you?</span></h3>
+        <label for="r-dok"><span data-sl>Dokumentov na dan, vnesenih ročno</span><span data-en>Documents entered by hand per day</span><output id="r-dok-o">40</output></label><input type="range" id="r-dok" min="0" max="200" value="40">
+        <label for="r-dmin"><span data-sl>Minut za en dokument</span><span data-en>Minutes per document</span><output id="r-dmin-o">3</output></label><input type="range" id="r-dmin" min="1" max="15" value="3">
+        <label for="r-isk"><span data-sl>Iskanj blaga na dan</span><span data-en>Searches for goods per day</span><output id="r-isk-o">20</output></label><input type="range" id="r-isk" min="0" max="100" value="20">
+        <label for="r-imin"><span data-sl>Minut za eno iskanje</span><span data-en>Minutes per search</span><output id="r-imin-o">4</output></label><input type="range" id="r-imin" min="1" max="15" value="4">
+      </div>
+      <div class="raci"><span class="lab"><span data-sl>Na mesec</span><span data-en>Per month</span></span><b id="r-ure" aria-live="polite">70</b><span class="enota"><span data-sl>ur dela</span><span data-en>hours of work</span></span>
+        <p><span data-sl>Vaše številke × 21 delovnih dni. To ni obljuba prihranka: koliko od tega odpade, pogledamo skupaj na vašem primeru.</span><span data-en>Your numbers × 21 working days. This is not a promised saving: how much of it goes away we work out together on your case.</span></p>
+        <a class="btn primary" href="#kontakt" id="r-poslji"><span data-sl>Pošljite nam te številke</span><span data-en>Send us these numbers</span></a></div>
+    </div>
+  </section>
+
   <section class="sec" id="zivcevje">
     <div class="ziv">
-      <div class="glava"><span class="kicker">01</span><h2><span data-sl>Živčevje</span><span data-en>Nervous system</span></h2>
+      <div class="glava"><span class="kicker">02</span><h2><span data-sl>Zemljevid sistemov</span><span data-en>System map</span></h2>
         <p><span data-sl>Trije sistemi niso trije otoki. Skladišče, pisarna in prevozi si podajajo artikle, zalogo, palete in dokumente, roboti pa jih vnašajo v ERP. Poglejte celotno mrežo v 3D.</span><span data-en>Three systems, not three islands. Warehouse, office and transport pass items, stock, pallets and documents to each other, and robots enter them into the ERP. See the whole network in 3D.</span></p>
         <ul class="tocke">
           <li><span data-sl>DreamShift ↔ DreamFlow: zaloga, kontrola zaloge, mere in teže artiklov</span><span data-en>DreamShift ↔ DreamFlow: stock, stock checks, item dimensions and weights</span></li>
           <li><span data-sl>DreamLogi bere palete in teže iz DreamShifta</span><span data-en>DreamLogi reads pallets and weights from DreamShift</span></li>
           <li><span data-sl>DreamFlow ↔ ERP: roboti vnašajo dobavnice, račune in odjave</span><span data-en>DreamFlow ↔ ERP: robots enter delivery notes, invoices and sales reports</span></li>
         </ul>
-        <div class="akc"><a class="btn primary" href="zivcevje.html"><svg class="ico"><use href="#u-pulse"/></svg><span data-sl>Odpri živčevje v 3D</span><span data-en>Open the 3D view</span> →</a></div>
+        <div class="akc"><a class="btn primary" href="zivcevje.html"><svg class="ico"><use href="#u-pulse"/></svg><span data-sl>Odpri zemljevid v 3D</span><span data-en>Open the 3D view</span> →</a></div>
       </div>
-      <a class="shema" href="zivcevje.html" aria-label="Živčevje sistemov v 3D">
+      <a class="shema" href="zivcevje.html" aria-label="Zemljevid sistemov v 3D">
         <svg viewBox="0 0 520 330" role="img" aria-hidden="true">
           <g class="ln">
             <path class="ln t" d="M120 120 Q190 60 260 80" stroke="#5ee0c8"/>
@@ -590,6 +678,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
             <circle cx="460" cy="210" r="8" fill="#9aa7bf22" stroke="#9aa7bf"/>
             <circle cx="400" cy="40" r="7" fill="#ffd16622" stroke="#ffd166"/>
           </g>
+          <circle class="pak" r="3.4" fill="#5ee0c8"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M120 120 Q190 60 260 80"/></circle><circle class="pak" r="3.4" fill="#5ee0c8"><animateMotion dur="2.8s" begin="0.9s" repeatCount="indefinite" path="M260 80 Q330 60 400 120"/></circle><circle class="pak" r="3.4" fill="#ffb347"><animateMotion dur="3.2s" begin="0.4s" repeatCount="indefinite" path="M260 80 L260 160 L260 250"/></circle><circle class="pak" r="3.4" fill="#ffd166"><animateMotion dur="2.4s" begin="1.3s" repeatCount="indefinite" path="M400 40 L260 80"/></circle><circle class="pak" r="3.4" fill="#dfe7f5"><animateMotion dur="2.2s" begin="0.6s" repeatCount="indefinite" path="M60 210 L120 120"/></circle><circle class="pak" r="3.4" fill="#dfe7f5"><animateMotion dur="2.2s" begin="1.8s" repeatCount="indefinite" path="M400 120 L460 210"/></circle>
           <text x="120" y="160">DREAMSHIFT</text>
           <text x="260" y="40">DREAMFLOW</text>
           <text x="400" y="158">DREAMLOGI</text>
@@ -605,7 +694,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="wms">
-    <div class="glava"><span class="kicker">02 · DreamShift</span><h2><span data-sl>Skladišče, ki ve, kje je vsak kos</span><span data-en>A warehouse that knows where every item is</span></h2>
+    <div class="glava"><span class="kicker">03 · DreamShift</span><h2><span data-sl>Skladišče, ki ve, kje je vsak kos</span><span data-en>A warehouse that knows where every item is</span></h2>
       <p><span data-sl>DreamShift je sistem za upravljanje skladišča (WMS): prevzem, zaloga po lokacijah, nabiranje z Android skenerjem, inventura in poročila. Povezan z vašim ERP in nameščen na vašem strežniku.</span><span data-en>DreamShift is a warehouse management system (WMS): receiving, stock by location, picking with an Android scanner, stocktaking and reports. Connected to your ERP and installed on your own server.</span></p>
       <div class="akc" style="margin-top:8px"><a class="btn" href="#admin"><span data-sl>Poglejte zaslone</span><span data-en>See the screens</span></a></div></div>
     <figure class="film">
@@ -636,7 +725,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="pot">
-    <div class="glava"><span class="kicker">03 · DreamShift</span><h2><span data-sl>Pot blaga</span><span data-en>How goods move</span></h2>
+    <div class="glava"><span class="kicker">04 · DreamShift</span><h2><span data-sl>Pot blaga</span><span data-en>How goods move</span></h2>
       <p><span data-sl>Od tovornjaka do palete za kupca: vsak korak je skeniran, zato sistem vedno ve, kje je kos. Podrsajte in sledite enemu artiklu.</span><span data-en>From the truck to the customer's pallet: every step is scanned, so the system always knows where an item is. Scroll and follow one item.</span></p></div>
     <div class="potg">
       <div class="koraki">
@@ -676,13 +765,13 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="funkcije">
-    <div class="glava"><span class="kicker">04 · DreamShift</span><h2><span data-sl>Funkcije</span><span data-en>Features</span></h2>
+    <div class="glava"><span class="kicker">05 · DreamShift</span><h2><span data-sl>Funkcije</span><span data-en>Features</span></h2>
       <p><span data-sl>Vse skladiščne poti na enem mestu. Narejeno v resnem skladišču s tisoči artiklov, regali na več nivojih in vsakodnevnimi odpremami v trgovske verige.</span><span data-en>Every warehouse flow in one place. Built in a busy warehouse with thousands of items, multi-level racking and daily shipments to retail chains.</span></p></div>
     <div class="fun" id="fun"></div>
   </section>
 
   <section class="sec" id="admin">
-    <div class="glava"><span class="kicker">05 · DreamShift</span><h2><span data-sl>Spletni admin</span><span data-en>Web admin</span></h2>
+    <div class="glava"><span class="kicker">06 · DreamShift</span><h2><span data-sl>Spletni admin</span><span data-en>Web admin</span></h2>
       <p><span data-sl>Pisarna dela v brskalniku: dokumenti, zaloga po poljih, lokacije in poročila. V meniju kliknite Dokumenti ali Zaloga.</span><span data-en>The office works in the browser: documents, stock by bin, locations and reports. Click Documents or Stock in the menu.</span></p></div>
     <div class="okno">
       <div class="mock">
@@ -717,7 +806,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="android">
-    <div class="glava"><span class="kicker">06 · DreamShift</span><h2><span data-sl>Android skener</span><span data-en>Android scanner</span></h2>
+    <div class="glava"><span class="kicker">07 · DreamShift</span><h2><span data-sl>Android skener</span><span data-en>Android scanner</span></h2>
       <p><span data-sl>Skladiščnik dela s skenerjem: odprti nalogi, nabiranje po poljih in prevzem. Zasloni so narisani po aplikaciji, srednji prikazuje potek nabiranja.</span><span data-en>Warehouse staff work with a handheld scanner: open orders, picking by bin and receiving. The screens follow the app; the middle one plays through a pick.</span></p></div>
     <div class="card tel-k">
   <!-- Android skener: tri zaslone nariše koda aplikacije (svetla tema, testni podatki). -->
@@ -874,7 +963,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="nacrt">
-    <div class="glava"><span class="kicker">07 · DreamShift</span><h2><span data-sl>3D načrt skladišča</span><span data-en>3D warehouse plan</span></h2>
+    <div class="glava"><span class="kicker">08 · DreamShift</span><h2><span data-sl>3D načrt skladišča</span><span data-en>3D warehouse plan</span></h2>
       <p><span data-sl>Regali v 3D z istimi načini kot v sistemu. Preklopite način in poglejte, kaj pokaže.</span><span data-en>Racks in 3D with the same views as in the system. Switch the view to see what it shows.</span></p></div>
     <div class="card d3k">
       <div class="chead"><h3><span data-sl>Hala · regali A–E</span><span data-en>Hall · racks A–E</span></h3><span class="sub" id="d3-sub"></span>
@@ -885,7 +974,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="flow">
-    <div class="glava"><span class="kicker">08 · DreamFlow</span><h2><span data-sl>Pisarna, ki dela sama</span><span data-en>An office that runs itself</span></h2>
+    <div class="glava"><span class="kicker">09 · DreamFlow</span><h2><span data-sl>Pisarna, ki dela sama</span><span data-en>An office that runs itself</span></h2>
       <p><span data-sl>DreamFlow je pisarna in povezava z ERP. Vračila, naročila, mere artiklov in ure ekipe so na enem mestu, ponavljajoče vnose v ERP pa namesto človeka opravijo roboti.</span><span data-en>DreamFlow is the office and the link to your ERP. Returns, orders, item dimensions and team hours live in one place, and robots do the repetitive ERP entry instead of people.</span></p></div>
     <div class="fun f3">
       <div class="card"><span class="sicon"><svg class="ico"><use href="#u-inbox"/></svg></span><h3><span data-sl>Vračila</span><span data-en>Returns</span></h3>
@@ -947,7 +1036,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="logi">
-    <div class="glava"><span class="kicker">09 · DreamLogi</span><h2><span data-sl>Prevozi brez papirjev in klicev</span><span data-en>Transport without paperwork or phone calls</span></h2>
+    <div class="glava"><span class="kicker">10 · DreamLogi</span><h2><span data-sl>Prevozi brez papirjev in klicev</span><span data-en>Transport without paperwork or phone calls</span></h2>
       <p><span data-sl>DreamLogi vodi prevoze od naloga do podpisa. Palete in teže pridejo iz DreamShifta, dokumenti so pripravljeni za tisk, stranka pa vidi, kje je pošiljka.</span><span data-en>DreamLogi runs transport from order to signature. Pallets and weights come from DreamShift, documents are ready to print, and the customer sees where the shipment is.</span></p></div>
     <div class="fun f3">
       <div class="card"><span class="sicon"><svg class="ico"><use href="#u-route"/></svg></span><h3><span data-sl>Prevozni nalogi in pošiljke</span><span data-en>Transport orders and shipments</span></h3>
@@ -1007,14 +1096,20 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
   </section>
 
   <section class="sec" id="tehnika">
-    <div class="glava"><span class="kicker">10</span><h2><span data-sl>Tehnično</span><span data-en>Under the hood</span></h2>
+    <div class="glava"><span class="kicker">11</span><h2><span data-sl>Tehnično</span><span data-en>Under the hood</span></h2>
       <p><span data-sl>Vsi trije sistemi tečejo pri vas, podatki ostanejo v vaši hiši.</span><span data-en>All three systems run on your premises; your data stays in-house.</span></p></div>
     <div class="teh" id="teh"></div>
   </section>
 
+  <section class="sec" id="zacetek">
+    <div class="glava"><span class="kicker">12</span><h2><span data-sl>Kako začnemo</span><span data-en>How we start</span></h2>
+      <p><span data-sl>Brez velikega projekta. Začnemo tam, kjer vas najbolj žuli.</span><span data-en>No big project. We start where it hurts most.</span></p></div>
+    <ol class="kz"><li><b>1</b><h3><span data-sl>Pogovor in ogled</span><span data-en>A talk and a visit</span></h3><p><span data-sl>Pokažete nam, kako delate danes in kje se zatika.</span><span data-en>You show us how you work today and where it gets stuck.</span></p></li><li><b>2</b><h3><span data-sl>Predstavitev na vašem primeru</span><span data-en>A demo on your case</span></h3><p><span data-sl>Vidite zaslone in potek z vašimi artikli, ne s pripravljeno prodajno zgodbo.</span><span data-en>You see the screens and the flow with your items, not a prepared sales story.</span></p></li><li><b>3</b><h3><span data-sl>Namestitev in povezava</span><span data-en>Installation and connection</span></h3><p><span data-sl>Sistem namestimo na vaš strežnik in ga povežemo z ERP. Začnete lahko z enim delom, ni treba vsega naenkrat.</span><span data-en>We install the system on your server and connect it to your ERP. You can start with one part, not everything at once.</span></p></li><li><b>4</b><h3><span data-sl>Prilagajanje ob delu</span><span data-en>Adjusting as you work</span></h3><p><span data-sl>Ko ekipa začne delati, pridejo prave želje. Sistem prilagajamo vam, ne vas sistemu.</span><span data-en>Real wishes come once the team starts working. We adapt the system to you, not you to the system.</span></p></li></ol>
+  </section>
+
   <section class="sec" id="kontakt">
     <div class="kon">
-      <div class="glava"><span class="kicker">11</span><h2><span data-sl>Povpraševanje</span><span data-en>Enquiry</span></h2>
+      <div class="glava"><span class="kicker">13</span><h2><span data-sl>Povpraševanje</span><span data-en>Enquiry</span></h2>
         <p><span data-sl>Pišite nam, dogovorimo se za predstavitev in pregled vašega skladišča, pisarne ali prevozov. Pokažemo vam na vaših podatkih.</span><span data-en>Write to us to arrange a demo and a look at your warehouse, office or transport. We'll show you on your own data.</span></p>
         <ul class="dejstva">
           <li><span data-sl>Namestitev na vašem strežniku</span><span data-en>Installed on your own server</span></li>
@@ -1069,7 +1164,7 @@ const DOK=[
 ];
 const ST={0:['move','Novo','New'],1:['warn','V delu','In progress'],2:['ok','Zaključeno','Completed'],3:['pend','Čaka zaključek','Awaiting close']};
 const ART=[['3830000004127','Sestavljanka 500 kosov','Jigsaw puzzle 500 pcs','B20302',148,40],['3830000011835','Slikanica Gozdne živali','Picture book Forest animals','C10100',62,30],['3830000020493','Pobarvanka z nalepkami','Sticker colouring book','A40201',8,24],['3830000007319','Družabna igra Spomin','Memory board game','D20503',240,60],['3830000015581','Kartonka Moj prvi dan','Board book My first day','F10001',31,12],['3830000009221','Kocke z abecedo','Alphabet blocks','B30112',17,20]];
-const SEK={pregled:['Pregled','Overview'],zivcevje:['Živčevje','Nervous system'],wms:['DreamShift','DreamShift'],pot:['Pot blaga','How goods move'],funkcije:['Funkcije','Features'],admin:['Spletni admin','Web admin'],android:['Android skener','Android scanner'],nacrt:['3D načrt','3D plan'],flow:['DreamFlow','DreamFlow'],logi:['DreamLogi','DreamLogi'],tehnika:['Tehnično','Under the hood'],kontakt:['Povpraševanje','Enquiry']};
+const SEK={pregled:['Pregled','Overview'],zakaj:['Zakaj','Why'],zivcevje:['Zemljevid sistemov','System map'],wms:['DreamShift','DreamShift'],pot:['Pot blaga','How goods move'],funkcije:['Funkcije','Features'],admin:['Spletni admin','Web admin'],android:['Android skener','Android scanner'],nacrt:['3D načrt','3D plan'],flow:['DreamFlow','DreamFlow'],logi:['DreamLogi','DreamLogi'],tehnika:['Tehnično','Under the hood'],zacetek:['Kako začnemo','How we start'],kontakt:['Povpraševanje','Enquiry']};
 const L=()=>document.documentElement.lang==='en'?1:0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st=n=>n.toLocaleString(L()?'en':'sl-SI').replace(/ /g,' ');
@@ -1123,6 +1218,7 @@ function jezik(j){
  try{localStorage.setItem('ds-jezik',j)}catch(_){}
  risi();
  if(window.filmJezik) window.filmJezik(j);
+ if(window.kratkiJezik) window.kratkiJezik();
 }
 document.getElementById('b-sl').addEventListener('click',()=>jezik('sl'));
 document.getElementById('b-en').addEventListener('click',()=>jezik('en'));
@@ -1164,6 +1260,48 @@ if(mq.addEventListener)mq.addEventListener('change',ikona);
  // izven zaslona premor (varčuje z baterijo), ob vrnitvi naprej, razen če ga je obiskovalec ustavil
  if('IntersectionObserver' in window)new IntersectionObserver(es=>{es.forEach(x=>{vidno=x.isIntersecting;if(vidno)igraj();else if(!v.paused)v.pause()})},{threshold:.25}).observe(v);
 })();
+
+// kratki posnetki: brez zvoka, tečejo samo na zaslonu, jezik zamenja datoteko, premor z gumbom
+const maloGibanja=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function posnetek(id,ime){
+ const v=document.getElementById(id),g=document.querySelector(`[data-za="${id}"]`);
+ const o={v,ime,vidno:false,ustavil:maloGibanja,src:''};
+ const igraj=()=>{if(o.vidno&&!o.ustavil){nalozi();v.play().catch(()=>{})}};
+ function nalozi(){const n=`film/${o.ime}-${document.documentElement.lang}.mp4`;if(o.src!==n){o.src=n;v.src=n}}
+ function oznaka(){const p=v.paused,t=p?(L()?'Play':'Predvajaj'):(L()?'Pause':'Premor');g.querySelector('use').setAttribute('href',p?'#u-play':'#u-pause');g.setAttribute('aria-label',t);g.title=t}
+ o.osvezi=()=>{v.poster=`film/${o.ime}-${document.documentElement.lang}.jpg`;if(o.src){v.pause();v.removeAttribute('src');o.src='';v.load()}igraj();oznaka()};
+ g.addEventListener('click',()=>{if(v.paused){o.ustavil=false;o.vidno=true;igraj()}else{o.ustavil=true;v.pause()}});
+ v.addEventListener('play',oznaka);v.addEventListener('pause',oznaka);
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{o.vidno=es[es.length-1].isIntersecting;if(o.vidno)igraj();else v.pause()},{threshold:.3}).observe(v);
+ return o;
+}
+const TOK=posnetek('tok','tok'),ZK=posnetek('zk-v','napaka'),ZKI=['napaka','iskanje','robot','paleta','prevoz'];
+const zkg=[...document.querySelectorAll('.zkg')],zko=[...document.querySelectorAll('.zko')];
+function tezava(i){
+ zkg.forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.style.setProperty('--k',0)});zko.forEach((d,k)=>d.dataset.on=String(k===i));
+ ZK.ime=ZKI[i];ZK.i=i;ZK.osvezi();
+}
+ZK.i=0;
+// izbrana težava se ponavlja; brez izbire gredo posnetki po vrsti
+zkg.forEach((b,i)=>b.addEventListener('click',()=>{ZK.v.loop=true;if(!maloGibanja)ZK.ustavil=false;tezava(i);
+ const r=ZK.v.getBoundingClientRect();if(r.top<56||r.bottom>innerHeight)ZK.v.closest('.film').scrollIntoView({behavior:maloGibanja?'auto':'smooth',block:'start'})}));
+ZK.v.addEventListener('ended',()=>tezava((ZK.i+1)%ZKI.length));
+ZK.v.addEventListener('timeupdate',()=>zkg[ZK.i].style.setProperty('--k',ZK.v.duration?ZK.v.currentTime/ZK.v.duration:0));
+window.kratkiJezik=()=>{TOK.v.setAttribute('aria-label',L()?'The journey of one order through all three systems':'Pot enega naročila skozi vse tri sisteme');
+ ZK.v.setAttribute('aria-label',L()?'Short film: the problem and its solution':'Kratek posnetek: težava in rešitev');TOK.osvezi();ZK.osvezi();izracun()};
+
+// izračun: samo obiskovalčeve številke × 21 delovnih dni
+const RI=['r-dok','r-dmin','r-isk','r-imin'];
+function izracun(){
+ const [d,dm,i,im]=RI.map(k=>{const v=+document.getElementById(k).value;document.getElementById(k+'-o').textContent=v;return v});
+ const u=Math.round((d*dm+i*im)*21/60);document.getElementById('r-ure').textContent=st(u);return [d,dm,i,im,u];
+}
+RI.forEach(k=>document.getElementById(k).addEventListener('input',izracun));
+document.getElementById('r-poslji').addEventListener('click',()=>{
+ const [d,dm,i,im,u]=izracun(),t=document.querySelector('#obr [name=sporocilo]');if(t.value.trim()&&!t.dataset.rac)return;
+ t.dataset.rac='1';t.value=L()?`Our estimate: ${d} documents a day entered by hand (${dm} min each), ${i} searches for goods a day (${im} min each), about ${u} hours a month.\n\n`
+  :`Naša ocena: ${d} dokumentov na dan ročno (po ${dm} min), ${i} iskanj blaga na dan (po ${im} min), približno ${u} ur na mesec.\n\n`;
+});
 
 let zac='sl';try{zac=localStorage.getItem('ds-jezik')||((navigator.language||'sl').startsWith('sl')?'sl':'en')}catch(_){}
 jezik(zac==='en'?'en':'sl');ikona();
@@ -1381,6 +1519,34 @@ f.addEventListener('submit',async e=>{
   const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting)pokazi(+x.target.dataset.k)})},{rootMargin:'-45% 0px -45% 0px'});
   koraki.forEach(a=>io.observe(a));
  }
+})();
+</script>
+<script>
+// gibanje ob drsenju: razkritje, štetje in robot, ki med ogledom res dela
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ const el=[...document.querySelectorAll('.sec>.glava,.izd>.card,.fun>.card,.teh>.tile,.kpi,.sec>.film,.sec>.okno,.ziv>*,.zk>*,.rac,.kz>li,.kon>*')];
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);x.target.classList.add('vid')}),{rootMargin:'0px 0px -8% 0px'});
+ el.forEach(a=>{if(a.getBoundingClientRect().top<innerHeight)return;
+  const vr=[...a.parentNode.children].filter(b=>b.className===a.className).indexOf(a);a.style.setProperty('--z',Math.max(0,vr)%4);
+  a.classList.add('razk');a.addEventListener('animationend',e=>{if(e.target===a)a.classList.remove('razk','vid')});io.observe(a)});
+ // štetje: na koncu vedno izvirni zapis (menjava jezika med štetjem ga ne sme povoziti)
+ const sio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const a=x.target;sio.unobserve(a);
+  const t=a.firstChild,izv=t.data,jez=document.documentElement.lang,m=izv.match(/[\d.,\s\u00a0]*\d/);if(!m)return;
+  const dec=(m[0].match(/[.,](\d{1,2})$/)||[,''])[1].length,c=+m[0].replace(/\D/g,'')/10**dec,z0=performance.now();
+  (function k(z){const q=Math.min(1,(z-z0)/1100),e=1-Math.pow(1-q,3);
+   if(a.firstChild!==t||t.data===undefined)return;
+   if(q>=1||document.documentElement.lang!==jez){t.data=izv;return}
+   t.data=izv.replace(m[0],(c*e).toLocaleString(jez==='en'?'en':'sl-SI',{minimumFractionDigits:dec,maximumFractionDigits:dec}));requestAnimationFrame(k)})(z0)}),{threshold:.6});
+ document.querySelectorAll('.kpi .val,.mkpi b').forEach(a=>sio.observe(a));
+ // prvi robot v tabeli
+ const vr=document.querySelector('#flow .tbl tbody tr'),pr=vr.querySelector('.prog'),tr=pr.querySelector('i'),ns=pr.lastElementChild,sta=vr.querySelector('.status');
+ let n=24,cak=0,vid=false;tr.style.transition='width .5s ease';
+ new IntersectionObserver(es=>{vid=es[es.length-1].isIntersecting}).observe(vr);
+ setInterval(()=>{if(!vid||document.hidden)return;
+  if(n>=38){if(++cak<5)return;cak=0;n=0}else n++;
+  const kon=n>=38;tr.style.width=n/38*100+'%';ns.textContent=n+'/38';pr.dataset.tone=kon?'ok':'acc';sta.className='status '+(kon?'ok':'move');
+  sta.children[0].textContent=kon?'Zaključeno':'Teče';sta.children[1].textContent=kon?'Completed':'Running';if(kon)vr.removeAttribute('data-status');else vr.dataset.status='0'},700);
 })();
 </script>
 </body>

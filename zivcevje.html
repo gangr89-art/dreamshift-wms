@@ -2,7 +2,7 @@
 <html lang="sl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Živčevje DreamOps · DreamShift</title>
+<title>Zemljevid sistemov · DreamShift</title>
 <style>
 :root{--bg:#05070d;--fg:#dfe7f5;--mut:#8592ab;--panel:rgba(12,17,30,.86);--line:#1d2740;--acc:#5ee0c8;color-scheme:dark}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
@@ -38,7 +38,7 @@ h1 a:focus-visible,.legenda button:focus-visible{outline:2px solid var(--acc);ou
 <div id="scena"></div>
 <div id="oznake"></div>
 <header>
-  <h1><a href="./">← DreamShift</a><br>Živčevje DreamOps<small>Kako se DreamShift, DreamFlow, DreamLogi, ERP in roboti pogovarjajo med sabo · primer resnične postavitve</small></h1>
+  <h1><a href="./">← DreamShift</a><br>Zemljevid sistemov<small>Kako se DreamShift, DreamFlow, DreamLogi, ERP in roboti pogovarjajo med sabo · primer resnične postavitve</small></h1>
   <div class="legenda" id="legenda" role="group" aria-label="Vrste tokov"></div>
 </header>
 <p class="namig">Vleci za vrtenje · kolešček za približanje · klik na vozlišče pokaže, s kom govori · dvojni klik v prazno ali Esc vrne pregled.</p>
@@ -282,7 +282,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.setClearColor(POZADJE);
 renderer.domElement.tabIndex = 0;
-renderer.domElement.setAttribute('aria-label', '3D prikaz živčevja; puščice premikajo pogled');
+renderer.domElement.setAttribute('aria-label', '3D prikaz zemljevida sistemov; puščice premikajo pogled');
 okvir.appendChild(renderer.domElement);
 
 const scena = new THREE.Scene();
