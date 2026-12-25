@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&family=Roboto+Mono:wght@400;500;700&display=swap">
 <style>
 /* Slog strani = slog DreamShift admina (wms_admin/src/design-system.css): žetoni, Geist + Geist Mono,
-   levi meni, oznake v mono pisavi, kotni markerji kartic, cian poudarek. Android zasloni (.ds) imajo
+   levi meni, oznake v mono pisavi, kotni markerji kartic; poudarek turkizen v svetli in cian v temni temi. Android zasloni (.ds) imajo
    svojo paleto iz aplikacije in se tega sloga ne dotikajo. Dodano: --*-ink za besedilo v svetli temi
    (cian in zelena na svetli podlagi sta za besedilo prešibka). */
 :root{
@@ -21,27 +21,31 @@
  --bg:oklch(0.985 0.002 95);--bg-soft:oklch(0.97 0.002 95);--surface:#ffffff;
  --line:oklch(0.92 0.003 95);--line-2:oklch(0.95 0.003 95);
  --ink:oklch(0.18 0.005 95);--ink-2:oklch(0.42 0.005 95);--ink-3:oklch(0.55 0.005 95);--ink-4:oklch(0.78 0.003 95);
- --accent:oklch(0.80 0.16 200);--accent-soft:oklch(0.80 0.16 200 / 0.12);--accent-line:oklch(0.80 0.16 200 / 0.40);
- --accent-glow:0 0 12px oklch(0.80 0.16 200 / 0.35);--on-accent:oklch(0.18 0.01 230);
+ --accent:#0a7d8e;--accent-soft:rgb(10 125 142 / 0.10);--accent-line:rgb(10 125 142 / 0.35);
+ --accent-glow:0 0 12px rgb(10 125 142 / 0.30);--on-accent:#ffffff;--premik:oklch(0.50 0.16 245);
  --ok:oklch(0.78 0.16 150);--ok-soft:oklch(0.78 0.16 150 / 0.12);
  --warn:oklch(0.82 0.16 80);--warn-soft:oklch(0.82 0.16 80 / 0.12);
  --bad:oklch(0.70 0.20 25);--bad-soft:oklch(0.70 0.20 25 / 0.12);
  --pending:oklch(0.68 0.19 45);
- --accent-ink:oklch(0.50 0.11 215);--ok-ink:oklch(0.50 0.13 150);--warn-ink:oklch(0.52 0.12 70);
+ --accent-ink:#0a7d8e;--ok-ink:oklch(0.50 0.13 150);--warn-ink:oklch(0.52 0.12 70);
  --bad-ink:oklch(0.52 0.18 25);--pend-ink:oklch(0.52 0.16 45);
- --tla:oklch(0.93 0.004 95);--pot:oklch(0.58 0.14 215);
+ --tla:oklch(0.93 0.004 95);--pot:#0a7d8e;
  --radius:4px;color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
  --bg:oklch(0.16 0.015 250);--bg-soft:oklch(0.20 0.015 250);--surface:oklch(0.21 0.015 250);
  --line:oklch(0.32 0.018 230);--line-2:oklch(0.27 0.015 240);
  --ink:oklch(0.98 0.005 230);--ink-2:oklch(0.86 0.010 230);--ink-3:oklch(0.74 0.012 230);--ink-4:oklch(0.62 0.012 230);
+ --accent:oklch(0.80 0.16 200);--accent-soft:oklch(0.80 0.16 200 / 0.12);--accent-line:oklch(0.80 0.16 200 / 0.40);
+ --accent-glow:0 0 12px oklch(0.80 0.16 200 / 0.35);--on-accent:oklch(0.18 0.01 230);--premik:var(--accent);
  --accent-ink:var(--accent);--ok-ink:var(--ok);--warn-ink:var(--warn);--bad-ink:var(--bad);--pend-ink:var(--pending);
  --tla:oklch(0.24 0.015 250);--pot:var(--accent);color-scheme:dark}}
 :root[data-theme=dark]{
  --bg:oklch(0.16 0.015 250);--bg-soft:oklch(0.20 0.015 250);--surface:oklch(0.21 0.015 250);
  --line:oklch(0.32 0.018 230);--line-2:oklch(0.27 0.015 240);
  --ink:oklch(0.98 0.005 230);--ink-2:oklch(0.86 0.010 230);--ink-3:oklch(0.74 0.012 230);--ink-4:oklch(0.62 0.012 230);
+ --accent:oklch(0.80 0.16 200);--accent-soft:oklch(0.80 0.16 200 / 0.12);--accent-line:oklch(0.80 0.16 200 / 0.40);
+ --accent-glow:0 0 12px oklch(0.80 0.16 200 / 0.35);--on-accent:oklch(0.18 0.01 230);--premik:var(--accent);
  --accent-ink:var(--accent);--ok-ink:var(--ok);--warn-ink:var(--warn);--bad-ink:var(--bad);--pend-ink:var(--pending);
  --tla:oklch(0.24 0.015 250);--pot:var(--accent);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -74,7 +78,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .si{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;color:var(--ink-2);font-size:13.5px;font-weight:500;text-decoration:none;border:1px solid transparent}
 .si svg{width:16px;height:16px;flex:none}
 .si:hover{background:var(--bg-soft);color:var(--ink)}
-.si[data-active=true]{background:var(--ink);color:var(--bg)}
+.si[data-active=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line);box-shadow:inset 2px 0 0 var(--accent)}
 :root[data-theme=dark] .si[data-active=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line);box-shadow:inset 2px 0 0 var(--accent)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .si[data-active=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line);box-shadow:inset 2px 0 0 var(--accent)}}
 .sfoot{border-top:1px solid var(--line);padding:12px 14px;font:400 10.5px/1.5 var(--font-mono);letter-spacing:.04em;color:var(--ink-3)}
@@ -188,7 +192,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .tbl .dim{color:var(--ink-3)}
 .tbl small{display:block;font:400 10.5px var(--font-mono);letter-spacing:.03em;color:var(--ink-3)}
 .tbl tbody tr{border-left:3px solid transparent}
-.tbl tr[data-status="0"]{border-left-color:var(--accent);background:oklch(0.80 0.16 200 / 0.10)}
+.tbl tr[data-status="0"]{border-left-color:var(--accent);background:var(--accent-soft)}
 .tbl tr[data-status="1"]{border-left-color:var(--warn);background:oklch(0.82 0.16 80 / 0.14)}
 .tbl tr[data-status="3"]{border-left-color:var(--pending);background:oklch(0.68 0.19 45 / 0.16)}
 .loc{font:500 11.5px var(--font-mono);padding:2px 6px;border-radius:3px;background:var(--bg-soft);border:1px solid var(--line);letter-spacing:.02em}
@@ -197,7 +201,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .status.ok{color:var(--ok-ink);border-color:color-mix(in oklch,var(--ok) 30%,transparent);background:var(--ok-soft)}
 .status.warn{color:var(--warn-ink);border-color:color-mix(in oklch,var(--warn) 30%,transparent);background:var(--warn-soft)}
 .status.pend{color:var(--pend-ink);border-color:color-mix(in oklch,var(--pending) 30%,transparent);background:oklch(0.68 0.19 45 / 0.12)}
-.status.move{color:var(--accent-ink);border-color:var(--accent-line);background:var(--accent-soft);box-shadow:0 0 8px var(--accent-soft)}
+.status.move{color:var(--premik);border-color:color-mix(in oklch,var(--premik) 35%,transparent);background:color-mix(in oklch,var(--premik) 10%,transparent)}
 .prog{display:flex;align-items:center;gap:8px;font:400 11px var(--font-mono)}
 .prog .tr{width:80px;height:5px;border-radius:3px;background:var(--bg-soft);overflow:hidden;flex:none}
 .prog .tr i{display:block;height:100%;border-radius:3px;background:var(--warn)}
@@ -447,7 +451,7 @@ footer{max-width:1180px;padding:20px clamp(16px,3vw,40px) 32px;border-top:1px so
 /* DreamFlow / DreamLogi: funkcije v treh stolpcih + maketa zaslona */
 .fun.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mkl{width:28px;height:28px;border-radius:var(--radius);flex:none;display:grid;place-items:center;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-ink);font:600 11px var(--font-mono);letter-spacing:0}
-.mnav .si[data-active=true]{background:var(--ink);color:var(--bg)}
+.mnav .si[data-active=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
 :root[data-theme=dark] .mnav .si[data-active=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mnav .si[data-active=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}}
 .mkpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
