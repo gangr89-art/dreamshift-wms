@@ -1,0 +1,1 @@
+function e(e,t){let n=!1,r=setInterval(()=>{document.visibilityState===`visible`?e():n=!0},t),i=()=>{n&&document.visibilityState===`visible`&&(n=!1,e())};return document.addEventListener(`visibilitychange`,i),()=>{clearInterval(r),document.removeEventListener(`visibilitychange`,i)}}export{e as t};

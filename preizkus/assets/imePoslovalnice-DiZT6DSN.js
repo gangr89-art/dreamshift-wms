@@ -1,0 +1,1 @@
+function e(e){return e.poslovalnica_name||e.deliver_to_name||e.buyer_name||``}export{e as t};
